@@ -179,3 +179,9 @@ blockquote{margin:.4em 0 .9em;padding:0 0 0 12px;border-left:2px solid var(--pri
 .gcard summary{display:flex;flex-direction:column;align-items:center}
 .gcard summary h2{order:-1;margin:0 0 12px}
 .gcard.sheet{padding-top:16px}
+
+/* ===== Газеты: «Развернуть газету» вместо интернетной кнопки ===== */
+.sheet:not(.gcard) .open-hint::after{content:"☞ Развернуть газету";background:none;color:var(--print);min-height:0;padding:7px 4px;border-top:3px double var(--print);border-bottom:3px double var(--print);box-shadow:none;border-radius:0;font:400 19px/1.1 "Oranienbaum","Old Standard TT",serif;letter-spacing:.12em;text-transform:uppercase;transition:letter-spacing .3s}
+.sheet:not(.gcard) summary:hover .open-hint::after{transform:none;letter-spacing:.18em}
+.sheet:not(.gcard)[open] .open-hint::after{content:"Сложить газету";background:none;color:var(--print);box-shadow:none}
+.sheet:not(.gcard) .fold{background:none;border:0;border-top:3px double var(--print);border-bottom:3px double var(--print);border-radius:0;color:var(--print);font:400 17px/1.1 "Oranienbaum","Old Standard TT",serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 6px}
