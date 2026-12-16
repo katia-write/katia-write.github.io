@@ -33,12 +33,13 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const deco = [...document.querySelectorAll('.deco')];
 const bar = document.getElementById('bar');
 let lastY = 0, ticking = false;
+addEventListener('resize', () => deco.forEach(d => { if (getComputedStyle(d).position === 'fixed') d.style.transform = ''; }));
 addEventListener('scroll', () => {
   if (ticking) return;
   ticking = true;
   requestAnimationFrame(() => {
     const y = scrollY;
-    if (!calm) for (const d of deco) d.style.transform = `translateY(${y * d.dataset.s}px) rotate(${y * d.dataset.s * .08}deg)`;
+    if (!calm) for (const d of deco) if (getComputedStyle(d).position !== 'fixed') d.style.transform = `translateY(${y * d.dataset.s}px) rotate(${y * d.dataset.s * .08}deg)`;
     bar.classList.toggle('up', y > lastY && y > 200);
     lastY = y;
     ticking = false;
@@ -235,4 +236,40 @@ if (tw) {
     clearTimeout(t);
     t = setTimeout(() => tw.classList.remove('say'), 3200);
   });
+}
+
+// Фонари на ПК: навели мышку — фонарь качается, вспыхивает и рассыпает искры
+const pokeLamp = lamp => {
+  if (lamp.classList.contains('poke')) return;
+  lamp.classList.add('on');
+  if (calm) return;
+  lamp.classList.add('poke');
+  for (let i = 0; i < 12; i++) {
+    const b = document.createElement('b');
+    b.className = 'burst' + (i % 2 ? ' dot' : '');
+    const a = Math.random() * Math.PI * 2, r = 30 + Math.random() * 50;
+    b.style.setProperty('--bx', (Math.cos(a) * r).toFixed(0) + 'px');
+    b.style.setProperty('--by', (Math.sin(a) * r + 20).toFixed(0) + 'px');
+    b.style.animationDelay = (Math.random() * .15).toFixed(2) + 's';
+    lamp.append(b);
+    setTimeout(() => b.remove(), 1400);
+  }
+  setTimeout(() => lamp.classList.remove('poke'), 1650);
+};
+// Фонари лежат под текстом, поэтому ищем их по положению мышки, а не по наведению
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  let mx = 0, my = 0, mt = false;
+  addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (mt || !document.body.classList.contains('lit')) return;
+    mt = true;
+    requestAnimationFrame(() => {
+      mt = false;
+      for (const lamp of document.querySelectorAll('.glowlamp')) {
+        const r = lamp.querySelector('svg').getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) continue;
+        if (mx > r.left - 10 && mx < r.right + 10 && my > r.top - 10 && my < r.bottom + 10) pokeLamp(lamp);
+      }
+    });
+  }, { passive: true });
 }
