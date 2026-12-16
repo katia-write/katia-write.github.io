@@ -65,6 +65,18 @@
   <a class="down" href="#book" aria-label="Листать вниз">↓</a>
 </section>
 
+<!-- ===== ФОНАРИ: зажигаются по очереди. Цвета как в книге: от богатых районов к бедным ===== -->
+<div class="lanterns" id="lanterns" aria-hidden="true">
+  <span class="lantern" style="--c:#f6d27a;--d:0.0s"><svg viewBox="0 0 30 90"><path d="M15 90V34M9 90h12M10 34h10l-2-13h-6zM11 21l4-7 4 7M15 14v-4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle class="fl" cx="15" cy="27.5" r="3.2"/></svg></span>
+  <span class="lantern" style="--c:#e8e07a;--d:0.35s"><svg viewBox="0 0 30 90"><path d="M15 90V34M9 90h12M10 34h10l-2-13h-6zM11 21l4-7 4 7M15 14v-4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle class="fl" cx="15" cy="27.5" r="3.2"/></svg></span>
+  <span class="lantern" style="--c:#9fd88a;--d:0.7s"><svg viewBox="0 0 30 90"><path d="M15 90V34M9 90h12M10 34h10l-2-13h-6zM11 21l4-7 4 7M15 14v-4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle class="fl" cx="15" cy="27.5" r="3.2"/></svg></span>
+  <span class="lantern" style="--c:#7fc6d6;--d:1.0499999999999998s"><svg viewBox="0 0 30 90"><path d="M15 90V34M9 90h12M10 34h10l-2-13h-6zM11 21l4-7 4 7M15 14v-4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle class="fl" cx="15" cy="27.5" r="3.2"/></svg></span>
+  <span class="lantern" style="--c:#7f9be0;--d:1.4s"><svg viewBox="0 0 30 90"><path d="M15 90V34M9 90h12M10 34h10l-2-13h-6zM11 21l4-7 4 7M15 14v-4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle class="fl" cx="15" cy="27.5" r="3.2"/></svg></span>
+  <span class="lantern" style="--c:#b08ce0;--d:1.75s"><svg viewBox="0 0 30 90"><path d="M15 90V34M9 90h12M10 34h10l-2-13h-6zM11 21l4-7 4 7M15 14v-4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle class="fl" cx="15" cy="27.5" r="3.2"/></svg></span>
+  <span class="lantern" style="--c:#f3eee2;--d:2.0999999999999996s"><svg viewBox="0 0 30 90"><path d="M15 90V34M9 90h12M10 34h10l-2-13h-6zM11 21l4-7 4 7M15 14v-4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle class="fl" cx="15" cy="27.5" r="3.2"/></svg></span>
+  <p class="lantern-note">Чем богаче район Сан-Мэдисона, тем чище газолин и теплее свет фонарей.</p>
+</div>
+
 <!-- ===== КНИГА ===== -->
 <section class="block" id="book">
   <h2 class="reveal"><span>Книга</span></h2>
@@ -135,9 +147,11 @@
 <!-- ===== ЗАДАТЬ ВОПРОС ===== -->
 <section class="block" id="ask">
   <h2 class="reveal"><span>Задать вопрос</span></h2>
-  <div class="letter reveal">
-    <p>Про книгу, мир или как всё это пишется. Отвечаю в канале и в видео.</p>
-    <a class="btn" href="https://tally.so/r/EkrWZN" target="_blank" rel="noopener">Написать письмо</a>
+  <div class="paper reveal">
+    <div class="paper-head"><small>Экстренный выпуск · Сан-Мэдисон · 1925</small><b>ВЕСТНИК</b><small>Колонка «Письма читателей»</small></div>
+    <p class="paper-title">Автор отвечает на ваши вопросы</p>
+    <p>Про книгу, мир или как всё это пишется. Ответы выходят в канале и в видео.</p>
+    <a class="btn" href="https://tally.so/r/EkrWZN" target="_blank" rel="noopener">Написать письмо в редакцию</a>
   </div>
 </section>
 
@@ -148,7 +162,7 @@
   <p class="sign">Катя, пиши!</p>
 </footer>
 
-<div class="toast hide" id="toast" role="status"><span>Фонарщик зажигает фонари… Сайт помнит только одно: день у вас или ночь.</span><button id="ok" type="button">Хорошо</button></div>
+<div class="toast hide" id="toast" role="status"><span><b>ТЕЛЕГРАММА.</b> Фонарщик зажигает фонари тчк Сайт помнит только одно тчк День у вас или ночь тчк</span><button id="ok" type="button">Хорошо</button></div>
 
 <dialog class="lightbox" id="lightbox"><button class="close" type="button" aria-label="Закрыть">✕</button><button class="nav prev" type="button" aria-label="Предыдущая">‹</button><img alt=""><button class="nav next" type="button" aria-label="Следующая">›</button><p class="count"></p></dialog>
 

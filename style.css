@@ -257,3 +257,26 @@ h1{letter-spacing:.02em}
 .soc{gap:8px;flex-wrap:nowrap}
 .soc a{width:46px;height:46px}
 .soc a svg{width:20px;height:20px}
+
+/* ===== Ряд газолиновых фонарей ===== */
+.lanterns{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,4vw,34px);padding:10px 20px 0;max-width:760px;margin:auto}
+.lantern{width:26px;color:var(--ink);opacity:.85}
+.lantern svg{width:100%;overflow:visible}
+.lantern .fl{fill:color-mix(in srgb,var(--ink) 25%,transparent);transition:fill .8s var(--d),filter .8s var(--d)}
+.lanterns.lit .fl{fill:var(--c);filter:drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 10px var(--c))}
+.lanterns.lit .lantern{animation:flick 4s var(--d) infinite}
+@keyframes flick{0%,100%{opacity:.85}47%{opacity:.85}50%{opacity:.6}53%{opacity:.85}}
+.lantern-note{flex-basis:100%;text-align:center;font-size:13px;color:var(--soft);margin:10px 0 0;font-style:italic}
+
+/* ===== Газета «Вестник» ===== */
+.paper{position:relative;background:#f4ead6;color:#1c2a4a;padding:22px 20px 26px;text-align:center;display:grid;gap:12px;justify-items:center;
+  box-shadow:0 14px 30px rgba(28,42,74,.18);transform:rotate(-1deg);border:1px solid #d8c7a5;
+  background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(28,42,74,.04) 27px 28px)}
+.paper-head{width:100%;display:grid;gap:2px;border-top:3px double #1c2a4a;border-bottom:3px double #1c2a4a;padding:8px 0}
+.paper-head b{font:44px/1 "Poiret One",serif;letter-spacing:.2em}
+.paper-head small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.paper-title{font:700 20px/1.2 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.05em;margin:4px 0 0}
+.paper p{margin:0;max-width:34ch}
+.paper .btn{--ink:#1c2a4a;--bg:#f1e6d2;background:#1c2a4a;color:#f1e6d2}
+:root.night .paper{background-color:#efe3c9}
+.toast b{letter-spacing:.1em}

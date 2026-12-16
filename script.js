@@ -160,3 +160,7 @@ if (strip && !calm) {
   }, { threshold: .6 });
   hint.observe(strip);
 }
+
+// ===== Фонари зажигаются, когда до них долистали =====
+const lan = document.getElementById('lanterns');
+if (lan) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { lan.classList.add('lit'); o.disconnect(); } }, { threshold: .5 }).observe(lan);
