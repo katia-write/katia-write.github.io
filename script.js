@@ -69,22 +69,31 @@ const lampColors = ['#f6d27a', '#e8e07a', '#9fd88a', '#7fc6d6', '#7f9be0', '#b08
 const headSvg = `<svg viewBox="0 0 40 60" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="3" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M19 5h2v4h-2z"/><path d="M6 18h28l-6-9H12z"/><path d="M4 18h32v2.5H4z"/><path d="M11 44h18l-3 5H14z"/><path d="M17 49h6l-1 6h-4z"/><circle cx="20" cy="57.5" r="1.8"/></g><path class="fl" d="M8 20.5h24l-3 23.5H11z"/><path d="M8 20.5h24l-3 23.5H11zM20 20.5V44M14 20.5l1 23.5M26 20.5l-1 23.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>`;
 let k = 0;
 const rnd = (a, b) => a + Math.random() * (b - a);
-document.querySelectorAll('main .block, .foot').forEach(sec => {
-  const n = 1 + Math.floor(Math.random() * 3);
-  for (let j = 0; j < n; j++) {
+// Фонари разбросаны по всей длине страницы
+const layer = document.createElement('div');
+layer.className = 'lamps-layer';
+layer.setAttribute('aria-hidden', 'true');
+document.body.prepend(layer);
+const placeLamps = () => {
+  layer.innerHTML = '';
+  const H = document.documentElement.scrollHeight, narrow = innerWidth < 720;
+  for (let y = rnd(60, 160); y < H - 80; y += rnd(narrow ? 260 : 200, narrow ? 420 : 340)) {
     const el = document.createElement('span');
     el.className = 'glowlamp';
     el.style.setProperty('--c', lampColors[Math.floor(Math.random() * lampColors.length)]);
     const side = Math.random() < .5;
-    const narrow = innerWidth < 720;
-    el.style.left = (side ? rnd(0.5, narrow ? 4 : 22) : rnd(narrow ? 87 : 78, narrow ? 91 : 96)).toFixed(1) + '%';
-    el.style.top = rnd(4, 80).toFixed(0) + '%';
+    el.style.left = (side ? rnd(0.5, narrow ? 4 : 20) : rnd(narrow ? 87 : 78, narrow ? 91 : 95)).toFixed(1) + '%';
+    el.style.top = y.toFixed(0) + 'px';
     el.style.setProperty('--k', rnd(.6, 1.25).toFixed(2));
     el.style.setProperty('--sw', rnd(4, 8).toFixed(1) + 's');
     el.innerHTML = headSvg;
-    sec.prepend(el);
+    layer.append(el);
+    if (document.body.classList.contains('lit')) streetsObs().observe(el);
   }
-});
+};
+let _so; const streetsObs = () => _so || (_so = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && document.body.classList.contains('lit')) { e.target.classList.add('on'); _so.unobserve(e.target); }
+}), { threshold: .5 }));
 // Сияющие шарики по всему экрану
 const motes = document.createElement('div');
 motes.className = 'motes';
@@ -95,9 +104,7 @@ for (let i = 0; i < 34; i++) {
   motes.append(m);
 }
 document.body.append(motes);
-const streets = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting && document.body.classList.contains('lit')) { e.target.classList.add('on'); streets.unobserve(e.target); }
-}), { threshold: .5 });
+const streets = streetsObs();
 const lightUp = on => {
   document.body.classList.toggle('lit', on);
   [lamp, lighter].forEach(b => { if (b) { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Погасить фонари' : 'Зажечь фонари'); } });
@@ -105,6 +112,9 @@ const lightUp = on => {
   try { localStorage.setItem('lit', on ? '1' : '0'); } catch (e) {}
 };
 [lamp, lighter].forEach(b => b && b.addEventListener('click', () => lightUp(!document.body.classList.contains('lit'))));
+placeLamps();
+addEventListener('load', () => { placeLamps(); if (document.body.classList.contains('lit')) document.querySelectorAll('.glowlamp').forEach(el => streets.observe(el)); });
+let _rt; addEventListener('resize', () => { clearTimeout(_rt); _rt = setTimeout(placeLamps, 400); });
 try { if (localStorage.getItem('lit') === '1') lightUp(true); } catch (e) {}
 
 // ===== Плашка «Фонарщик зажигает фонари…» (один раз) =====
