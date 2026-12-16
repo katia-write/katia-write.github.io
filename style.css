@@ -530,3 +530,20 @@ body{position:relative}
   .hero .d2,.hero .d4{right:calc((100vw - 1100px)/4 - var(--w)/2 + 10px)}
 }
 .mail:not(.open) .sheet-l{transition:transform .9s cubic-bezier(.5,0,.8,.4),opacity .4s .55s}
+
+/* ===== Асимметрия декора: разная высота, наклон, размер и отступ ===== */
+.d6{rotate:-7deg}.d2{rotate:9deg}.d3{rotate:-4deg}.d4{rotate:12deg}
+@media(max-width:719px){
+  .d6{top:12%;width:46px}.d2{top:20%;width:40px}
+  .d3{bottom:5%;width:40px}.d4{bottom:1.5%;width:36px}
+}
+@media(min-width:1240px){
+  .hero .d6{top:17%;--w:clamp(46px,calc((100vw - 1100px)/2 - 50px),76px)}
+  .hero .d2{top:36%;--w:clamp(40px,calc((100vw - 1100px)/2 - 70px),60px)}
+  .hero .d3{bottom:24%;--w:clamp(44px,calc((100vw - 1100px)/2 - 60px),66px)}
+  .hero .d4{bottom:6%;--w:clamp(38px,calc((100vw - 1100px)/2 - 80px),54px)}
+  .hero .d6{left:calc((100vw - 1100px)/4 - var(--w)/2 - 6px)}
+  .hero .d3{left:calc((100vw - 1100px)/4 - var(--w)/2 + 22px)}
+  .hero .d2{right:calc((100vw - 1100px)/4 - var(--w)/2 + 26px)}
+  .hero .d4{right:calc((100vw - 1100px)/4 - var(--w)/2 - 4px)}
+}
