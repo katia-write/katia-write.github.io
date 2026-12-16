@@ -109,13 +109,12 @@ const lightUp = on => {
   document.body.classList.toggle('lit', on);
   [lamp, lighter].forEach(b => { if (b) { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Погасить фонари' : 'Зажечь фонари'); } });
   document.querySelectorAll('.glowlamp').forEach(el => { el.classList.remove('on'); if (on) streets.observe(el); });
-  try { localStorage.setItem('lit', on ? '1' : '0'); } catch (e) {}
 };
 [lamp, lighter].forEach(b => b && b.addEventListener('click', () => lightUp(!document.body.classList.contains('lit'))));
 placeLamps();
 addEventListener('load', () => { placeLamps(); if (document.body.classList.contains('lit')) document.querySelectorAll('.glowlamp').forEach(el => streets.observe(el)); });
 let _rt; addEventListener('resize', () => { clearTimeout(_rt); _rt = setTimeout(placeLamps, 400); });
-try { if (localStorage.getItem('lit') === '1') lightUp(true); } catch (e) {}
+try { localStorage.removeItem('lit'); } catch (e) {}
 
 // ===== Плашка «Фонарщик зажигает фонари…» (один раз) =====
 const toast = document.getElementById('toast');
