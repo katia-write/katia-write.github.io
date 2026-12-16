@@ -69,18 +69,32 @@ const lampColors = ['#f6d27a', '#e8e07a', '#9fd88a', '#7fc6d6', '#7f9be0', '#b08
 const headSvg = `<svg viewBox="0 0 40 60" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="3" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M19 5h2v4h-2z"/><path d="M6 18h28l-6-9H12z"/><path d="M4 18h32v2.5H4z"/><path d="M11 44h18l-3 5H14z"/><path d="M17 49h6l-1 6h-4z"/><circle cx="20" cy="57.5" r="1.8"/></g><path class="fl" d="M8 20.5h24l-3 23.5H11z"/><path d="M8 20.5h24l-3 23.5H11zM20 20.5V44M14 20.5l1 23.5M26 20.5l-1 23.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>`;
 let k = 0;
 const rnd = (a, b) => a + Math.random() * (b - a);
-document.querySelectorAll('main .block, .foot').forEach((sec, n) => {
-  ['l', 'r'].forEach((side, j) => {
+document.querySelectorAll('main .block, .foot').forEach(sec => {
+  const n = 1 + Math.floor(Math.random() * 3);
+  for (let j = 0; j < n; j++) {
     const el = document.createElement('span');
-    el.className = 'glowlamp ' + side;
-    el.style.setProperty('--c', lampColors[k++ % lampColors.length]);
-    el.style.top = ((n + j) % 2 ? 46 : 14) + '%';
-    let sparks = '';
-    for (let i = 0; i < 12; i++) sparks += `<i style="--x:${rnd(-60, 50).toFixed(0)}px;--y:${rnd(0, 90).toFixed(0)}px;--s:${rnd(2, 5).toFixed(1)}px;--dx:${rnd(-30, 30).toFixed(0)}px;--t:${rnd(3, 6).toFixed(1)}s;--d:${rnd(0, 4).toFixed(1)}s"></i>`;
-    el.innerHTML = headSvg + sparks;
+    el.className = 'glowlamp';
+    el.style.setProperty('--c', lampColors[Math.floor(Math.random() * lampColors.length)]);
+    const side = Math.random() < .5;
+    const narrow = innerWidth < 720;
+    el.style.left = (side ? rnd(0.5, narrow ? 4 : 22) : rnd(narrow ? 87 : 78, narrow ? 91 : 96)).toFixed(1) + '%';
+    el.style.top = rnd(4, 80).toFixed(0) + '%';
+    el.style.setProperty('--k', rnd(.6, 1.25).toFixed(2));
+    el.style.setProperty('--sw', rnd(4, 8).toFixed(1) + 's');
+    el.innerHTML = headSvg;
     sec.prepend(el);
-  });
+  }
 });
+// Сияющие шарики по всему экрану
+const motes = document.createElement('div');
+motes.className = 'motes';
+motes.setAttribute('aria-hidden', 'true');
+for (let i = 0; i < 34; i++) {
+  const m = document.createElement('i');
+  m.style.cssText = `left:${rnd(0, 100).toFixed(1)}%;top:${rnd(0, 100).toFixed(1)}%;--c:${lampColors[i % lampColors.length]};--s:${rnd(3, 7).toFixed(1)}px;--t:${rnd(9, 18).toFixed(1)}s;--d:${rnd(-18, 0).toFixed(1)}s;--dx:${rnd(-40, 40).toFixed(0)}px;--dy:${rnd(-120, -40).toFixed(0)}px`;
+  motes.append(m);
+}
+document.body.append(motes);
 const streets = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting && document.body.classList.contains('lit')) { e.target.classList.add('on'); streets.unobserve(e.target); }
 }), { threshold: .5 });
