@@ -175,3 +175,14 @@ if (zep && drop) {
   drop.addEventListener('click', e => { if (e.target === drop) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !drop.hidden) close(); });
 }
+
+// ===== Если картинка не загрузилась (плохой интернет), пробуем ещё раз =====
+document.querySelectorAll('img').forEach(img => {
+  img.addEventListener('error', () => {
+    const n = +(img.dataset.retry || 0);
+    if (n >= 2) return;
+    img.dataset.retry = n + 1;
+    setTimeout(() => { img.src = img.src.split('?')[0] + '?r=' + Date.now(); }, 800 * (n + 1));
+  });
+  if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) img.dispatchEvent(new Event('error'));
+});
