@@ -253,3 +253,7 @@ h1{letter-spacing:.02em}
 @media (prefers-reduced-motion:reduce){.inner::before{animation:none}}
 
 .epigraph{font:italic 600 17px/1.4 Manrope,sans-serif;color:var(--gold);border-left:2px solid var(--gold);padding-left:12px;margin:4px 0 14px!important}
+
+.soc{gap:8px;flex-wrap:nowrap}
+.soc a{width:46px;height:46px}
+.soc a svg{width:20px;height:20px}
