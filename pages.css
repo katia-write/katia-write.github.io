@@ -152,8 +152,30 @@ blockquote{margin:.4em 0 .9em;padding:0 0 0 12px;border-left:2px solid var(--pri
 .sheet[data-k="splet"] .mast .name{font-family:"Lobster","Playfair Display",serif;font-weight:400;text-transform:none;font-size:clamp(40px,12vw,72px);letter-spacing:0}
 .sheet[data-k="splet"] .mast .name small,.sheet[data-k="vest"] .mast .name small{font-family:"Old Standard TT",serif}
 
-/* ===== Путеводитель: заметки висят на гвоздике и покачиваются при листании ===== */
-.gcard.sheet{transform:rotate(var(--a,0deg));transform-origin:50% -30px;margin-top:40px;transition:none;overflow:visible}
-.gcard.sheet::before{content:"";position:absolute;left:50%;top:-40px;width:min(64%,320px);height:42px;translate:-50% 0;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 42' preserveAspectRatio='none'%3E%3Cpath d='M50 8 2 42M50 8 98 42' stroke='%23b08a52' stroke-width='1.2' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.gcard.sheet::after{content:"";position:absolute;left:50%;top:-38px;width:12px;height:12px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3d58f,#a8782f 60%,#5e3f14);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+/* ===== Путеводитель: карточки стопкой — нижние наезжают на верхние, у верхних виден заголовок ===== */
+.gcard.sheet{position:sticky;transform:none;box-shadow:0 -10px 24px rgba(0,0,0,.35),inset 10px 0 18px -12px rgba(80,50,20,.45)}
+.gcard.sheet:nth-of-type(1){top:70px}.gcard.sheet:nth-of-type(2){top:142px}.gcard.sheet:nth-of-type(3){top:214px}.gcard.sheet:nth-of-type(4){top:286px}
+.gcard summary h2{margin-top:0}
+/* ===== Названия газет в духе 1920-х ===== */
+.sheet[data-k~="vest"] .mast .name{font-family:"Playfair Display SC","Playfair Display",serif;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(32px,9.5vw,58px)}
+.sheet[data-k~="vest"] .mast .nm::before,.sheet[data-k~="vest"] .mast .nm::after{content:"✦";font-size:.32em;vertical-align:middle;margin:0 .5em;letter-spacing:0}
+.sheet[data-k~="splet"] .mast .name{font-family:"Kelly Slab","Playfair Display",serif;font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(36px,11vw,66px);text-shadow:2px 2px 0 #efe2c4,3.5px 3.5px 0 currentColor}
+
+/* ===== Доска объявлений ===== */
+.adsboard{margin-top:10px}
+.adsboard[hidden]{display:none}
+.board-title{text-align:center;color:#f1e6d2;margin:10px 0 18px;font:400 clamp(30px,8vw,44px)/1 "Poiret One",serif}
+.board-title small{display:block;font:11px/1.6 "PT Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#c08a3e;margin-top:6px}
+.adsboard .ad{position:relative;color:var(--print);background:linear-gradient(160deg,var(--old),var(--old2));font-family:"Old Standard TT",Georgia,serif;box-shadow:0 10px 24px rgba(0,0,0,.3);border:0;outline:2px solid var(--print);outline-offset:-8px;padding:20px 20px 18px}
+.adsboard .ad.leaflet{background:#d9c79c;outline-style:double;outline-width:4px}
+.adsboard .ad h3{font-family:"Oranienbaum","Playfair Display",serif;font-weight:400}
+.redline{background:linear-gradient(transparent 0 84%,rgba(196,30,30,.85) 84% 92%,transparent 92%) no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 1px}
+.pencil{display:block;margin-top:8px;font:600 20px/1 Caveat,"Bad Script",cursive;text-align:right;transform:rotate(-3deg)}
+.pencil.red{color:#c41e1e}.pencil.blue{color:#1f4fb3}
+.circled{padding:26px 26px 20px}
+.bluecircle{position:absolute;inset:-6px -4px;width:calc(100% + 8px);height:calc(100% + 12px);pointer-events:none;overflow:visible}
+.bluecircle path{fill:none;stroke:#1f4fb3;stroke-width:2.6;stroke-linecap:round;opacity:.85}
+.mast .name small{text-shadow:none}
+.gcard summary{display:flex;flex-direction:column;align-items:center}
+.gcard summary h2{order:-1;margin:0 0 12px}
+.gcard.sheet{padding-top:16px}

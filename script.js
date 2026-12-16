@@ -89,7 +89,7 @@ const placeLamps = (extend) => {
     const hit = busy.find(([a, b]) => lampY > a && lampY < b);
     if (hit && (narrow || hit[1] - hit[0] < 400)) { lampY = hit[1] + rnd(10, 60); continue; }
     const y = lampY;
-    lampY += rnd(narrow ? 260 : 200, narrow ? 420 : 340);
+    lampY += rnd(narrow ? 150 : 200, narrow ? 260 : 340);
     const el = document.createElement('span');
     el.className = 'glowlamp';
     el.style.setProperty('--c', lampColors[Math.floor(Math.random() * lampColors.length)]);

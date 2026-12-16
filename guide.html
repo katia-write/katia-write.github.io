@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Lobster&family=Oranienbaum&family=Ruslan+Display&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Poiret+One&family=PT+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pages.css?v=5">
+<link rel="stylesheet" href="pages.css?v=6">
 <script>document.documentElement.classList.add('night')</script>
 </head>
 <body>
@@ -99,23 +99,6 @@
 
 <script>
 document.querySelectorAll('.sheet').forEach(s => { const b = document.createElement('button'); b.type = 'button'; b.className = 'fold'; b.textContent = 'Свернуть ↑'; b.onclick = () => { s.open = false; s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; s.append(b); });
-</script>
-<script>
-// Заметки висят на гвоздике: при листании раскачиваются и плавно успокаиваются
-(() => {
-  const cards = [...document.querySelectorAll('.gcard')];
-  let a = 0, v = 0, lastY = scrollY, raf = 0;
-  const step = () => {
-    v += -a * 0.06; v *= 0.92; a = Math.max(-7, Math.min(7, a + v));           // пружинка с затуханием
-    cards.forEach((c, i) => c.style.setProperty('--a', (a * (c.open ? .25 : 1) * (i % 2 ? -1 : 1) * (0.8 + (i % 3) * .15)).toFixed(2) + 'deg'));
-    raf = (Math.abs(a) > .01 || Math.abs(v) > .01) ? requestAnimationFrame(step) : 0;
-  };
-  addEventListener('scroll', () => {
-    const dy = scrollY - lastY; lastY = scrollY;
-    v += Math.max(-1.2, Math.min(1.2, dy * 0.02));
-    if (!raf) raf = requestAnimationFrame(step);
-  }, { passive: true });
-})();
 </script>
 </body>
 </html>
