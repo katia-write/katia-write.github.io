@@ -2,7 +2,7 @@
 
 Сайт автора: книга «В тени газолиновых фонарей», мир Сан-Мэдисона и все соцсети.
 
-Адрес: https://ekatirinacloud2-ops.github.io
+Адрес: https://katia-write.github.io
 
 - `index.html` — тексты и разделы
 - `style.css` — цвета и оформление (день и ночь)
