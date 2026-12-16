@@ -1,0 +1,132 @@
+/* ===== Цвета. День и ночь ===== */
+:root{
+  --bg:#f1e6d2; --paper:#f8f0e1; --ink:#1c2a4a; --soft:#5a6580;
+  --brass:#c08a3e; --navy:#1c2a4a; --cream:#f1e6d2; --flame:#c08a3e; --halo:0;
+  --shadow:0 10px 30px rgba(28,42,74,.12);
+}
+:root.night{
+  --bg:#141c33; --paper:#1d2946; --ink:#f1e6d2; --soft:#b9bfd0;
+  --flame:#f4c77a; --halo:.55; --shadow:0 10px 40px rgba(0,0,0,.35);
+}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;transition:background .8s,color .8s}
+h1,h2,h3{font-family:"Poiret One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+/* ===== Шапка ===== */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .35s,background .8s;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.bar.up{transform:translateY(-110%)}
+.logo{font:22px/1 "Poiret One",serif;text-decoration:none;margin-right:auto;white-space:nowrap}
+.star{color:var(--brass)}
+.menu{display:none;gap:22px;font-size:14px;font-weight:600}
+.menu a{text-decoration:none;opacity:.8}.menu a:hover{opacity:1}
+@media(min-width:720px){.menu{display:flex}}
+.lamp{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--ink)}
+.lamp svg{width:16px;height:28px}
+.lamp .flame{fill:var(--flame);transition:fill .6s}
+:root.night .lamp{box-shadow:0 0 18px rgba(244,199,122,.5)}
+.lamp:focus-visible,.btn:focus-visible,.door:focus-visible .frame,.big:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+/* ===== Первый экран ===== */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:90px 20px 70px;overflow:hidden}
+.deco{position:absolute;color:var(--ink);opacity:.8;pointer-events:none;will-change:transform}
+.d1{left:-10px;top:12%;width:90px}.d2{right:-6px;top:18%;width:80px}.d3{left:3%;bottom:3%;width:64px}.d4{right:4%;bottom:5%;width:70px}.d5{left:44%;top:9%;width:40px;opacity:.5}
+.deco .lit{fill:var(--flame);transition:fill .6s}
+:root.night .deco .lit{filter:drop-shadow(0 0 6px #f4c77a)}
+.zeppelin{position:absolute;top:17%;left:-160px;width:120px;color:var(--ink);opacity:.18;animation:fly 38s linear infinite;pointer-events:none}
+@keyframes fly{to{transform:translateX(calc(100vw + 320px)) translateY(-20px)}}
+.glow{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(var(--brass),transparent 65%);opacity:.18;filter:blur(8px);transition:opacity .8s}
+.g1{left:-70px;top:4%}.g2{right:-90px;bottom:8%}
+:root.night .glow{opacity:.32}
+.inner{position:relative;max-width:460px;display:grid;gap:18px;justify-items:center}
+.art{width:min(60vw,240px);aspect-ratio:3/4;border-radius:120px 120px 14px 14px;background:var(--navy);display:grid;place-items:end center;overflow:hidden;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--ink);animation:rise 1s both}
+.art svg,.art img{width:100%;height:100%;object-fit:cover}
+.art .halo{fill:#f4c77a;opacity:calc(.2 + var(--halo));transition:opacity .8s}
+h1{font-size:clamp(46px,12vw,72px);animation:rise 1s .15s both}
+.lead{margin:0;color:var(--soft);font-size:17px;max-width:30ch;animation:rise 1s .3s both}
+.inner .btn{animation:rise 1s .45s both}
+.soc{animation:rise 1s .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.btn{display:block;width:100%;max-width:340px;padding:17px 22px;border-radius:40px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:17px;text-align:center;transition:transform .2s,box-shadow .3s,background .8s,color .8s;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:shine 4.5s 2s infinite}
+@keyframes shine{30%,100%{transform:translateX(100%)}}
+.btn:hover{box-shadow:0 8px 24px rgba(192,138,62,.35)}
+.btn:active{transform:scale(.97)}
+.soc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.soc a{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background .3s,color .3s,transform .2s}
+.soc a svg{width:22px;height:22px;fill:currentColor}
+.soc a:hover{background:var(--ink);color:var(--bg);transform:translateY(-3px)}
+.soc a.soon{opacity:.45}
+.down{position:absolute;bottom:18px;left:50%;translate:-50% 0;text-decoration:none;font-size:22px;opacity:.6;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* ===== Общие блоки ===== */
+.block{padding:64px 20px;max-width:760px;margin:auto}
+h2{font-size:clamp(34px,8vw,48px);text-align:center;margin-bottom:28px;display:flex;align-items:center;gap:14px}
+h2::before,h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ink))}
+h2::after{background:linear-gradient(270deg,transparent,var(--ink))}
+h2 span{white-space:nowrap}
+.sub{text-align:center;color:var(--soft);margin:-14px 0 24px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== Книга ===== */
+.book{display:grid;gap:22px;background:var(--paper);padding:22px;border-radius:22px;box-shadow:var(--shadow);transition:background .8s}
+@media(min-width:620px){.book{grid-template-columns:220px 1fr;align-items:center;padding:30px}}
+.cover,.cover-img{width:min(62vw,220px);margin:auto;aspect-ratio:2/3;border-radius:4px 10px 10px 4px;box-shadow:-6px 0 0 #0f1830 inset,0 18px 40px rgba(0,0,0,.35);transition:transform .2s}
+.cover{background:linear-gradient(160deg,#24345c,#111a31);color:#f1e6d2;display:grid;grid-template-rows:auto 1fr auto;text-align:center;padding:18px 14px 0;overflow:hidden;border:1px solid #c08a3e55}
+.cover small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.cover span{font:24px/1.1 "Poiret One",serif;align-self:center;text-transform:uppercase}
+.cover svg{width:100%;display:block}
+.kicker{margin:0;color:var(--brass);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.book h3{font-size:30px;margin:6px 0 12px}
+.book-text p{margin:0 0 10px}
+.book-text .btn{margin-top:18px}
+.small{font-size:13px;color:var(--soft);margin-top:10px!important}
+
+/* ===== Двери ===== */
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.door{all:unset;cursor:pointer;display:grid;gap:10px;justify-items:center;text-align:center;font-weight:700;font-size:15px;perspective:700px}
+.frame{position:relative;width:100%;aspect-ratio:1/2;border-radius:80px 80px 4px 4px;background:var(--brass);overflow:hidden;border:2px solid var(--ink)}
+.behind{position:absolute;inset:0;display:grid;place-content:center;gap:8px;background:radial-gradient(circle at 50% 30%,#2c3f6e,#141c33);color:#f1e6d2;font-size:13px;padding:10px;line-height:1.3}
+.behind i{font-style:normal;font-size:26px}
+.behind em{font-style:normal;color:#f4c77a;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.leaf{position:absolute;inset:0;background:var(--paper);border-radius:inherit;transform-origin:left;transition:transform .8s cubic-bezier(.3,.7,.2,1),background .8s;display:grid;place-items:center;box-shadow:inset 0 0 0 8px color-mix(in srgb,var(--ink) 8%,transparent)}
+.leaf::before{content:"";position:absolute;inset:18% 18% 50%;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:60px 60px 2px 2px}
+.leaf::after{content:"";position:absolute;right:14%;top:56%;width:9px;height:9px;border-radius:50%;background:var(--brass)}
+.door:hover .leaf{transform:rotateY(-12deg)}
+.door.open .leaf{transform:rotateY(-78deg)}
+.door.knock .frame{animation:knock .3s}
+@keyframes knock{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+
+/* ===== Крупные ссылки ===== */
+.big-links{display:grid;gap:12px}
+@media(min-width:620px){.big-links{grid-template-columns:1fr 1fr}}
+.big{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:20px 22px;border-radius:18px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:18px;transition:transform .2s,background .8s,color .8s}
+.big small{opacity:.7;font-size:13px}
+.big:not(.soon)::after{content:"→";transition:transform .2s}
+.big:hover::after{transform:translateX(4px)}
+.big:active{transform:scale(.98)}
+.big.soon{background:transparent;color:var(--ink);border:1.5px dashed color-mix(in srgb,var(--ink) 40%,transparent);cursor:default}
+
+/* ===== Вопрос ===== */
+.letter{background:var(--paper);border-radius:22px;padding:28px 22px;text-align:center;display:grid;justify-items:center;gap:16px;box-shadow:var(--shadow);transition:background .8s;position:relative}
+.letter::before{content:"✉";font-size:34px;color:var(--brass)}
+.letter p{margin:0;max-width:34ch}
+
+/* ===== Подвал ===== */
+.foot{text-align:center;padding:40px 20px 120px;background:var(--navy);color:#f1e6d2}
+.motto{letter-spacing:.25em;text-transform:uppercase;font-size:12px;margin:0 0 6px;opacity:.8}
+.sign{font:40px/1 Caveat,cursive;margin:0;color:#f4c77a;transform:rotate(-4deg)}
+
+/* ===== Плашка фонарщика ===== */
+.toast{position:fixed;z-index:30;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:440px;margin:auto;background:var(--navy);color:#f1e6d2;padding:14px 16px;border-radius:16px;display:flex;gap:12px;align-items:center;font-size:14px;transition:transform .5s,opacity .5s;box-shadow:0 10px 30px rgba(0,0,0,.25);border:1px solid #c08a3e66}
+.toast button{all:unset;cursor:pointer;padding:11px 16px;border-radius:20px;background:#f1e6d2;color:#1c2a4a;font-weight:700;white-space:nowrap}
+.toast.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .deco{transform:none!important}.reveal{opacity:1;transform:none}
+}
