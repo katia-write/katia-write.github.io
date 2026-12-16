@@ -292,10 +292,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 @media(max-width:719px){body::before{-webkit-mask:radial-gradient(ellipse 62% 70% at 50% 50%,transparent 40%,#000 100%);mask:radial-gradient(ellipse 62% 70% at 50% 50%,transparent 40%,#000 100%)}}
 
 /* ===== Дирижабль, который можно поймать ===== */
-.zeppelin{all:unset;cursor:pointer;position:absolute;top:9%;left:-180px;width:130px;padding:14px;color:var(--ink);opacity:.55;animation:fly 32s linear infinite;z-index:3;-webkit-tap-highlight-color:transparent}
+.zeppelin{all:unset;cursor:pointer;position:absolute;top:9%;left:-200px;width:160px;padding:14px;color:var(--ink);opacity:.9;animation:fly 32s linear infinite;z-index:3;-webkit-tap-highlight-color:transparent}
 .zeppelin svg{width:100%;display:block;pointer-events:none;animation:bobz 3s ease-in-out infinite}
 @keyframes bobz{50%{transform:translateY(-5px) rotate(-2deg)}}
-.zeppelin:hover,.zeppelin:focus-visible{opacity:.75;animation-play-state:paused}
+.zeppelin:hover,.zeppelin:focus-visible{opacity:1;animation-play-state:paused}
 .zeppelin.caught{animation-play-state:paused;opacity:.9}
 .zeppelin::after{content:"поймай меня";position:absolute;left:50%;top:100%;translate:-50% 0;font:16px/1 Caveat,cursive;color:var(--brass);white-space:nowrap;opacity:0;transition:opacity .3s}
 .zeppelin:hover::after{opacity:1}
@@ -311,3 +311,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .note-card .btn{background:#1c2a4a;color:#f1e6d2}
 .note-x{all:unset;cursor:pointer;position:absolute;top:10px;right:12px;font-size:16px;opacity:.6;padding:4px}
 @media (prefers-reduced-motion:reduce){.zeppelin{animation:none;left:auto;right:12%}.drop>*{animation:none}}
+
+.zeppelin::after{display:none}
+:root.night .zeppelin text{fill:#1c2a4a}
