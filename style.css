@@ -177,3 +177,77 @@ h2 span{white-space:nowrap}
 .lightbox .nav{all:unset;cursor:pointer;position:fixed;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;background:rgba(241,230,210,.92);color:#1c2a4a;display:grid;place-items:center;font-size:34px;line-height:1}
 .lightbox .prev{left:10px}.lightbox .next{right:10px}
 .lightbox .count{position:fixed;left:0;right:0;bottom:14px;margin:0;text-align:center;color:#f1e6d2;font-size:14px;letter-spacing:.1em}
+
+/* =========================================================
+   АР-ДЕКО: золотые рамки, веера, лучи, ступенчатые углы
+   ========================================================= */
+:root{--gold:#c08a3e;--gold2:#d9ad62}
+:root.night{--gold:#d9ad62}
+
+/* лёгкий узор из вееров по фону */
+body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2740%27%20viewBox%3D%270%200%2080%2040%27%20fill%3D%27none%27%20stroke%3D%27%23c08a3e%27%20stroke-width%3D%27.8%27%20opacity%3D%27.18%27%3E%3Cpath%20d%3D%27M0%2040a40%2040%200%200%201%2080%200M10%2040a30%2030%200%200%201%2060%200M20%2040a20%2020%200%200%201%2040%200M30%2040a10%2010%200%200%201%2020%200%27/%3E%3C/svg%3E");background-size:80px 40px}
+
+/* заголовки разделов: двойная золотая линия и ромб */
+h2::before,h2::after{height:5px;background:none;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);opacity:.8}
+h2 span{position:relative;padding:0 6px}
+h2 span::before,h2 span::after{content:"◆";font-size:10px;color:var(--gold);vertical-align:middle;margin:0 10px;position:relative;top:-4px}
+.kicker{letter-spacing:.3em}
+
+/* веер-разделитель между разделами */
+.block::before{content:"";display:block;width:160px;height:54px;margin:0 auto 26px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%2040%27%20fill%3D%27none%27%20stroke%3D%27%23c08a3e%27%20stroke-width%3D%271.2%27%3E%3Cpath%20d%3D%27M0%2030h44M76%2030h44%27/%3E%3Cpath%20d%3D%27M0%2034h40M80%2034h40%27/%3E%3Cpath%20d%3D%27M60%2034%2046%2014M60%2034%2052%2010M60%2034V8M60%2034l8-24M60%2034l14-20%27/%3E%3Cpath%20d%3D%27M44%2030a16%2016%200%200%201%2032%200%27/%3E%3Cpath%20d%3D%27M60%202l3%203-3%203-3-3z%27%20fill%3D%27%23c08a3e%27/%3E%3C/svg%3E") center/contain no-repeat}
+.hero+.block::before{display:none}
+
+/* первый экран: солнечные лучи за аркой */
+.inner::before{content:"";position:absolute;left:50%;top:min(30vw,120px);width:min(150vw,640px);aspect-ratio:1;translate:-50% -50%;z-index:-1;
+  background:repeating-conic-gradient(from 0deg,var(--gold) 0 1.2deg,transparent 1.2deg 10deg);
+  -webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);opacity:.35;animation:spin 120s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.art{box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--gold),0 0 0 10px var(--bg),0 0 0 11px var(--ink);position:relative}
+h1{letter-spacing:.02em}
+.lead{font-style:normal}
+.inner::after{content:"";width:120px;height:14px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2740%27%20height%3D%2714%27%20viewBox%3D%270%200%2040%2014%27%20fill%3D%27none%27%20stroke%3D%27%23c08a3e%27%20stroke-width%3D%271.2%27%3E%3Cpath%20d%3D%27M0%2013%2010%203l10%2010%2010-10%2010%2010%27/%3E%3C/svg%3E") center/40px 14px repeat-x;order:2;opacity:.9}
+.art{order:0} h1{order:1} .lead{order:3} .inner .btn{order:4} .soc{order:5}
+
+/* кнопки: тонкая золотая рамка внутри */
+.btn{box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px var(--gold)}
+.btn:hover{box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px var(--gold),0 8px 24px rgba(192,138,62,.35)}
+.soc a{border-color:var(--gold);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px color-mix(in srgb,var(--ink) 40%,transparent)}
+
+/* карточки книги и письма: рамка с ар-деко углами */
+.book,.letter{position:relative;border-radius:4px;outline:1px solid var(--gold);outline-offset:-10px;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2040%27%20fill%3D%27none%27%20stroke%3D%27%23c08a3e%27%20stroke-width%3D%271.2%27%3E%3Cg%20transform%3D%27%27%3E%3Cpath%20d%3D%27M2%2038V2h36%27/%3E%3Cpath%20d%3D%27M7%2038V7h31%27/%3E%3Cpath%20d%3D%27M2%2014h5M14%202v5%27/%3E%3Cpath%20d%3D%27M12%2012h8M12%2012v8M12%2012l6%206%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%271.6%27%20fill%3D%27%23c08a3e%27%20stroke%3D%27none%27/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2040%27%20fill%3D%27none%27%20stroke%3D%27%23c08a3e%27%20stroke-width%3D%271.2%27%3E%3Cg%20transform%3D%27matrix%28-1%200%200%201%2040%200%29%27%3E%3Cpath%20d%3D%27M2%2038V2h36%27/%3E%3Cpath%20d%3D%27M7%2038V7h31%27/%3E%3Cpath%20d%3D%27M2%2014h5M14%202v5%27/%3E%3Cpath%20d%3D%27M12%2012h8M12%2012v8M12%2012l6%206%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%271.6%27%20fill%3D%27%23c08a3e%27%20stroke%3D%27none%27/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2040%27%20fill%3D%27none%27%20stroke%3D%27%23c08a3e%27%20stroke-width%3D%271.2%27%3E%3Cg%20transform%3D%27matrix%281%200%200%20-1%200%2040%29%27%3E%3Cpath%20d%3D%27M2%2038V2h36%27/%3E%3Cpath%20d%3D%27M7%2038V7h31%27/%3E%3Cpath%20d%3D%27M2%2014h5M14%202v5%27/%3E%3Cpath%20d%3D%27M12%2012h8M12%2012v8M12%2012l6%206%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%271.6%27%20fill%3D%27%23c08a3e%27%20stroke%3D%27none%27/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2040%27%20fill%3D%27none%27%20stroke%3D%27%23c08a3e%27%20stroke-width%3D%271.2%27%3E%3Cg%20transform%3D%27matrix%28-1%200%200%20-1%2040%2040%29%27%3E%3Cpath%20d%3D%27M2%2038V2h36%27/%3E%3Cpath%20d%3D%27M7%2038V7h31%27/%3E%3Cpath%20d%3D%27M2%2014h5M14%202v5%27/%3E%3Cpath%20d%3D%27M12%2012h8M12%2012v8M12%2012l6%206%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%271.6%27%20fill%3D%27%23c08a3e%27%20stroke%3D%27none%27/%3E%3C/g%3E%3C/svg%3E");
+  background-position:6px 6px,calc(100% - 6px) 6px,6px calc(100% - 6px),calc(100% - 6px) calc(100% - 6px);
+  background-size:40px 40px;background-repeat:no-repeat}
+.book{background-color:var(--paper)} .letter{background-color:var(--paper)}
+.book>*,.letter>*{position:relative}
+.book{padding:30px} .letter{padding:40px 26px}
+/* поворачиваем углы: правый верхний, левый нижний, правый нижний */
+.book::before,.letter::before{display:none}
+.cover-img{outline:1px solid var(--gold);outline-offset:6px}
+
+/* большие кнопки соцсетей: срезанные уголки */
+.big{border-radius:0;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
+  box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 5px var(--gold)}
+.big b{letter-spacing:.08em;text-transform:uppercase;font-size:15px}
+
+/* двери и карточки героев: золото */
+.frame{border-color:var(--gold);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--ink)}
+.leaf::before{border-color:color-mix(in srgb,var(--gold) 70%,transparent)}
+.card{border-color:var(--gold);border-radius:6px;box-shadow:0 0 0 3px var(--bg),0 0 0 4px color-mix(in srgb,var(--ink) 50%,transparent),var(--shadow)}
+.arrow{box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px var(--gold),0 6px 18px rgba(0,0,0,.25)}
+
+/* шапка: золотая линия */
+.bar{border-bottom:1px solid color-mix(in srgb,var(--gold) 50%,transparent)}
+.lamp{border-color:var(--gold)}
+
+/* подвал: зубчатый золотой бордюр и лучи */
+.foot{position:relative;overflow:hidden;border-top:3px double var(--gold)}
+.foot::before{content:"";position:absolute;left:0;right:0;top:6px;height:14px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2740%27%20height%3D%2714%27%20viewBox%3D%270%200%2040%2014%27%20fill%3D%27none%27%20stroke%3D%27%23c08a3e%27%20stroke-width%3D%271.2%27%3E%3Cpath%20d%3D%27M0%2013%2010%203l10%2010%2010-10%2010%2010%27/%3E%3C/svg%3E") 0 0/40px 14px repeat-x}
+.foot::after{content:"";position:absolute;left:50%;bottom:-200px;width:520px;aspect-ratio:1;translate:-50% 0;
+  background:repeating-conic-gradient(from 0deg,#c08a3e 0 1deg,transparent 1deg 9deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%);opacity:.25}
+.foot p{position:relative;z-index:1}
+.foot{padding-top:56px}
+
+.toast{border-radius:4px;box-shadow:inset 0 0 0 4px var(--navy),inset 0 0 0 5px #c08a3e,0 10px 30px rgba(0,0,0,.25)}
+
+@media (prefers-reduced-motion:reduce){.inner::before{animation:none}}
