@@ -68,7 +68,7 @@ const paint = () => {
   const n = root.classList.contains('night');
   lamp.setAttribute('aria-pressed', n);
   lamp.setAttribute('aria-label', n ? 'Погасить фонари (дневной режим)' : 'Зажечь фонари (ночной режим)');
-  meta.content = n ? '#141c33' : '#f1e6d2';
+  meta.content = n ? '#0a1120' : '#f1e6d2';
 };
 paint();
 lamp.addEventListener('click', () => {
