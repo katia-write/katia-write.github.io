@@ -75,10 +75,15 @@ const layer = document.createElement('div');
 layer.className = 'lamps-layer';
 layer.setAttribute('aria-hidden', 'true');
 document.body.prepend(layer);
-const placeLamps = () => {
-  layer.innerHTML = '';
-  const H = document.documentElement.scrollHeight, narrow = innerWidth < 720;
-  for (let y = rnd(60, 160); y < H - 80; y += rnd(narrow ? 260 : 200, narrow ? 420 : 340)) {
+// Фонари расставляются один раз (каждый заход по-новому) и при прокрутке не прыгают.
+// extend — только дорисовать ниже, если страница стала длиннее (догрузились картинки)
+let lampY = 0;
+const placeLamps = (extend) => {
+  const narrow = innerWidth < 720, H = document.documentElement.scrollHeight;
+  if (!extend) { layer.innerHTML = ''; lampY = rnd(60, 160); }
+  while (lampY < H - 80) {
+    const y = lampY;
+    lampY += rnd(narrow ? 260 : 200, narrow ? 420 : 340);
     const el = document.createElement('span');
     el.className = 'glowlamp';
     el.style.setProperty('--c', lampColors[Math.floor(Math.random() * lampColors.length)]);
@@ -113,8 +118,9 @@ const lightUp = on => {
 };
 [lamp, lighter].forEach(b => b && b.addEventListener('click', () => lightUp(!document.body.classList.contains('lit'))));
 placeLamps();
-addEventListener('load', () => { placeLamps(); if (document.body.classList.contains('lit')) document.querySelectorAll('.glowlamp').forEach(el => streets.observe(el)); });
-let _rt; addEventListener('resize', () => { clearTimeout(_rt); _rt = setTimeout(placeLamps, 400); });
+addEventListener('load', () => { placeLamps(true); if (document.body.classList.contains('lit')) document.querySelectorAll('.glowlamp').forEach(el => streets.observe(el)); });
+// На телефоне при прокрутке меняется высота экрана (адресная строка) — это не повод переставлять фонари
+let _rt, _lw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - _lw) < 40) return; _lw = innerWidth; clearTimeout(_rt); _rt = setTimeout(() => placeLamps(false), 400); });
 try { localStorage.removeItem('lit'); } catch (e) {}
 
 // ===== Плашка «Фонарщик зажигает фонари…» (один раз) =====
