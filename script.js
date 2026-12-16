@@ -252,16 +252,31 @@ if (mail) {
   kick();
 }
 
-// Печатная машинка: пока раздела «Обо мне» нет, показываем записку «скоро»
-const tw = document.getElementById('typewriter');
-if (tw) {
-  let t;
-  tw.addEventListener('click', () => {
-    tw.classList.add('say');
-    clearTimeout(t);
-    t = setTimeout(() => tw.classList.remove('say'), 3200);
-  });
-}
+// Значки на первом экране: первое нажатие — свечение меняет цвет и печатается записка, второе — переход в раздел
+const glowColors = ['#5aa9ff', '#5fe0a0', '#b98cff'];
+const hots = [...document.querySelectorAll('.deco.hot')];
+const typeIn = (el) => {
+  const txt = el.dataset.text || '';
+  clearInterval(el._ti);
+  el.textContent = '';
+  let i = 0;
+  if (calm) { el.textContent = txt; return; }
+  el._ti = setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(el._ti); }, 32);
+};
+const disarm = h => { h.classList.remove('say'); clearTimeout(h._t); };
+hots.forEach(h => h.addEventListener('click', e => {
+  const isLink = h.tagName === 'A';
+  if (isLink && h.classList.contains('say')) { disarm(h); return; }   // второе нажатие: переходим
+  e.preventDefault();
+  hots.forEach(o => o !== h && disarm(o));
+  h.style.setProperty('--gc', glowColors[Math.floor(Math.random() * glowColors.length)]);
+  h.classList.add('say');
+  const b = h.querySelector('.bubble');
+  if (b) typeIn(b);
+  clearTimeout(h._t);
+  h._t = setTimeout(() => disarm(h), 6000);
+}));
+document.addEventListener('click', e => { if (!e.target.closest('.deco.hot')) hots.forEach(disarm); });
 
 // Фонари на ПК: навели мышку — фонарь качается, вспыхивает и рассыпает искры
 const pokeLamp = lamp => {
@@ -281,6 +296,14 @@ const pokeLamp = lamp => {
   }
   setTimeout(() => lamp.classList.remove('poke'), 1650);
 };
+// На телефоне: нажали рядом с фонарём — он качается, вспыхивает и сыплет искры
+addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' || !document.body.classList.contains('lit')) return;
+  for (const lamp of document.querySelectorAll('.glowlamp')) {
+    const r = lamp.querySelector('svg').getBoundingClientRect();
+    if (e.clientX > r.left - 18 && e.clientX < r.right + 18 && e.clientY > r.top - 18 && e.clientY < r.bottom + 18) pokeLamp(lamp);
+  }
+}, { passive: true });
 // Фонари лежат под текстом, поэтому ищем их по положению мышки, а не по наведению
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   let mx = 0, my = 0, mt = false;
