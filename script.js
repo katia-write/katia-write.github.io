@@ -81,7 +81,13 @@ let lampY = 0;
 const placeLamps = (extend) => {
   const narrow = innerWidth < 720, H = document.documentElement.scrollHeight;
   if (!extend) { layer.innerHTML = ''; lampY = rnd(60, 160); }
+  // заголовки разделов: фонари ставим только в пустые места между ними
+  const busy = [...document.querySelectorAll('h2, .sub, .kicker, .hero .inner')].map(e => {
+    const r = e.getBoundingClientRect(); return [r.top + scrollY - 70, r.bottom + scrollY + 40];
+  });
   while (lampY < H - 80) {
+    const hit = busy.find(([a, b]) => lampY > a && lampY < b);
+    if (hit && (narrow || hit[1] - hit[0] < 400)) { lampY = hit[1] + rnd(10, 60); continue; }
     const y = lampY;
     lampY += rnd(narrow ? 260 : 200, narrow ? 420 : 340);
     const el = document.createElement('span');
@@ -238,7 +244,7 @@ if (mail) {
   const target = () => {
     const vh = innerHeight, top = mail.getBoundingClientRect().top;
     const p = (vh * .95 - top) / (vh * .55);   // 0 — только показался внизу, 1 — поднялся к трети экрана
-    return calm ? 1 : Math.min(1, Math.max(0, p));
+    return Math.min(1, Math.max(0, p));
   };
   const draw = () => {
     raf = 0;
@@ -266,7 +272,6 @@ const typeIn = (el) => {
   clearInterval(el._ti);
   el.textContent = '';
   let i = 0;
-  if (calm) { el.textContent = txt; return; }
   el._ti = setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(el._ti); }, 32);
 };
 const disarm = h => { h.classList.remove('say'); clearTimeout(h._t); };
@@ -288,7 +293,6 @@ document.addEventListener('click', e => { if (!e.target.closest('.deco.hot')) ho
 const pokeLamp = lamp => {
   if (lamp.classList.contains('poke')) return;
   lamp.classList.add('on');
-  if (calm) return;
   lamp.classList.add('poke');
   for (let i = 0; i < 12; i++) {
     const b = document.createElement('b');

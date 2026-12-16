@@ -144,3 +144,16 @@ blockquote{margin:.4em 0 .9em;padding:0 0 0 12px;border-left:2px solid var(--pri
 .gcard[open] .open-hint::after{background:transparent;color:#111c33;box-shadow:inset 0 0 0 1.5px #111c33}
 .gcard .fold{border-color:#111c33;color:#111c33}
 .gcard[open] .tease{display:none}
+
+/* ===== Газеты ровно; разные шрифты у названий и заголовков ===== */
+.sheet:nth-child(odd),.sheet:nth-child(even),.clip{transform:none}
+.head{font-family:"Oranienbaum","Playfair Display",Georgia,serif;font-weight:400;letter-spacing:.01em}
+.sheet[data-k="vest"] .mast .name{font-family:"Ruslan Display","Playfair Display",serif;font-weight:400;letter-spacing:.04em}
+.sheet[data-k="splet"] .mast .name{font-family:"Lobster","Playfair Display",serif;font-weight:400;text-transform:none;font-size:clamp(40px,12vw,72px);letter-spacing:0}
+.sheet[data-k="splet"] .mast .name small,.sheet[data-k="vest"] .mast .name small{font-family:"Old Standard TT",serif}
+
+/* ===== Путеводитель: заметки висят на гвоздике и покачиваются при листании ===== */
+.gcard.sheet{transform:rotate(var(--a,0deg));transform-origin:50% -30px;margin-top:40px;transition:none;overflow:visible}
+.gcard.sheet::before{content:"";position:absolute;left:50%;top:-40px;width:min(64%,320px);height:42px;translate:-50% 0;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 42' preserveAspectRatio='none'%3E%3Cpath d='M50 8 2 42M50 8 98 42' stroke='%23b08a52' stroke-width='1.2' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.gcard.sheet::after{content:"";position:absolute;left:50%;top:-38px;width:12px;height:12px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3d58f,#a8782f 60%,#5e3f14);box-shadow:0 2px 3px rgba(0,0,0,.5)}
