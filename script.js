@@ -321,3 +321,11 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     });
   }, { passive: true });
 }
+
+// Обложка: нажатие открывает полную аннотацию
+const annot = document.getElementById('annot'), coverBtn = document.getElementById('coverBtn');
+if (annot && coverBtn) {
+  coverBtn.addEventListener('click', () => { annot.showModal(); annot.querySelector('.annot-page').scrollTop = 0; });
+  annot.querySelector('.annot-close').addEventListener('click', () => annot.close());
+  annot.addEventListener('click', e => { if (e.target === annot) annot.close(); });
+}
