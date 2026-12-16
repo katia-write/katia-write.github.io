@@ -2,14 +2,16 @@
 // Чтобы добавить материал: допиши строку [название, что внутри, картинка или '', ссылка или ''].
 const doors = [
   ['Герои', 'Арты героев', 'img/art/heroes-group.jpg', '#heroes'],
-  ['Музыка', 'Плейлисты к главам', '', ''],
-  ['Районы', 'Путеводитель по Сан-Мэдисону', 'img/art/san-madison.jpg', '']
+  ['Музыка', 'Плейлисты к главам', '🎷', ''],
+  ['Путеводитель', 'Путеводитель по Сан-Мэдисону', '🗺', ''],
+  ['Газеты', 'Подшивка газет', '📰', '']
 ];
+// Картинка: путь вида 'img/...' или значок-эмодзи
 const box = document.getElementById('doors');
 box.innerHTML = doors.map(([title, text, pic, link]) => `
   <button class="door" type="button" aria-expanded="false" data-link="${link}">
     <span class="frame">
-      <span class="behind${pic ? ' pic' : ''}"${pic ? ` style="background-image:url('${pic}')"` : ''}>${pic ? '' : '<i>🎷</i>'}<span>${text}</span><em>${link ? 'войти →' : 'скоро'}</em></span>
+      <span class="behind${pic.startsWith('img') ? ' pic' : ''}"${pic.startsWith('img') ? ` style="background-image:url('${pic}')"` : ''}>${pic.startsWith('img') ? '' : `<i>${pic}</i>`}<span>${text}</span><em>${link ? 'войти →' : 'скоро'}</em></span>
       <span class="leaf"></span>
     </span>${title}
   </button>`).join('');

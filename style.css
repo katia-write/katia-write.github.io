@@ -347,3 +347,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .sub,.lantern-note{font-size:13px;font-style:normal}
 .big small{font-size:12px}
 .kicker{font-weight:400}
+
+.doors{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:719px){.door{font-size:12.5px}.behind{font-size:11px;padding:6px}}
+@media(min-width:720px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}}
