@@ -185,7 +185,7 @@ h2 span{white-space:nowrap}
 :root.night{--gold:#d9ad62}
 
 /* лёгкий узор из вееров по фону */
-body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2740%27%20viewBox%3D%270%200%2080%2040%27%20fill%3D%27none%27%20stroke%3D%27%23c08a3e%27%20stroke-width%3D%27.8%27%20opacity%3D%27.18%27%3E%3Cpath%20d%3D%27M0%2040a40%2040%200%200%201%2080%200M10%2040a30%2030%200%200%201%2060%200M20%2040a20%2020%200%200%201%2040%200M30%2040a10%2010%200%200%201%2020%200%27/%3E%3C/svg%3E");background-size:80px 40px}
+body{background-image:none}
 
 /* заголовки разделов: двойная золотая линия и ромб */
 h2::before,h2::after{height:5px;background:none;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);opacity:.8}
@@ -280,3 +280,13 @@ h1{letter-spacing:.02em}
 .paper .btn{--ink:#1c2a4a;--bg:#f1e6d2;background:#1c2a4a;color:#f1e6d2}
 :root.night .paper{background-color:#efe3c9}
 .toast b{letter-spacing:.1em}
+
+/* ===== Фон-виньетка: узор только по краям, к центру однотонно ===== */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2740%27%20viewBox%3D%270%200%2080%2040%27%20fill%3D%27none%27%20stroke%3D%27%23c08a3e%27%20stroke-width%3D%27.8%27%20opacity%3D%27.18%27%3E%3Cpath%20d%3D%27M0%2040a40%2040%200%200%201%2080%200M10%2040a30%2030%200%200%201%2060%200M20%2040a20%2020%200%200%201%2040%200M30%2040a10%2010%200%200%201%2020%200%27/%3E%3C/svg%3E");background-size:80px 40px;
+  -webkit-mask:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 45%,#000 100%);
+          mask:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 45%,#000 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 80% 75% at 50% 50%,transparent 55%,color-mix(in srgb,var(--brass) 14%,transparent) 100%)}
+:root.night body::after{background:radial-gradient(ellipse 80% 75% at 50% 50%,transparent 55%,rgba(0,0,0,.35) 100%)}
+@media(max-width:719px){body::before{-webkit-mask:radial-gradient(ellipse 62% 70% at 50% 50%,transparent 40%,#000 100%);mask:radial-gradient(ellipse 62% 70% at 50% 50%,transparent 40%,#000 100%)}}
