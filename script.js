@@ -87,17 +87,68 @@ document.getElementById('ok').addEventListener('click', () => {
   try { localStorage.setItem('toast', '1'); } catch (e) {}
 });
 
-// ===== Просмотр картинок на весь экран =====
+// ===== Просмотр картинок на весь экран, со стрелками и свайпом =====
 const lb = document.getElementById('lightbox');
 const lbImg = lb.querySelector('img');
+const lbCount = lb.querySelector('.count');
+let group = [], idx = 0;
+const show = i => {
+  idx = (i + group.length) % group.length;
+  const c = group[idx];
+  lbImg.src = c.dataset.full;
+  lbImg.alt = c.querySelector('img').alt;
+  lbCount.textContent = `${idx + 1} / ${group.length}`;
+};
 document.addEventListener('click', e => {
   const c = e.target.closest('.card[data-full]');
   if (!c) return;
-  lbImg.src = c.dataset.full;
-  lbImg.alt = c.querySelector('img').alt;
+  group = [...c.parentElement.querySelectorAll('.card[data-full]')];
+  show(group.indexOf(c));
   lb.showModal();
 });
-lb.addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => {
+  if (e.target.closest('.prev')) show(idx - 1);
+  else if (e.target.closest('.next')) show(idx + 1);
+  else if (e.target !== lbImg) lb.close();
+});
+lb.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') show(idx - 1);
+  if (e.key === 'ArrowRight') show(idx + 1);
+});
+let tx = null;
+lb.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+  tx = null;
+});
+
+// ===== Стрелки у лент (появляются, только если лента не помещается) =====
+document.querySelectorAll('.strip').forEach(strip => {
+  const wrap = document.createElement('div');
+  wrap.className = 'strip-wrap';
+  strip.before(wrap);
+  wrap.append(strip);
+  const mk = (cls, label, sign) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'arrow ' + cls; b.setAttribute('aria-label', label);
+    b.textContent = sign > 0 ? '›' : '‹';
+    b.addEventListener('click', () => strip.scrollBy({ left: sign * strip.clientWidth * .8, behavior: 'smooth' }));
+    wrap.append(b);
+    return b;
+  };
+  const l = mk('left', 'Листать назад', -1), r = mk('right', 'Листать вперёд', 1);
+  const upd = () => {
+    const max = strip.scrollWidth - strip.clientWidth - 4;
+    l.hidden = strip.scrollLeft <= 4;
+    r.hidden = strip.scrollLeft >= max;
+  };
+  strip.addEventListener('scroll', upd, { passive: true });
+  addEventListener('resize', upd);
+  addEventListener('load', upd);
+  upd();
+});
 
 // ===== Лента героев слегка «дышит», подсказывая, что её можно листать =====
 const strip = document.getElementById('heroStrip');

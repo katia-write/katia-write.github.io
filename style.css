@@ -167,3 +167,13 @@ h2 span{white-space:nowrap}
 }
 .d-only{display:none}
 @media(min-width:720px){.d-only{display:inline}.m-only{display:none}}
+
+/* ===== Стрелки ===== */
+.strip-wrap{position:relative}
+.arrow{all:unset;cursor:pointer;position:absolute;top:calc(50% - 32px);width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:30px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:2;transition:opacity .3s,transform .2s}
+.arrow:active{transform:scale(.92)}
+.arrow[hidden]{display:grid;opacity:0;pointer-events:none}
+.arrow.left{left:8px}.arrow.right{right:8px}
+.lightbox .nav{all:unset;cursor:pointer;position:fixed;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;background:rgba(241,230,210,.92);color:#1c2a4a;display:grid;place-items:center;font-size:34px;line-height:1}
+.lightbox .prev{left:10px}.lightbox .next{right:10px}
+.lightbox .count{position:fixed;left:0;right:0;bottom:14px;margin:0;text-align:center;color:#f1e6d2;font-size:14px;letter-spacing:.1em}
