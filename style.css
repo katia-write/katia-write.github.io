@@ -586,3 +586,13 @@ body{position:relative}
   .hero .d3{top:300px;bottom:auto;left:4%;width:40px}
   .hero .d4{top:350px;bottom:auto;right:4%;width:42px}
 }
+
+/* ===== Аннотация: портреты героев блоками, курсив, ар-деко разделители ===== */
+.annot-hero{margin:0 auto;max-width:480px;text-align:center}
+.annot-page .annot-hero p{text-align:center!important;margin:0 0 .6em!important}
+.annot-page .annot-hero p.annot-first{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:18px!important;line-height:1.5!important;color:#2a2f45}
+.annot-who{font:600 24px/1 "Poiret One",serif;font-style:normal;letter-spacing:.03em;color:#8a5a1e}
+.annot-div{display:flex;align-items:center;gap:10px;max-width:300px;margin:1.3em auto 1.4em;color:#c08a3e}
+.annot-div i{flex:1;height:0;border-top:1px solid #c08a3e;box-shadow:0 3px 0 -2px #c08a3e66}
+.annot-div svg{width:34px;height:18px;flex:none}
+.annot-page p.annot-last{font-family:"Playfair Display",Georgia,serif;font-size:20px!important;line-height:1.5!important;font-weight:400!important;color:#111c33;max-width:460px;margin:0 auto 1.4em!important;text-align:center!important}
