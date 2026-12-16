@@ -581,3 +581,8 @@ body{position:relative}
 .annot-close{all:unset;position:absolute;right:18px;top:16px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:#111c33;font-size:18px;box-shadow:inset 0 0 0 1px #c08a3e}
 .annot-close:hover{background:#e6d6b8}
 @media (prefers-reduced-motion:reduce){.annot[open]{animation:none}}
+/* Телефон: газета и солнце-звезда у нижнего края арты, чтобы их было видно сразу */
+@media(max-width:719px){
+  .hero .d3{top:300px;bottom:auto;left:4%;width:40px}
+  .hero .d4{top:350px;bottom:auto;right:4%;width:42px}
+}
