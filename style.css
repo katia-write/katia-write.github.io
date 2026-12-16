@@ -529,3 +529,4 @@ body{position:relative}
   .hero .d6,.hero .d3{left:calc((100vw - 1100px)/4 - var(--w)/2 + 10px)}
   .hero .d2,.hero .d4{right:calc((100vw - 1100px)/4 - var(--w)/2 + 10px)}
 }
+.mail:not(.open) .sheet-l{transition:transform .9s cubic-bezier(.5,0,.8,.4),opacity .4s .55s}

@@ -225,7 +225,11 @@ document.querySelectorAll('img').forEach(img => {
 
 // ===== Письмо в редакцию: конверт открывается, когда до него долистали =====
 const mail = document.getElementById('mail');
-if (mail) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { mail.classList.add('open'); o.disconnect(); } }, { threshold: .6 }).observe(mail);
+// Письмо выезжает, когда конверт на экране, и прячется обратно, когда уходит
+if (mail) new IntersectionObserver(([e]) => {
+  if (e.intersectionRatio >= .55) mail.classList.add('open');
+  else if (e.intersectionRatio < .2) mail.classList.remove('open');
+}, { threshold: [0, .2, .55] }).observe(mail);
 
 // Печатная машинка: пока раздела «Обо мне» нет, показываем записку «скоро»
 const tw = document.getElementById('typewriter');
