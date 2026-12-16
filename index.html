@@ -9,13 +9,13 @@
 <meta property="og:description" content="Газолинпанк, альтернативный 1925 год, Сан-Мэдисон. Книга, мир и все мои площадки.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/og.jpg">
-<meta name="theme-color" content="#f1e6d2">
+<meta name="theme-color" content="#0a1120">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Manrope:wght@400;600;700&family=Poiret+One&family=PT+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1797434822">
-<script>try{if(localStorage.getItem('night')==='1')document.documentElement.classList.add('night')}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=1797434831">
+<script>document.documentElement.classList.add('night')</script>
 </head>
 <body>
 
@@ -29,7 +29,7 @@
     <a href="#links">Соцсети</a>
     <a href="#ask">Вопрос</a>
   </nav>
-  <button class="lamp" id="lamp" type="button" aria-pressed="false" aria-label="Зажечь фонари (ночной режим)">
+  <button class="lamp" id="lamp" type="button" aria-pressed="false" aria-label="Зажечь фонари">
     <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 40V20M7 40h10M8 20h8l-1.5-9h-5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 11l3-5 3 5M12 6V3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle class="flame" cx="12" cy="15.5" r="2.4"/></svg>
   </button>
 </header>
@@ -41,7 +41,10 @@
   <div class="glow g1"></div><div class="glow g2"></div>
 
   <!-- рисованный декор, плывёт при прокрутке -->
-  <svg class="deco d1" data-s=".25" viewBox="0 0 60 160" fill="none" stroke="currentColor" stroke-width="2"><path d="M30 160V60M20 160h20M22 60h16l-3-22H25zM24 38l6-10 6 10M30 28v-6"/><circle class="lit" cx="30" cy="49" r="4"/></svg>
+  <button class="lighter" id="lighter" type="button" aria-pressed="false" aria-label="Зажечь фонари">
+    <svg class="post" viewBox="0 0 40 150" aria-hidden="true"><g fill="currentColor"><path d="M11 150h18l-2-6H13z"/><path d="M13 144h14l-1.5-8h-11z"/><path d="M18.2 136 19 52h2l.8 84z"/><rect x="16.5" y="104" width="7" height="3" rx="1"/><path d="M8 55h24v2H8z"/><circle cx="8" cy="56" r="2"/><circle cx="32" cy="56" r="2"/><path d="M14 44h12l-1.5 6h-9z"/><path d="M9 16h22l-5-7H14z"/><path d="M19 9V4h2v5z"/><circle cx="20" cy="3" r="2"/></g><path class="fl" d="M13 17h14l-2 26H15z"/><path d="M13 17h14l-2 26H15zM20 17v26" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    <span class="hint"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M58 6C40 4 18 10 8 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 22l4 9 8-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>зажечь фонари</b></span>
+  </button>
   <svg class="deco d2" data-s=".4" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 44c0-14 4-30 26-30s26 16 26 30"/><path d="M2 46c10 6 66 6 76 0"/><path d="M15 36h50" stroke="var(--brass)" stroke-width="4"/></svg>
   <svg class="deco d3" data-s="-.2" viewBox="0 0 70 80" fill="none" stroke="currentColor" stroke-width="2"><g transform="rotate(-8 35 40)"><rect x="6" y="6" width="58" height="70" rx="2"/><path d="M16 22h30M16 32h40M16 40h40M16 48h22"/><text x="12" y="16" font-size="7" fill="currentColor" stroke="none">1925</text></g></svg>
   <svg class="deco d4" data-s=".3" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><circle cx="40" cy="40" r="16"/><circle cx="40" cy="40" r="5" fill="var(--brass)" stroke="none"/><path d="M40 10v10M40 60v10M10 40h10M60 40h10M19 19l7 7M54 54l7 7M61 19l-7 7M26 54l-7 7"/></svg>
@@ -63,31 +66,19 @@
   <div class="inner">
     <div class="art"><img src="img/hero-window.jpg" alt="Фредди у окна, ночной Сан-Мэдисон" width="480" height="640" fetchpriority="high"></div>
     <h1>Катя, пиши!</h1>
-    <p class="lead">Пишу про 1925 год, которого не было: газолиновые фонари, Сан-Мэдисон и люди в их тени.</p>
+    <p class="lead">В городе, где добродетель может оказаться лицемерием, а справедливость — ещё одной формой мести, каждому предстоит сделать выбор. И не каждый готов принять его последствия.</p>
     <a class="btn" href="https://t.me/gasoline_shadows" target="_blank" rel="noopener">Узнать о выходе первым</a>
     <nav class="soc" aria-label="Соцсети">
       <a href="https://t.me/gasoline_shadows" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.5 4.3 2.9 11.5c-1.1.4-1 1.9.1 2.2l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.8 3.5c.8.6 1.9.1 2.1-.9L24 5.6c.2-1-.8-1.8-1.7-1.4zM9.9 15l-.4 3.7-1.3-4.2 10.3-6.8z"/></svg></a>
-      <a href="https://vk.com/katia_write" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24"><path d="M12.9 18.5C5.7 18.5 1.6 13.6 1.4 5.4h3.6c.1 6 2.8 8.5 4.9 9V5.4h3.4v5.2c2.1-.2 4.2-2.6 5-5.2h3.4c-.6 3.2-3 5.6-4.6 6.6 1.7.8 4.4 2.9 5.5 6.5h-3.8c-.8-2.5-2.8-4.4-5.5-4.7v4.7z"/></svg></a>
       <a href="https://www.youtube.com/@katia_write" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.7 15.5v-7l6 3.5z"/></svg></a>
-      <a href="https://www.tiktok.com/@katia_write" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.6a2.9 2.9 0 1 1-2-2.7V9.4a6.3 6.3 0 1 0 5.4 6.2V8.7a8.2 8.2 0 0 0 4.8 1.5V6.8z"/></svg></a>
       <a href="https://www.instagram.com/katia_write_" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+      <a href="https://www.tiktok.com/@katia_write" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.6a2.9 2.9 0 1 1-2-2.7V9.4a6.3 6.3 0 1 0 5.4 6.2V8.7a8.2 8.2 0 0 0 4.8 1.5V6.8z"/></svg></a>
+      <a href="https://vk.com/katia_write" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24"><path d="M12.9 18.5C5.7 18.5 1.6 13.6 1.4 5.4h3.6c.1 6 2.8 8.5 4.9 9V5.4h3.4v5.2c2.1-.2 4.2-2.6 5-5.2h3.4c-.6 3.2-3 5.6-4.6 6.6 1.7.8 4.4 2.9 5.5 6.5h-3.8c-.8-2.5-2.8-4.4-5.5-4.7v4.7z"/></svg></a>
       <a href="https://boosty.to/katia_write" target="_blank" rel="noopener" aria-label="Boosty"><svg viewBox="0 0 24 24"><path d="M6.6 2h5l-1.8 6.2c4.9-.6 8.4 1.9 7.4 6.3C16.3 19 12.5 22 8.5 22c-4.4 0-6.5-2.6-5.4-6.6zm3.2 9.6-1.4 4.8c-.4 1.5.3 2.4 1.6 2.4 1.7 0 3.4-1.4 3.9-3.2.5-1.8-.4-3.1-2.2-3.1-.7 0-1.3 0-1.9-.9z"/></svg></a>
     </nav>
   </div>
   <a class="down" href="#book" aria-label="Листать вниз">↓</a>
 </section>
-
-<!-- ===== ФОНАРИ: зажигаются по очереди. Цвета как в книге: от богатых районов к бедным ===== -->
-<div class="lanterns" id="lanterns" aria-hidden="true">
-  <span class="lantern" style="--c:#f6d27a;--d:0.0s"><svg viewBox="0 0 40 150"><g fill="currentColor"><path d="M11 150h18l-2-6H13z"/><path d="M13 144h14l-1.5-8h-11z"/><path d="M18.2 136 19 52h2l.8 84z"/><rect x="16.5" y="104" width="7" height="3" rx="1"/><rect x="17" y="78" width="6" height="2.5" rx="1"/><path d="M8 55h24v2H8z"/><circle cx="8" cy="56" r="2"/><circle cx="32" cy="56" r="2"/><path d="M17 52c-4 0-6-3-6-6M23 52c4 0 6-3 6-6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 44h12l-1.5 6h-9z"/><path d="M9 16h22l-5-7H14z"/><path d="M19 9V4h2v5z"/><circle cx="20" cy="3" r="2"/></g><path class="fl" d="M13 17h14l-2 26H15z"/><path d="M13 17h14l-2 26H15zM20 17v26" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
-  <span class="lantern" style="--c:#e8e07a;--d:0.35s"><svg viewBox="0 0 40 150"><g fill="currentColor"><path d="M11 150h18l-2-6H13z"/><path d="M13 144h14l-1.5-8h-11z"/><path d="M18.2 136 19 52h2l.8 84z"/><rect x="16.5" y="104" width="7" height="3" rx="1"/><rect x="17" y="78" width="6" height="2.5" rx="1"/><path d="M8 55h24v2H8z"/><circle cx="8" cy="56" r="2"/><circle cx="32" cy="56" r="2"/><path d="M17 52c-4 0-6-3-6-6M23 52c4 0 6-3 6-6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 44h12l-1.5 6h-9z"/><path d="M9 16h22l-5-7H14z"/><path d="M19 9V4h2v5z"/><circle cx="20" cy="3" r="2"/></g><path class="fl" d="M13 17h14l-2 26H15z"/><path d="M13 17h14l-2 26H15zM20 17v26" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
-  <span class="lantern" style="--c:#9fd88a;--d:0.7s"><svg viewBox="0 0 40 150"><g fill="currentColor"><path d="M11 150h18l-2-6H13z"/><path d="M13 144h14l-1.5-8h-11z"/><path d="M18.2 136 19 52h2l.8 84z"/><rect x="16.5" y="104" width="7" height="3" rx="1"/><rect x="17" y="78" width="6" height="2.5" rx="1"/><path d="M8 55h24v2H8z"/><circle cx="8" cy="56" r="2"/><circle cx="32" cy="56" r="2"/><path d="M17 52c-4 0-6-3-6-6M23 52c4 0 6-3 6-6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 44h12l-1.5 6h-9z"/><path d="M9 16h22l-5-7H14z"/><path d="M19 9V4h2v5z"/><circle cx="20" cy="3" r="2"/></g><path class="fl" d="M13 17h14l-2 26H15z"/><path d="M13 17h14l-2 26H15zM20 17v26" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
-  <span class="lantern" style="--c:#7fc6d6;--d:1.0499999999999998s"><svg viewBox="0 0 40 150"><g fill="currentColor"><path d="M11 150h18l-2-6H13z"/><path d="M13 144h14l-1.5-8h-11z"/><path d="M18.2 136 19 52h2l.8 84z"/><rect x="16.5" y="104" width="7" height="3" rx="1"/><rect x="17" y="78" width="6" height="2.5" rx="1"/><path d="M8 55h24v2H8z"/><circle cx="8" cy="56" r="2"/><circle cx="32" cy="56" r="2"/><path d="M17 52c-4 0-6-3-6-6M23 52c4 0 6-3 6-6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 44h12l-1.5 6h-9z"/><path d="M9 16h22l-5-7H14z"/><path d="M19 9V4h2v5z"/><circle cx="20" cy="3" r="2"/></g><path class="fl" d="M13 17h14l-2 26H15z"/><path d="M13 17h14l-2 26H15zM20 17v26" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
-  <span class="lantern" style="--c:#7f9be0;--d:1.4s"><svg viewBox="0 0 40 150"><g fill="currentColor"><path d="M11 150h18l-2-6H13z"/><path d="M13 144h14l-1.5-8h-11z"/><path d="M18.2 136 19 52h2l.8 84z"/><rect x="16.5" y="104" width="7" height="3" rx="1"/><rect x="17" y="78" width="6" height="2.5" rx="1"/><path d="M8 55h24v2H8z"/><circle cx="8" cy="56" r="2"/><circle cx="32" cy="56" r="2"/><path d="M17 52c-4 0-6-3-6-6M23 52c4 0 6-3 6-6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 44h12l-1.5 6h-9z"/><path d="M9 16h22l-5-7H14z"/><path d="M19 9V4h2v5z"/><circle cx="20" cy="3" r="2"/></g><path class="fl" d="M13 17h14l-2 26H15z"/><path d="M13 17h14l-2 26H15zM20 17v26" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
-  <span class="lantern" style="--c:#b08ce0;--d:1.75s"><svg viewBox="0 0 40 150"><g fill="currentColor"><path d="M11 150h18l-2-6H13z"/><path d="M13 144h14l-1.5-8h-11z"/><path d="M18.2 136 19 52h2l.8 84z"/><rect x="16.5" y="104" width="7" height="3" rx="1"/><rect x="17" y="78" width="6" height="2.5" rx="1"/><path d="M8 55h24v2H8z"/><circle cx="8" cy="56" r="2"/><circle cx="32" cy="56" r="2"/><path d="M17 52c-4 0-6-3-6-6M23 52c4 0 6-3 6-6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 44h12l-1.5 6h-9z"/><path d="M9 16h22l-5-7H14z"/><path d="M19 9V4h2v5z"/><circle cx="20" cy="3" r="2"/></g><path class="fl" d="M13 17h14l-2 26H15z"/><path d="M13 17h14l-2 26H15zM20 17v26" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
-  <span class="lantern" style="--c:#f3eee2;--d:2.0999999999999996s"><svg viewBox="0 0 40 150"><g fill="currentColor"><path d="M11 150h18l-2-6H13z"/><path d="M13 144h14l-1.5-8h-11z"/><path d="M18.2 136 19 52h2l.8 84z"/><rect x="16.5" y="104" width="7" height="3" rx="1"/><rect x="17" y="78" width="6" height="2.5" rx="1"/><path d="M8 55h24v2H8z"/><circle cx="8" cy="56" r="2"/><circle cx="32" cy="56" r="2"/><path d="M17 52c-4 0-6-3-6-6M23 52c4 0 6-3 6-6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 44h12l-1.5 6h-9z"/><path d="M9 16h22l-5-7H14z"/><path d="M19 9V4h2v5z"/><circle cx="20" cy="3" r="2"/></g><path class="fl" d="M13 17h14l-2 26H15z"/><path d="M13 17h14l-2 26H15zM20 17v26" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
-  <p class="lantern-note">Чем богаче район Сан-Мэдисона, тем чище газолин и теплее свет фонарей.</p>
-</div>
 
 <!-- ===== КНИГА ===== -->
 <section class="block" id="book">
@@ -101,7 +92,6 @@
       <p>Ревущие двадцатые. Дружба и преступления. Журналистика и честь. Так много контрастов и так много историй хранит в себе город Сан-Мэдисон.</p>
       <p>Что делать, если добродетель пропитана лицемерием? Как быть, когда моральный компас сбивается? Что, если понятия добра и зла размыты?</p>
       <a class="btn" href="https://t.me/gasoline_shadows" target="_blank" rel="noopener">Узнать о выходе первым</a>
-      <p class="small">Книга скоро выйдет. Первыми узнают читатели Telegram-канала.</p>
     </div>
   </div>
 </section>
@@ -109,7 +99,7 @@
 <!-- ===== ГЕРОИ ===== -->
 <section class="block wide" id="heroes">
   <h2 class="reveal"><span>Герои</span></h2>
-  <p class="sub reveal"><span class="m-only">Листайте стрелкой или пальцем и нажмите</span><span class="d-only">Нажмите</span> на портрет.</p>
+  <p class="sub reveal m-only">Листайте стрелкой или пальцем.</p>
   <div class="strip reveal" id="heroStrip">
     <!-- Чтобы добавить героя: скопируй строку и поменяй картинку и имя -->
     <button class="card" data-full="img/heroes/freddie.jpg"><img src="img/heroes/freddie.jpg" alt="Фредди" loading="lazy"><b>Фредди</b></button>
@@ -122,7 +112,7 @@
 </section>
 
 <!-- ===== МИР КНИГИ ===== -->
-<section class="block" id="world">
+<section class="block wide" id="world">
   <h2 class="reveal"><span>Мир книги</span></h2>
   <p class="sub reveal">Постучите в дверь, чтобы заглянуть внутрь.</p>
   <div class="doors reveal" id="doors"></div>
@@ -147,12 +137,12 @@
 <section class="block" id="links">
   <h2 class="reveal"><span>Где меня найти</span></h2>
   <div class="big-links reveal">
-    <a class="big" href="https://t.me/gasoline_shadows" target="_blank" rel="noopener"><b>Telegram</b><small>Новости книги первыми</small></a>
-    <a class="big" href="https://vk.com/katia_write" target="_blank" rel="noopener"><b>ВКонтакте</b><small>Арты и заметки о мире книги</small></a>
-    <a class="big" href="https://www.youtube.com/@katia_write" target="_blank" rel="noopener"><b>YouTube</b><small>Видео о книге и писательстве</small></a>
-    <a class="big" href="https://www.tiktok.com/@katia_write" target="_blank" rel="noopener"><b>TikTok</b><small>Короткие истории из Сан-Мэдисона</small></a>
-    <a class="big" href="https://www.instagram.com/katia_write_" target="_blank" rel="noopener"><b>Instagram</b><small>Эстетика 1925 года</small></a>
-    <a class="big" href="https://boosty.to/katia_write" target="_blank" rel="noopener"><b>Boosty</b><small>Поддержать автора и книгу</small></a>
+    <a class="big" href="https://t.me/gasoline_shadows" target="_blank" rel="noopener"><b>Telegram</b><small>Свежие новости</small></a>
+    <a class="big" href="https://www.youtube.com/@katia_write" target="_blank" rel="noopener"><b>YouTube</b><small>Писательские влоги</small></a>
+    <a class="big" href="https://www.instagram.com/katia_write_" target="_blank" rel="noopener"><b>Instagram</b><small>Эстетика и скетчи</small></a>
+    <a class="big" href="https://www.tiktok.com/@katia_write" target="_blank" rel="noopener"><b>TikTok</b><small>Скетчи и эстетика</small></a>
+    <a class="big" href="https://vk.com/katia_write" target="_blank" rel="noopener"><b>ВКонтакте</b><small>На всякий случай</small></a>
+    <a class="big" href="https://boosty.to/katia_write" target="_blank" rel="noopener"><b>Boosty</b><small>Поддержать автора</small></a>
   </div>
 </section>
 
@@ -172,10 +162,10 @@
   <p class="sign">Катя, пиши!</p>
 </footer>
 
-<div class="toast hide" id="toast" role="status"><span><b>ТЕЛЕГРАММА.</b> Фонарщик зажигает фонари тчк Сайт помнит только одно тчк День у вас или ночь тчк</span><button id="ok" type="button">Хорошо</button></div>
+<div class="toast hide" id="toast" role="status"><span><b>ТЕЛЕГРАММА.</b> Фонарщик ждёт вашего знака тчк Нажмите на фонарь и улицы Сан-Мэдисона зажгутся тчк</span><button id="ok" type="button">Хорошо</button></div>
 
 <dialog class="lightbox" id="lightbox"><button class="close" type="button" aria-label="Закрыть">✕</button><button class="nav prev" type="button" aria-label="Предыдущая">‹</button><img alt=""><button class="nav next" type="button" aria-label="Следующая">›</button><p class="count"></p></dialog>
 
-<script src="script.js?v=1797434822"></script>
+<script src="script.js?v=1797434831"></script>
 </body>
 </html>

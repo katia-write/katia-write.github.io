@@ -3,8 +3,7 @@
 const doors = [
   ['Герои', 'Арты героев', 'img/art/heroes-group.jpg', '#heroes'],
   ['Музыка', 'Плейлисты к главам', '🎷', ''],
-  ['Районы', 'Районы Сан-Мэдисона', 'img/art/san-madison.jpg', ''],
-  ['Путеводитель', 'Путеводитель по Сан-Мэдисону', '🗺', 'guide.html'],
+  ['Путеводитель', 'Путеводитель по Сан-Мэдисону', 'img/art/san-madison.jpg', 'guide.html'],
   ['Газеты', 'Подшивка газет', '📰', 'newspapers.html']
 ];
 // Картинка: путь вида 'img/...' или значок-эмодзи
@@ -63,22 +62,32 @@ if (cover && !calm) {
   cover.addEventListener('pointerleave', () => cover.style.transform = '');
 }
 
-// ===== День / ночь: кнопка-фонарь =====
+// ===== Зажечь фонари: по ходу листания у разделов загораются фонари разного цвета =====
 const lamp = document.getElementById('lamp');
-const root = document.documentElement;
-const meta = document.querySelector('meta[name="theme-color"]');
-const paint = () => {
-  const n = root.classList.contains('night');
-  lamp.setAttribute('aria-pressed', n);
-  lamp.setAttribute('aria-label', n ? 'Погасить фонари (дневной режим)' : 'Зажечь фонари (ночной режим)');
-  meta.content = n ? '#0a1120' : '#f1e6d2';
-};
-paint();
-lamp.addEventListener('click', () => {
-  root.classList.toggle('night');
-  try { localStorage.setItem('night', root.classList.contains('night') ? '1' : '0'); } catch (e) {}
-  paint();
+const lighter = document.getElementById('lighter');
+const lampColors = ['#f6d27a', '#e8e07a', '#9fd88a', '#7fc6d6', '#7f9be0', '#b08ce0', '#f3eee2'];
+const postSvg = `<svg viewBox="0 0 40 150" aria-hidden="true"><g fill="currentColor"><path d="M11 150h18l-2-6H13z"/><path d="M13 144h14l-1.5-8h-11z"/><path d="M18.2 136 19 52h2l.8 84z"/><path d="M8 55h24v2H8z"/><circle cx="8" cy="56" r="2"/><circle cx="32" cy="56" r="2"/><path d="M14 44h12l-1.5 6h-9z"/><path d="M9 16h22l-5-7H14z"/><path d="M19 9V4h2v5z"/><circle cx="20" cy="3" r="2"/></g><path class="fl" d="M13 17h14l-2 26H15z"/><path d="M13 17h14l-2 26H15zM20 17v26" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`;
+let k = 0;
+document.querySelectorAll('main .block, .foot').forEach(sec => {
+  ['l', 'r'].forEach(side => {
+    const el = document.createElement('span');
+    el.className = 'street ' + side;
+    el.style.setProperty('--c', lampColors[k++ % lampColors.length]);
+    el.innerHTML = postSvg;
+    sec.prepend(el);
+  });
 });
+const streets = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && document.body.classList.contains('lit')) { e.target.classList.add('on'); streets.unobserve(e.target); }
+}), { threshold: .6 });
+const lightUp = on => {
+  document.body.classList.toggle('lit', on);
+  [lamp, lighter].forEach(b => { if (b) { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Погасить фонари' : 'Зажечь фонари'); } });
+  document.querySelectorAll('.street').forEach(el => { el.classList.remove('on'); if (on) streets.observe(el); });
+  try { localStorage.setItem('lit', on ? '1' : '0'); } catch (e) {}
+};
+[lamp, lighter].forEach(b => b && b.addEventListener('click', () => lightUp(!document.body.classList.contains('lit'))));
+try { if (localStorage.getItem('lit') === '1') lightUp(true); } catch (e) {}
 
 // ===== Плашка «Фонарщик зажигает фонари…» (один раз) =====
 const toast = document.getElementById('toast');
@@ -163,10 +172,6 @@ if (strip && !calm) {
   }, { threshold: .6 });
   hint.observe(strip);
 }
-
-// ===== Фонари зажигаются, когда до них долистали =====
-const lan = document.getElementById('lanterns');
-if (lan) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { lan.classList.add('lit'); o.disconnect(); } }, { threshold: .5 }).observe(lan);
 
 // ===== Поймать дирижабль: он останавливается и сбрасывает записку =====
 const zep = document.getElementById('zeppelin');
