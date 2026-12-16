@@ -338,3 +338,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .coupon-cut{font:11px/1 "PT Mono",monospace;letter-spacing:.08em}
 .coupon b{font:900 22px/1.1 "Playfair Display",serif}
 .coupon-go{font:700 15px/1 "PT Mono",monospace;background:#1c2a4a;color:#f1e6d2;padding:10px 14px;margin-top:6px}
+
+.lantern{width:30px}
+@media(min-width:720px){.lantern{width:38px}}
