@@ -520,3 +520,12 @@ body{position:relative}
 .glowlamp b.burst::before{content:"✦"}
 .glowlamp b.burst.dot::before{content:"";display:block;width:4px;height:4px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}
 @keyframes burst{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--bx)),calc(-50% + var(--by))) scale(1) rotate(160deg);opacity:0}}
+
+/* ===== Декор ближе к центру (не прилипает к краям) ===== */
+.d2{right:12%}.d6{left:12%}.d3{left:10%}.d4{right:10%}
+@media(max-width:719px){.d2{right:3.5%}.d6{left:3.5%}.d3{left:8%}.d4{right:8%}}
+@media(min-width:1240px){
+  .hero .deco.hot:not(.d5){--w:clamp(46px,calc((100vw - 1100px)/2 - 50px),74px);width:var(--w)}
+  .hero .d6,.hero .d3{left:calc((100vw - 1100px)/4 - var(--w)/2 + 10px)}
+  .hero .d2,.hero .d4{right:calc((100vw - 1100px)/4 - var(--w)/2 + 10px)}
+}
