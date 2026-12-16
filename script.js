@@ -66,24 +66,28 @@ if (cover && !calm) {
 const lamp = document.getElementById('lamp');
 const lighter = document.getElementById('lighter');
 const lampColors = ['#f6d27a', '#e8e07a', '#9fd88a', '#7fc6d6', '#7f9be0', '#b08ce0', '#f3eee2'];
-const postSvg = `<svg viewBox="0 0 40 150" aria-hidden="true"><g fill="currentColor"><path d="M11 150h18l-2-6H13z"/><path d="M13 144h14l-1.5-8h-11z"/><path d="M18.2 136 19 52h2l.8 84z"/><path d="M8 55h24v2H8z"/><circle cx="8" cy="56" r="2"/><circle cx="32" cy="56" r="2"/><path d="M14 44h12l-1.5 6h-9z"/><path d="M9 16h22l-5-7H14z"/><path d="M19 9V4h2v5z"/><circle cx="20" cy="3" r="2"/></g><path class="fl" d="M13 17h14l-2 26H15z"/><path d="M13 17h14l-2 26H15zM20 17v26" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`;
+const headSvg = `<svg viewBox="0 0 40 60" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="3" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M19 5h2v4h-2z"/><path d="M6 18h28l-6-9H12z"/><path d="M4 18h32v2.5H4z"/><path d="M11 44h18l-3 5H14z"/><path d="M17 49h6l-1 6h-4z"/><circle cx="20" cy="57.5" r="1.8"/></g><path class="fl" d="M8 20.5h24l-3 23.5H11z"/><path d="M8 20.5h24l-3 23.5H11zM20 20.5V44M14 20.5l1 23.5M26 20.5l-1 23.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>`;
 let k = 0;
-document.querySelectorAll('main .block, .foot').forEach(sec => {
-  ['l', 'r'].forEach(side => {
+const rnd = (a, b) => a + Math.random() * (b - a);
+document.querySelectorAll('main .block, .foot').forEach((sec, n) => {
+  ['l', 'r'].forEach((side, j) => {
     const el = document.createElement('span');
-    el.className = 'street ' + side;
+    el.className = 'glowlamp ' + side;
     el.style.setProperty('--c', lampColors[k++ % lampColors.length]);
-    el.innerHTML = postSvg;
+    el.style.top = ((n + j) % 2 ? 46 : 14) + '%';
+    let sparks = '';
+    for (let i = 0; i < 12; i++) sparks += `<i style="--x:${rnd(-60, 50).toFixed(0)}px;--y:${rnd(0, 90).toFixed(0)}px;--s:${rnd(2, 5).toFixed(1)}px;--dx:${rnd(-30, 30).toFixed(0)}px;--t:${rnd(3, 6).toFixed(1)}s;--d:${rnd(0, 4).toFixed(1)}s"></i>`;
+    el.innerHTML = headSvg + sparks;
     sec.prepend(el);
   });
 });
 const streets = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting && document.body.classList.contains('lit')) { e.target.classList.add('on'); streets.unobserve(e.target); }
-}), { threshold: .6 });
+}), { threshold: .5 });
 const lightUp = on => {
   document.body.classList.toggle('lit', on);
   [lamp, lighter].forEach(b => { if (b) { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Погасить фонари' : 'Зажечь фонари'); } });
-  document.querySelectorAll('.street').forEach(el => { el.classList.remove('on'); if (on) streets.observe(el); });
+  document.querySelectorAll('.glowlamp').forEach(el => { el.classList.remove('on'); if (on) streets.observe(el); });
   try { localStorage.setItem('lit', on ? '1' : '0'); } catch (e) {}
 };
 [lamp, lighter].forEach(b => b && b.addEventListener('click', () => lightUp(!document.body.classList.contains('lit'))));
@@ -194,3 +198,7 @@ document.querySelectorAll('img').forEach(img => {
   });
   if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) img.dispatchEvent(new Event('error'));
 });
+
+// ===== Письмо в редакцию: конверт открывается, когда до него долистали =====
+const mail = document.getElementById('mail');
+if (mail) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { mail.classList.add('open'); o.disconnect(); } }, { threshold: .6 }).observe(mail);

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Manrope:wght@400;600;700&family=Poiret+One&family=PT+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1797434831">
+<link rel="stylesheet" href="style.css?v=1797434841">
 <script>document.documentElement.classList.add('night')</script>
 </head>
 <body>
@@ -27,7 +27,7 @@
     <a href="#heroes">Герои</a>
     <a href="#world">Мир книги</a>
     <a href="#links">Соцсети</a>
-    <a href="#ask">Вопрос</a>
+    <a href="#ask">Письмо</a>
   </nav>
   <button class="lamp" id="lamp" type="button" aria-pressed="false" aria-label="Зажечь фонари">
     <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 40V20M7 40h10M8 20h8l-1.5-9h-5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 11l3-5 3 5M12 6V3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle class="flame" cx="12" cy="15.5" r="2.4"/></svg>
@@ -41,10 +41,6 @@
   <div class="glow g1"></div><div class="glow g2"></div>
 
   <!-- рисованный декор, плывёт при прокрутке -->
-  <button class="lighter" id="lighter" type="button" aria-pressed="false" aria-label="Зажечь фонари">
-    <svg class="post" viewBox="0 0 40 150" aria-hidden="true"><g fill="currentColor"><path d="M11 150h18l-2-6H13z"/><path d="M13 144h14l-1.5-8h-11z"/><path d="M18.2 136 19 52h2l.8 84z"/><rect x="16.5" y="104" width="7" height="3" rx="1"/><path d="M8 55h24v2H8z"/><circle cx="8" cy="56" r="2"/><circle cx="32" cy="56" r="2"/><path d="M14 44h12l-1.5 6h-9z"/><path d="M9 16h22l-5-7H14z"/><path d="M19 9V4h2v5z"/><circle cx="20" cy="3" r="2"/></g><path class="fl" d="M13 17h14l-2 26H15z"/><path d="M13 17h14l-2 26H15zM20 17v26" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-    <span class="hint"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M58 6C40 4 18 10 8 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 22l4 9 8-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>зажечь фонари</b></span>
-  </button>
   <svg class="deco d2" data-s=".4" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 44c0-14 4-30 26-30s26 16 26 30"/><path d="M2 46c10 6 66 6 76 0"/><path d="M15 36h50" stroke="var(--brass)" stroke-width="4"/></svg>
   <svg class="deco d3" data-s="-.2" viewBox="0 0 70 80" fill="none" stroke="currentColor" stroke-width="2"><g transform="rotate(-8 35 40)"><rect x="6" y="6" width="58" height="70" rx="2"/><path d="M16 22h30M16 32h40M16 40h40M16 48h22"/><text x="12" y="16" font-size="7" fill="currentColor" stroke="none">1925</text></g></svg>
   <svg class="deco d4" data-s=".3" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><circle cx="40" cy="40" r="16"/><circle cx="40" cy="40" r="5" fill="var(--brass)" stroke="none"/><path d="M40 10v10M40 60v10M10 40h10M60 40h10M19 19l7 7M54 54l7 7M61 19l-7 7M26 54l-7 7"/></svg>
@@ -76,6 +72,7 @@
       <a href="https://vk.com/katia_write" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24"><path d="M12.9 18.5C5.7 18.5 1.6 13.6 1.4 5.4h3.6c.1 6 2.8 8.5 4.9 9V5.4h3.4v5.2c2.1-.2 4.2-2.6 5-5.2h3.4c-.6 3.2-3 5.6-4.6 6.6 1.7.8 4.4 2.9 5.5 6.5h-3.8c-.8-2.5-2.8-4.4-5.5-4.7v4.7z"/></svg></a>
       <a href="https://boosty.to/katia_write" target="_blank" rel="noopener" aria-label="Boosty"><svg viewBox="0 0 24 24"><path d="M6.6 2h5l-1.8 6.2c4.9-.6 8.4 1.9 7.4 6.3C16.3 19 12.5 22 8.5 22c-4.4 0-6.5-2.6-5.4-6.6zm3.2 9.6-1.4 4.8c-.4 1.5.3 2.4 1.6 2.4 1.7 0 3.4-1.4 3.9-3.2.5-1.8-.4-3.1-2.2-3.1-.7 0-1.3 0-1.9-.9z"/></svg></a>
     </nav>
+    <button class="lighter" id="lighter" type="button" aria-pressed="false" aria-label="Зажечь фонари"><svg class="head" viewBox="0 0 40 60" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="3" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M19 5h2v4h-2z"/><path d="M6 18h28l-6-9H12z"/><path d="M4 18h32v2.5H4z"/><path d="M11 44h18l-3 5H14z"/><path d="M17 49h6l-1 6h-4z"/><circle cx="20" cy="57.5" r="1.8"/></g><path class="fl" d="M8 20.5h24l-3 23.5H11z"/><path d="M8 20.5h24l-3 23.5H11zM20 20.5V44M14 20.5l1 23.5M26 20.5l-1 23.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><span class="hint"><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M38 12C28 4 14 4 4 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 4 3 10l8 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></span></button>
   </div>
   <a class="down" href="#book" aria-label="Листать вниз">↓</a>
 </section>
@@ -99,7 +96,6 @@
 <!-- ===== ГЕРОИ ===== -->
 <section class="block wide" id="heroes">
   <h2 class="reveal"><span>Герои</span></h2>
-  <p class="sub reveal m-only">Листайте стрелкой или пальцем.</p>
   <div class="strip reveal" id="heroStrip">
     <!-- Чтобы добавить героя: скопируй строку и поменяй картинку и имя -->
     <button class="card" data-full="img/heroes/freddie.jpg"><img src="img/heroes/freddie.jpg" alt="Фредди" loading="lazy"><b>Фредди</b></button>
@@ -146,12 +142,24 @@
   </div>
 </section>
 
-<!-- ===== ЗАДАТЬ ВОПРОС ===== -->
+<!-- ===== ПИСЬМО В РЕДАКЦИЮ ===== -->
 <section class="block" id="ask">
-  <h2 class="reveal"><span>Задать вопрос</span></h2>
-  <div class="letter reveal">
-    <p>Про книгу, мир или как всё это пишется. Отвечаю в канале и в видео.</p>
-    <a class="btn" href="https://tally.so/r/EkrWZN" target="_blank" rel="noopener">Написать письмо</a>
+  <h2 class="reveal"><span>Письмо в редакцию</span></h2>
+  <div class="mail reveal" id="mail">
+    <div class="sheet-l">
+      <small>Сан-Мэдисон · редакция «Катя, пиши!»</small>
+      <p class="dear">Дорогая редакция,</p>
+      <p>Спросите про книгу, мир или как всё это пишется. Отвечаю в канале и в видео.</p>
+      <a class="btn" href="https://tally.so/r/EkrWZN" target="_blank" rel="noopener">Написать письмо</a>
+    </div>
+    <div class="env">
+      <div class="env-front">
+        <span class="to"><i>Кому:</i> автору книги<br><i>Куда:</i> Сан-Мэдисон, до востребования</span>
+        <span class="stamp"><svg viewBox="0 0 40 60" aria-hidden="true"><g fill="currentColor"><path d="M6 18h28l-6-9H12z"/><path d="M4 18h32v2.5H4z"/><path d="M11 44h18l-3 5H14z"/><path d="M17 49h6l-1 6h-4z"/></g><path d="M8 20.5h24l-3 23.5H11z" fill="#f6d27a"/></svg><b>2¢</b></span>
+        <span class="postmark">САН-МЭДИСОН<br>1925</span>
+      </div>
+      <span class="seal">✦</span>
+    </div>
   </div>
 </section>
 
@@ -166,6 +174,6 @@
 
 <dialog class="lightbox" id="lightbox"><button class="close" type="button" aria-label="Закрыть">✕</button><button class="nav prev" type="button" aria-label="Предыдущая">‹</button><img alt=""><button class="nav next" type="button" aria-label="Следующая">›</button><p class="count"></p></dialog>
 
-<script src="script.js?v=1797434831"></script>
+<script src="script.js?v=1797434841"></script>
 </body>
 </html>
