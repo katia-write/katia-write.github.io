@@ -102,6 +102,32 @@ const placeLamps = (extend) => {
     layer.append(el);
     if (document.body.classList.contains('lit')) streetsObs().observe(el);
   }
+  // На компьютере — ещё фонари в пустых промежутках между разделами, не только по краям
+  if (!narrow && !extend) {
+    const blocks = [...document.querySelectorAll('.block')];
+    for (let i = 0; i + 1 < blocks.length; i++) {
+      const kids = [...blocks[i].children].filter(k => !k.classList.contains('glowlamp'));
+      const bottom = Math.max(...kids.map(k => k.getBoundingClientRect().bottom)) + scrollY;
+      const h2 = blocks[i + 1].querySelector('h2');
+      if (!h2) continue;
+      const top = h2.getBoundingClientRect().top + scrollY - 40;
+      const gap = top - bottom;
+      if (gap < 70) continue;
+      const n = gap > 200 ? 2 : 1;
+      for (let k = 0; k < n; k++) {
+        const el = document.createElement('span');
+        el.className = 'glowlamp';
+        el.style.setProperty('--c', lampColors[Math.floor(Math.random() * lampColors.length)]);
+        el.style.left = (n === 2 ? (k ? rnd(56, 80) : rnd(20, 44)) : rnd(22, 78)).toFixed(1) + '%';
+        el.style.top = (bottom + 10 + Math.random() * Math.max(0, gap - 70)).toFixed(0) + 'px';
+        el.style.setProperty('--k', rnd(.55, .95).toFixed(2));
+        el.style.setProperty('--sw', rnd(4, 8).toFixed(1) + 's');
+        el.innerHTML = headSvg;
+        layer.append(el);
+        if (document.body.classList.contains('lit')) streetsObs().observe(el);
+      }
+    }
+  }
 };
 let _so; const streetsObs = () => _so || (_so = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting && document.body.classList.contains('lit')) { e.target.classList.add('on'); _so.unobserve(e.target); }
