@@ -1,15 +1,15 @@
 // ===== Двери «Мира книги» =====
-// Чтобы добавить материал: допиши строку [название, что внутри, значок, ссылка или ''].
+// Чтобы добавить материал: допиши строку [название, что внутри, картинка или '', ссылка или ''].
 const doors = [
-  ['Герои', 'Арты героев', '🎩', ''],
-  ['Музыка', 'Плейлисты к главам', '🎷', ''],
-  ['Районы', 'Путеводитель по Сан-Мэдисону', '🗺', '']
+  ['Герои', 'Арты героев', 'img/art/heroes-group.jpg', '#heroes'],
+  ['Музыка', 'Плейлисты к главам', '', ''],
+  ['Районы', 'Путеводитель по Сан-Мэдисону', 'img/art/san-madison.jpg', '']
 ];
 const box = document.getElementById('doors');
-box.innerHTML = doors.map(([title, text, icon, link]) => `
+box.innerHTML = doors.map(([title, text, pic, link]) => `
   <button class="door" type="button" aria-expanded="false" data-link="${link}">
     <span class="frame">
-      <span class="behind"><i>${icon}</i>${text}<em>${link ? 'войти →' : 'скоро'}</em></span>
+      <span class="behind${pic ? ' pic' : ''}"${pic ? ` style="background-image:url('${pic}')"` : ''}>${pic ? '' : '<i>🎷</i>'}<span>${text}</span><em>${link ? 'войти →' : 'скоро'}</em></span>
       <span class="leaf"></span>
     </span>${title}
   </button>`).join('');
@@ -86,3 +86,26 @@ document.getElementById('ok').addEventListener('click', () => {
   toast.classList.add('hide');
   try { localStorage.setItem('toast', '1'); } catch (e) {}
 });
+
+// ===== Просмотр картинок на весь экран =====
+const lb = document.getElementById('lightbox');
+const lbImg = lb.querySelector('img');
+document.addEventListener('click', e => {
+  const c = e.target.closest('.card[data-full]');
+  if (!c) return;
+  lbImg.src = c.dataset.full;
+  lbImg.alt = c.querySelector('img').alt;
+  lb.showModal();
+});
+lb.addEventListener('click', () => lb.close());
+
+// ===== Лента героев слегка «дышит», подсказывая, что её можно листать =====
+const strip = document.getElementById('heroStrip');
+if (strip && !calm) {
+  const hint = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    hint.disconnect();
+    setTimeout(() => { strip.scrollBy({ left: 90, behavior: 'smooth' }); setTimeout(() => strip.scrollBy({ left: -90, behavior: 'smooth' }), 700); }, 600);
+  }, { threshold: .6 });
+  hint.observe(strip);
+}

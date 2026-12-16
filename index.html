@@ -8,6 +8,7 @@
 <meta property="og:title" content="Катя, пиши!">
 <meta property="og:description" content="Газолинпанк, альтернативный 1925 год, Сан-Мэдисон. Книга, мир и все мои площадки.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="img/og.jpg">
 <meta name="theme-color" content="#f1e6d2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +24,7 @@
   <a class="logo" href="#top"><span class="star">✦</span> Катя, пиши!</a>
   <nav class="menu" aria-label="Разделы">
     <a href="#book">Книга</a>
+    <a href="#heroes">Герои</a>
     <a href="#world">Мир книги</a>
     <a href="#links">Соцсети</a>
     <a href="#ask">Вопрос</a>
@@ -47,10 +49,7 @@
   <svg class="zeppelin" viewBox="0 0 140 50" aria-hidden="true"><ellipse cx="68" cy="20" rx="58" ry="16" fill="currentColor" opacity=".85"/><path d="M10 20 0 8v24z" fill="currentColor" opacity=".85"/><path d="M54 36h26l-3 8H57z" fill="currentColor" opacity=".85"/><path d="M30 20h76" stroke="var(--bg)" stroke-width="1" opacity=".4"/></svg>
 
   <div class="inner">
-    <!-- Сюда потом встанет фото или арт: замени <svg> на <img src="img/me.jpg" alt="Катя"> -->
-    <div class="art">
-      <svg viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="#f1e6d2" stroke-width="2"><path d="M0 200h200"/><path d="M20 200v-90h30v90M60 200v-120h40v120M110 200v-70h26v70M146 200v-110h40v110" opacity=".5"/><path d="M160 200v-70"/><path d="M152 130h16l-3-16h-10z"/></g><circle class="halo" cx="160" cy="122" r="22"/><circle cx="160" cy="122" r="4" fill="#f4c77a"/><path d="M0 200h200v60H0z" fill="#2c3f6e"/><path d="M0 214h200M0 232h200" stroke="#c08a3e" opacity=".35"/><g fill="#f1e6d2" opacity=".55"><ellipse cx="70" cy="48" rx="26" ry="7"/><path d="M64 55h12l-2 4h-8z"/></g></svg>
-    </div>
+    <div class="art"><img src="img/hero-window.jpg" alt="Фредди у окна, ночной Сан-Мэдисон" width="480" height="640" fetchpriority="high"></div>
     <h1>Катя, пиши!</h1>
     <p class="lead">Пишу про 1925 год, которого не было: газолиновые фонари, Сан-Мэдисон и люди в их тени.</p>
     <a class="btn" href="https://t.me/gasoline_shadows" target="_blank" rel="noopener">Узнать о выходе первым</a>
@@ -68,12 +67,7 @@
 <section class="block" id="book">
   <h2 class="reveal"><span>Книга</span></h2>
   <div class="book reveal">
-    <!-- Сюда потом встанет обложка: замени этот блок на <img class="cover-img" src="img/cover.jpg" alt="Обложка"> -->
-    <div class="cover" id="cover" aria-hidden="true">
-      <small>Катя, пиши!</small>
-      <span>В тени газолиновых фонарей</span>
-      <svg viewBox="0 0 100 60"><path d="M0 60V38h8V26h6v12h6V18h10v42M36 60V30h8v-8h4v8h6v30M60 60V36h10V24h6v36M80 60V32h12v28" fill="#f1e6d2" opacity=".35"/><ellipse cx="70" cy="10" rx="14" ry="4" fill="#f1e6d2" opacity=".6"/><circle cx="50" cy="45" r="2" fill="#f4c77a"/></svg>
-    </div>
+    <img class="cover-img" id="cover" src="img/cover.jpg" alt="Обложка книги «В тени газолиновых фонарей»" width="700" height="1050" loading="lazy">
     <div class="book-text">
       <p class="kicker">Газолинпанк · Книга 1</p>
       <h3>В тени газолиновых фонарей</h3>
@@ -85,11 +79,41 @@
   </div>
 </section>
 
+<!-- ===== ГЕРОИ ===== -->
+<section class="block wide" id="heroes">
+  <h2 class="reveal"><span>Герои</span></h2>
+  <p class="sub reveal">Листайте вбок и нажмите на портрет.</p>
+  <div class="strip reveal" id="heroStrip">
+    <!-- Чтобы добавить героя: скопируй строку и поменяй картинку и имя -->
+    <button class="card" data-full="img/heroes/freddie.jpg"><img src="img/heroes/freddie.jpg" alt="Фредди" loading="lazy"><b>Фредди</b></button>
+    <button class="card" data-full="img/heroes/ester.jpg"><img src="img/heroes/ester.jpg" alt="Эстер" loading="lazy"><b>Эстер</b></button>
+    <button class="card" data-full="img/heroes/rob.jpg"><img src="img/heroes/rob.jpg" alt="Роб" loading="lazy"><b>Роб</b></button>
+    <button class="card" data-full="img/heroes/johnny.jpg"><img src="img/heroes/johnny.jpg" alt="Джонни" loading="lazy"><b>Джонни</b></button>
+    <button class="card" data-full="img/heroes/alonzo.jpg"><img src="img/heroes/alonzo.jpg" alt="Алонзо" loading="lazy"><b>Алонзо</b></button>
+    <button class="card" data-full="img/heroes/teo.jpg"><img src="img/heroes/teo.jpg" alt="Тео" loading="lazy"><b>Тео</b></button>
+  </div>
+</section>
+
 <!-- ===== МИР КНИГИ ===== -->
 <section class="block" id="world">
   <h2 class="reveal"><span>Мир книги</span></h2>
   <p class="sub reveal">Постучите в дверь, чтобы заглянуть внутрь.</p>
   <div class="doors reveal" id="doors"></div>
+</section>
+
+<!-- ===== КАДРЫ ===== -->
+<section class="block wide" id="frames">
+  <h2 class="reveal"><span>Кадры</span></h2>
+  <p class="sub reveal">Сцены из Сан-Мэдисона. Нажмите, чтобы рассмотреть.</p>
+  <div class="strip shots reveal">
+    <button class="card shot" data-full="img/art/panorama.jpg"><img src="img/art/panorama.jpg" alt="Герои на фоне Сан-Мэдисона" loading="lazy"></button>
+    <button class="card shot" data-full="img/art/san-madison.jpg"><img src="img/art/san-madison.jpg" alt="Пять капиталистов над городом" loading="lazy"></button>
+    <button class="card shot" data-full="img/art/office.jpg"><img src="img/art/office.jpg" alt="Разговор в кабинете" loading="lazy"></button>
+    <button class="card shot" data-full="img/art/editor.jpg"><img src="img/art/editor.jpg" alt="Редакторка" loading="lazy"></button>
+    <button class="card shot" data-full="img/art/lady.jpg"><img src="img/art/lady.jpg" alt="Дама в шали" loading="lazy"></button>
+    <button class="card shot" data-full="img/art/mirror.jpg"><img src="img/art/mirror.jpg" alt="Отражение в зеркале бара" loading="lazy"></button>
+    <button class="card shot" data-full="img/art/heroes-group.jpg"><img src="img/art/heroes-group.jpg" alt="Герои книги" loading="lazy"></button>
+  </div>
 </section>
 
 <!-- ===== ГДЕ МЕНЯ НАЙТИ ===== -->
@@ -121,6 +145,8 @@
 </footer>
 
 <div class="toast hide" id="toast" role="status"><span>Фонарщик зажигает фонари… Сайт помнит только одно: день у вас или ночь.</span><button id="ok" type="button">Хорошо</button></div>
+
+<dialog class="lightbox" id="lightbox"><button class="close" type="button" aria-label="Закрыть">✕</button><img alt=""></dialog>
 
 <script src="script.js"></script>
 </body>
