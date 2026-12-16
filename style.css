@@ -596,3 +596,11 @@ body{position:relative}
 .annot-div i{flex:1;height:0;border-top:1px solid #c08a3e;box-shadow:0 3px 0 -2px #c08a3e66}
 .annot-div svg{width:34px;height:18px;flex:none}
 .annot-page p.annot-last{font-family:"Playfair Display",Georgia,serif;font-size:20px!important;line-height:1.5!important;font-weight:400!important;color:#111c33;max-width:460px;margin:0 auto 1.4em!important;text-align:center!important}
+
+/* ===== Телефон: страница не ездит вбок ===== */
+html{overflow-x:hidden;overflow-x:clip}
+.lamps-layer{bottom:0;height:auto;overflow:hidden}
+/* Телефон: значки у арки стоят на месте и только чуть покачиваются */
+@media(max-width:1239px){.hero .deco.hot{animation:bob 6s ease-in-out infinite}.hero .d2{animation-delay:-1.5s}.hero .d3{animation-delay:-3s}.hero .d4{animation-delay:-4.5s}}
+@keyframes bobm{50%{translate:0 -5px}}
+@media(max-width:719px){.hero .deco.hot{animation-name:bobm}}

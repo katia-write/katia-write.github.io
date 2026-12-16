@@ -39,7 +39,7 @@ addEventListener('scroll', () => {
   ticking = true;
   requestAnimationFrame(() => {
     const y = scrollY;
-    if (!calm) for (const d of deco) if (getComputedStyle(d).position !== 'fixed') d.style.transform = `translateY(${y * d.dataset.s}px) rotate(${y * d.dataset.s * .08}deg)`;
+    if (!calm && innerWidth >= 720) for (const d of deco) if (getComputedStyle(d).position !== 'fixed') d.style.transform = `translateY(${y * d.dataset.s}px) rotate(${y * d.dataset.s * .08}deg)`;
     bar.classList.toggle('up', y > lastY && y > 200);
     lastY = y;
     ticking = false;
