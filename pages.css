@@ -1,0 +1,113 @@
+/* ===== Внутренние страницы: Подшивка газет и Путеводитель ===== */
+:root{--bg:#f1e6d2;--ink:#111c33;--soft:#5a6580;--brass:#c08a3e;--old:#efe3c8;--old2:#e6d5b1;--print:#241c14}
+:root.night{--bg:#0a1120;--ink:#f1e6d2;--soft:#b9bfd0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}
+.top .logo{margin-left:auto;font:20px/1 "Poiret One",serif;text-decoration:none}
+.top .logo b{color:var(--brass);font-weight:400}
+
+.intro{max-width:760px;margin:0 auto;padding:34px 20px 10px;text-align:center}
+.intro small{font:12px/1.4 "PT Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.intro h1{font:400 clamp(38px,9vw,64px)/1 "Poiret One",serif;margin:10px 0 12px}
+.intro p{margin:0 auto;max-width:520px;color:var(--soft)}
+.rule{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--brass);margin:18px 0 0}
+.rule::before,.rule::after{content:"";height:1px;width:70px;background:currentColor;box-shadow:0 3px 0 currentColor}
+
+/* фильтры */
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:18px 16px 6px}
+.chip{all:unset;cursor:pointer;min-height:40px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,.back:focus-visible,.sheet summary:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+/* ===== Газетный лист ===== */
+.stack{max-width:760px;margin:0 auto;padding:16px 14px 60px;display:grid;gap:26px}
+.sheet{position:relative;color:var(--print);background:
+  radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(120,85,40,.22)),
+  linear-gradient(160deg,var(--old),var(--old2));
+  padding:18px 18px 22px;box-shadow:0 14px 30px rgba(17,28,51,.18),0 1px 0 rgba(0,0,0,.05);font-family:"Old Standard TT",Georgia,serif;transition:transform .4s}
+.sheet:nth-child(odd){transform:rotate(-.6deg)}.sheet:nth-child(even){transform:rotate(.5deg)}
+.sheet[open]{transform:none}
+.sheet[hidden]{display:none}
+.sheet summary{list-style:none;cursor:pointer}
+.sheet summary::-webkit-details-marker{display:none}
+.mast{text-align:center;border-bottom:3px double var(--print);padding-bottom:8px}
+.mast .name{font:900 clamp(34px,10vw,64px)/.95 "Playfair Display",Georgia,serif;letter-spacing:.01em;text-transform:uppercase}
+.mast .name small{display:block;font:italic 400 clamp(14px,3.6vw,20px)/1.3 "Old Standard TT",serif;text-transform:none;letter-spacing:0}
+.meta{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--print);padding:5px 0;font:11px/1.3 "PT Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.meta span:last-child{text-align:right}
+.rubric{text-align:center;font:italic 15px/1.3 "Old Standard TT",serif;margin:12px 0 2px}
+.head{font:900 clamp(26px,7.4vw,46px)/1.02 "Playfair Display",Georgia,serif;text-transform:uppercase;text-align:center;margin:8px 0 10px;letter-spacing:-.005em}
+.head.small{font-size:clamp(22px,5.6vw,32px);text-transform:none}
+.dots{text-align:center;letter-spacing:.6em;font-size:12px;margin:6px 0}
+.tease{text-align:center;font-style:italic;margin:0 0 6px}
+.open-hint{display:flex;justify-content:center;margin-top:10px}
+.open-hint span{font:12px/1 "PT Mono",monospace;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--print);padding:9px 14px}
+.sheet[open] .open-hint span::after{content:" · свернуть"}
+.sheet:not([open]) .open-hint span::after{content:" · читать"}
+.body{font-size:17px;line-height:1.55;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.body p{margin:0 0 .75em;text-indent:1.3em}
+.body p.lead{text-indent:0}
+.body p.lead::first-letter{float:left;font:900 3.4em/.82 "Playfair Display",serif;margin:.06em .08em 0 0}
+@media(min-width:640px){.body.cols{columns:2;column-gap:28px;column-rule:1px solid rgba(36,28,20,.35)}}
+.sign{text-align:right;font-style:italic;margin-top:.6em}
+.sign b{font-style:normal}
+.stamp{display:inline-block;margin:6px 0 0;font:11px/1.3 "PT Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--print);padding:4px 8px}
+.clip{margin:18px 0 0;padding:14px 14px 10px;background:rgba(255,255,255,.28);border:1px dashed rgba(36,28,20,.55);transform:rotate(-.8deg)}
+.clip h3{font:700 19px/1.15 "Playfair Display",serif;text-align:center;margin:0 0 8px}
+.note{margin:0 0 .9em;padding-bottom:.8em;border-bottom:1px solid rgba(36,28,20,.35)}
+.note:last-child{border:0}
+.note b{font-family:"Playfair Display",serif}
+blockquote{margin:.4em 0 .9em;padding:0 0 0 12px;border-left:2px solid var(--print);font-style:italic}
+
+/* объявления */
+.ads{display:grid;gap:14px}
+@media(min-width:640px){.ads{grid-template-columns:1fr 1fr}}
+.ad{border:2px solid var(--print);padding:12px 14px;text-align:center;line-height:1.4}
+.ad.wide{grid-column:1/-1}
+.ad h3{font:900 21px/1.08 "Playfair Display",serif;text-transform:uppercase;margin:4px 0 8px}
+.ad p{margin:0 0 .5em}
+.ad .big{font:900 26px/1 "Playfair Display",serif}
+.ad.leaflet{background:#d9c79c;border-style:double;border-width:4px;font-family:"PT Mono",monospace;font-size:14px;text-align:left}
+.ad.leaflet h3{text-align:center}
+.ad ol{margin:.2em 0 .6em;padding-left:1.3em}
+
+/* газолиновый шелк: меняет цвет от касания */
+.silk{height:58px;margin:14px auto 4px;max-width:420px;border-radius:30px 6px 30px 6px;background:linear-gradient(100deg,#f6f1e7,#e9e2d4 40%,#fbf8f1 60%,#e6ddcc);box-shadow:inset 0 0 0 1px rgba(36,28,20,.25);cursor:pointer;transition:background 1.4s;display:grid;place-items:center;font:12px/1 "PT Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(36,28,20,.55)}
+.silk.on{color:rgba(255,255,255,.85)}
+
+/* ===== Путеводитель ===== */
+.book{max-width:560px;margin:0 auto;padding:18px 0 60px}
+.pages{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:10px 20px 24px;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:center;background:linear-gradient(160deg,#f7efdc,#ead9b6);color:var(--print);padding:26px 22px 20px;border-radius:4px 10px 10px 4px;box-shadow:0 14px 30px rgba(17,28,51,.2),inset 10px 0 18px -12px rgba(80,50,20,.45);font-family:"Old Standard TT",Georgia,serif;display:flex;flex-direction:column;min-height:520px}
+.page .num{margin-top:auto;padding-top:14px;text-align:center;font:12px/1 "PT Mono",monospace;letter-spacing:.1em}
+.page h2{font:400 32px/1.05 "Poiret One",serif;margin:4px 0 10px;color:#111c33}
+.page .where{font:11px/1.4 "PT Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a6a3a;display:flex;align-items:center;gap:8px}
+.page .where i{width:12px;height:12px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 8px currentColor}
+.page p{margin:0 0 .8em;font-size:17px;line-height:1.55;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.page p.first::first-letter{float:left;font:400 3.2em/.85 "Poiret One",serif;margin:.04em .1em 0 0;color:#111c33}
+.cover{background:#111c33;color:#f1e6d2;text-align:center;justify-content:center;align-items:center;gap:14px;position:relative;box-shadow:0 14px 30px rgba(17,28,51,.35),inset 10px 0 18px -10px rgba(0,0,0,.6)}
+.cover::before{content:"";position:absolute;inset:14px;border:1px solid #c08a3e;box-shadow:inset 0 0 0 4px #111c33,inset 0 0 0 5px #c08a3e;pointer-events:none}
+.cover small{font:12px/1.5 "PT Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#c08a3e}
+.cover h2{color:#f1e6d2;font-size:clamp(34px,9vw,46px)}
+.cover p{text-align:center;font-style:italic;margin:0;max-width:300px}
+.cover .fan{width:120px;color:#c08a3e}
+.cover .author{font:15px/1 "Poiret One",serif;letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+.cover .swipe{font:12px/1 "PT Mono",monospace;letter-spacing:.12em;color:#c08a3e;margin-top:8px}
+.nav{display:flex;align-items:center;justify-content:center;gap:16px}
+.nav button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:20px}
+.nav button:disabled{opacity:.3;cursor:default}
+.nav button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.nav span{font:13px/1 "PT Mono",monospace;min-width:60px;text-align:center}
+.contents{list-style:none;padding:0;margin:6px 0 0;width:100%;max-width:300px;text-align:left}
+.contents button{all:unset;cursor:pointer;display:flex;width:100%;gap:8px;padding:7px 0;border-bottom:1px dotted rgba(241,230,210,.4);font-size:16px}
+.contents button span{margin-left:auto;font-family:"PT Mono",monospace;font-size:13px;color:#c08a3e}
+
+.foot{text-align:center;padding:10px 20px 40px;color:var(--soft);font:12px/1.5 "PT Mono",monospace}
