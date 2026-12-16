@@ -164,3 +164,14 @@ if (strip && !calm) {
 // ===== Фонари зажигаются, когда до них долистали =====
 const lan = document.getElementById('lanterns');
 if (lan) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { lan.classList.add('lit'); o.disconnect(); } }, { threshold: .5 }).observe(lan);
+
+// ===== Поймать дирижабль: он останавливается и сбрасывает записку =====
+const zep = document.getElementById('zeppelin');
+const drop = document.getElementById('drop');
+if (zep && drop) {
+  const close = () => { drop.hidden = true; zep.classList.remove('caught'); };
+  zep.addEventListener('click', () => { zep.classList.add('caught'); drop.hidden = false; drop.querySelector('.btn').focus({ preventScroll: true }); });
+  document.getElementById('dropX').addEventListener('click', close);
+  drop.addEventListener('click', e => { if (e.target === drop) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !drop.hidden) close(); });
+}

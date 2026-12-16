@@ -46,7 +46,19 @@
   <svg class="deco d3" data-s="-.2" viewBox="0 0 70 80" fill="none" stroke="currentColor" stroke-width="2"><g transform="rotate(-8 35 40)"><rect x="6" y="6" width="58" height="70" rx="2"/><path d="M16 22h30M16 32h40M16 40h40M16 48h22"/><text x="12" y="16" font-size="7" fill="currentColor" stroke="none">1925</text></g></svg>
   <svg class="deco d4" data-s=".3" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><circle cx="40" cy="40" r="16"/><circle cx="40" cy="40" r="5" fill="var(--brass)" stroke="none"/><path d="M40 10v10M40 60v10M10 40h10M60 40h10M19 19l7 7M54 54l7 7M61 19l-7 7M26 54l-7 7"/></svg>
   <svg class="deco d5" data-s=".6" viewBox="0 0 40 40" fill="var(--brass)"><path d="M20 0l4 16 16 4-16 4-4 16-4-16L0 20l16-4z"/></svg>
-  <svg class="zeppelin" viewBox="0 0 140 50" aria-hidden="true"><ellipse cx="68" cy="20" rx="58" ry="16" fill="currentColor" opacity=".85"/><path d="M10 20 0 8v24z" fill="currentColor" opacity=".85"/><path d="M54 36h26l-3 8H57z" fill="currentColor" opacity=".85"/><path d="M30 20h76" stroke="var(--bg)" stroke-width="1" opacity=".4"/></svg>
+  <!-- Дирижабль: если поймать нажатием, сбрасывает записку со ссылкой -->
+  <button class="zeppelin" id="zeppelin" type="button" aria-label="Поймать дирижабль">
+  <svg viewBox="0 0 140 50"><ellipse cx="68" cy="20" rx="58" ry="16" fill="currentColor" opacity=".85"/><path d="M10 20 0 8v24z" fill="currentColor" opacity=".85"/><path d="M54 36h26l-3 8H57z" fill="currentColor" opacity=".85"/><path d="M30 20h76" stroke="var(--bg)" stroke-width="1" opacity=".4"/></svg>
+  </button>
+  <div class="drop" id="drop" hidden>
+    <span class="parachute" aria-hidden="true"><svg viewBox="0 0 60 40"><path d="M2 20a28 18 0 0 1 56 0z" fill="var(--brass)"/><path d="M2 20l26 18M58 20 32 38M30 20v18" stroke="var(--ink)" stroke-width="1" fill="none"/></svg></span>
+    <div class="note-card">
+      <button class="note-x" id="dropX" type="button" aria-label="Закрыть">✕</button>
+      <small>Почта дирижаблем · Сан-Мэдисон</small>
+      <p>Вы поймали дирижабль! На борту записка: новости о книге первыми получают читатели канала.</p>
+      <a class="btn" href="https://t.me/gasoline_shadows" target="_blank" rel="noopener">Открыть Telegram</a>
+    </div>
+  </div>
 
   <div class="inner">
     <div class="art"><img src="img/hero-window.jpg" alt="Фредди у окна, ночной Сан-Мэдисон" width="480" height="640" fetchpriority="high"></div>
