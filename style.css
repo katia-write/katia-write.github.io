@@ -382,7 +382,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 #world .leaf::before{inset:auto 18% 46% 18%;height:30%;border:1px solid #c08a3e;border-radius:0;
   background:repeating-conic-gradient(from -90deg at 50% 100%,transparent 0 8deg,rgba(192,138,62,.55) 8deg 9deg) ;clip-path:polygon(0 100%,0 30%,20% 30%,20% 12%,40% 12%,40% 0,60% 0,60% 12%,80% 12%,80% 30%,100% 30%,100% 100%)}
 #world .leaf::after{right:16%;top:58%;width:6px;height:22px;border-radius:3px;background:#c08a3e}
-#world .door:hover .leaf{transform:rotateY(-14deg)}
+
 
 /* карточки соцсетей: ровно, название и подпись столбиком */
 .big{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:14px;row-gap:4px;align-items:center;padding:18px 24px}
@@ -391,7 +391,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .big::after{grid-column:2;grid-row:1/3}
 @media(max-width:719px){.d3,.d4{display:none}}
 }
-#world .door.open .leaf{transform:rotateY(-90deg);opacity:0;transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .2s .6s}
+
 #world .behind{padding-left:14px;padding-right:14px}
 
 /* ===== Фонари v2: только верхушки, светят снизу, вокруг цветные искры ===== */
@@ -468,3 +468,9 @@ body{position:relative}
 .lamps-layer{position:absolute;left:0;right:0;top:0;height:0;z-index:0;pointer-events:none}
 .lamps-layer .glowlamp{position:absolute}
 .sheet-l{background:repeating-linear-gradient(transparent 0 29px,rgba(17,28,51,.08) 29px 30px),#f1e6d2}
+
+/* двери: плавное 3D-открывание */
+#world .frame{perspective:800px}
+#world .leaf{transform-origin:left center;backface-visibility:hidden;transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+#world .door:not(.open):hover .leaf{transform:rotateY(16deg)}
+#world .door.open .leaf{transform:rotateY(100deg)}
