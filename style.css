@@ -547,3 +547,4 @@ body{position:relative}
   .hero .d2{right:calc((100vw - 1100px)/4 - var(--w)/2 + 26px)}
   .hero .d4{right:calc((100vw - 1100px)/4 - var(--w)/2 - 4px)}
 }
+#mail .sheet-l{opacity:1!important;transition:none!important;will-change:transform}

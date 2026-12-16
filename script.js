@@ -225,11 +225,32 @@ document.querySelectorAll('img').forEach(img => {
 
 // ===== Письмо в редакцию: конверт открывается, когда до него долистали =====
 const mail = document.getElementById('mail');
-// Письмо выезжает, когда конверт на экране, и прячется обратно, когда уходит
-if (mail) new IntersectionObserver(([e]) => {
-  if (e.intersectionRatio >= .55) mail.classList.add('open');
-  else if (e.intersectionRatio < .2) mail.classList.remove('open');
-}, { threshold: [0, .2, .55] }).observe(mail);
+// Письмо плавно выезжает из конверта, пока листаем вниз, и так же плавно уезжает обратно при листании вверх
+if (mail) {
+  const sheet = mail.querySelector('.sheet-l'), env = mail.querySelector('.env');
+  let cur = -1, raf = 0;
+  const target = () => {
+    const vh = innerHeight, top = mail.getBoundingClientRect().top;
+    const p = (vh * .95 - top) / (vh * .55);   // 0 — только показался внизу, 1 — поднялся к трети экрана
+    return calm ? 1 : Math.min(1, Math.max(0, p));
+  };
+  const draw = () => {
+    raf = 0;
+    const t = target();
+    cur = cur < 0 ? t : cur + (t - cur) * .12;          // мягкое догоняние, без рывков
+    if (Math.abs(t - cur) < .002) cur = t;
+    const hide = Math.max(0, sheet.offsetTop + sheet.offsetHeight - env.offsetTop);
+    const d = (sheet.offsetHeight - hide + 14) * (1 - cur);
+    sheet.style.transform = `translateY(${d.toFixed(1)}px)`;
+    sheet.style.clipPath = `inset(0 0 ${d.toFixed(1)}px 0)`;
+    mail.classList.toggle('open', cur > .9);
+    if (cur !== t) raf = requestAnimationFrame(draw);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick);
+  kick();
+}
 
 // Печатная машинка: пока раздела «Обо мне» нет, показываем записку «скоро»
 const tw = document.getElementById('typewriter');
