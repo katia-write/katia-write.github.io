@@ -749,3 +749,19 @@ body.lit .lighter{animation:none;background:#111c33aa}
   .hero .d4{left:calc(var(--X) + var(--A)/2 + 48px)!important;right:auto!important;top:calc(120px + var(--A)*1.02)!important;width:60px!important}
   .hero .d5{left:calc(var(--X) + var(--A)*.32)!important;right:auto!important;top:92px!important;width:34px}
 }
+/* правка 21.12: текст мельче, арка правее, значки дальше от арки */
+@media(min-width:1000px){
+  .hero{--ax:calc(var(--W)*.23 + clamp(0px,(100vw - 1100px)*.25,80px));--g:clamp(10px,(100vw - 1000px)*.06 + 10px,30px)}
+  .hero h1{font-size:clamp(58px,5.4vw,82px)}
+  .hero .lead{font-size:clamp(16.5px,1.25vw,18.5px);max-width:34ch}
+  .hero .inner .btn{font-size:16px;padding:14px 28px}
+  .hero .inner::before{left:calc(50% + var(--ax))}
+  .hero .art{position:relative;left:calc(var(--ax) - var(--W)*.23)}
+  .hero .d6{left:calc(var(--X) - var(--A)/2 - 104px - var(--g))!important}
+  .hero .d3{left:calc(var(--X) - var(--A)/2 - 86px - var(--g))!important}
+  .hero .d2{left:calc(var(--X) + var(--A)/2 + 24px + var(--g))!important}
+  .hero .d4{left:calc(var(--X) + var(--A)/2 + 48px + var(--g))!important}
+}
+@media(min-width:1000px){.hero{--A:clamp(310px,29vw,430px)}}
+@media(min-width:1000px) and (max-width:1150px){.hero .d4{left:calc(var(--X) + var(--A)/2 + 18px)!important}.hero .d2{left:calc(var(--X) + var(--A)/2 + 22px)!important}}
+@media(min-width:1151px){.hero .d4{left:calc(var(--X) + var(--A)/2 + 20px + var(--g))!important}}
