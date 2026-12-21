@@ -642,3 +642,9 @@ body.lit .lighter{animation:none;background:#111c33aa}
 .d5::after{display:none}
 .deco.hot.d6::after{rotate:7deg}.deco.hot.d2::after{rotate:-9deg}.deco.hot.d3::after{rotate:4deg}.deco.hot.d4::after{rotate:-12deg}
 @media(min-width:720px){.deco.hot::after{font-size:13px}}
+/* Подписи по центру под значком и с отступом */
+.deco.hot::after,.hero .deco.hot::after{left:50%!important;right:auto!important;transform:translate(-50%,12px)!important}
+@media(max-width:719px){.deco.hot::after,.hero .deco.hot::after{transform:translate(-50%,8px)!important}.hero .d4{right:7%}}
+@media(max-width:719px){.hero .d4{top:366px;right:5%}.hero .d4::after{font-size:9.5px}}
+.deco.hot::after{background:#0a1120d9;padding:3px 6px;border-radius:8px}
+@media(max-width:719px){.hero .d4{top:352px;right:3.5%}.hero .d4::after{font-size:9px;padding:2px 4px}}
