@@ -630,3 +630,15 @@ html{overflow-x:hidden;overflow-x:clip}
 body.lit .lighter{animation:none;background:#111c33aa}
 .lighter:hover{border-color:#f6d27a}
 
+
+/* ===== Подписи у значков видны всегда ===== */
+.deco.hot::after{opacity:.9;color:#f6d27a;text-shadow:0 0 6px #0a1120,0 0 10px #0a1120;rotate:0deg}
+.deco.hot.say::after{opacity:0}
+@media(max-width:719px){
+  .deco.hot::after{font-size:10px;letter-spacing:.03em}
+  .hero .d6::after,.hero .d3::after{left:0;transform:translate(0,4px)}
+  .hero .d2::after,.hero .d4::after{left:auto;right:0;transform:translate(0,4px)}
+}
+.d5::after{display:none}
+.deco.hot.d6::after{rotate:7deg}.deco.hot.d2::after{rotate:-9deg}.deco.hot.d3::after{rotate:4deg}.deco.hot.d4::after{rotate:-12deg}
+@media(min-width:720px){.deco.hot::after{font-size:13px}}
