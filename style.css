@@ -648,3 +648,10 @@ body.lit .lighter{animation:none;background:#111c33aa}
 @media(max-width:719px){.hero .d4{top:366px;right:5%}.hero .d4::after{font-size:9.5px}}
 .deco.hot::after{background:#0a1120d9;padding:3px 6px;border-radius:8px}
 @media(max-width:719px){.hero .d4{top:352px;right:3.5%}.hero .d4::after{font-size:9px;padding:2px 4px}}
+
+/* ===== Закладка «Аннотация» заметнее: бордовая лента, покачивается и бликует ===== */
+.cover-btn .ribbon{top:-14px;right:12px;padding:16px 9px 24px;font-size:12px;font-weight:700;letter-spacing:.16em;color:#f6e7c8;background:linear-gradient(90deg,#6e1616,#a52a2a 45%,#7a1a1a);box-shadow:0 0 0 1px #f6d27a99 inset,0 6px 14px rgba(0,0,0,.55),0 0 18px #f6d27a44;overflow:hidden;animation:ribbontug 3.4s ease-in-out infinite}
+.cover-btn .ribbon::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#ffffff55 45%,transparent 60%);background-size:100% 300%;animation:ribbonshine 3.4s ease-in-out infinite}
+@keyframes ribbontug{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(9px)}86%{transform:translateY(2px)}92%{transform:translateY(6px)}}
+@keyframes ribbonshine{0%,55%{background-position:0 100%}85%,100%{background-position:0 0}}
+.cover-btn:hover .ribbon{animation:none;transform:translateY(10px)}
