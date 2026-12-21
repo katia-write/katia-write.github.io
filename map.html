@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Карта Сан-Мэдисона</title>
+<meta name="description" content="Карта города Сан-Мэдисон из книги «В тени газолиновых фонарей».">
+<meta name="theme-color" content="#0a1120">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Poiret+One&family=PT+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css?v=8">
+<script>document.documentElement.classList.add('night')</script>
+<style>
+.mapwrap{max-width:1100px;margin:18px auto 0;padding:0 12px}
+.mapframe{position:relative;border:1.5px solid #c08a3e;padding:6px;background:#0a1120;
+  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.mapframe::before{content:"";position:absolute;inset:4px;border:1px solid rgba(192,138,62,.45);pointer-events:none;z-index:1;
+  clip-path:inherit}
+.mapscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mapscroll::-webkit-scrollbar{display:none}
+.mapscroll svg{display:block;width:max(100%,860px);height:auto}
+.maphint{display:block;text-align:center;font:12px/1.4 "PT Mono",monospace;letter-spacing:.12em;color:#c08a3e;opacity:.8;margin:10px 0 0}
+@media(min-width:900px){.maphint{display:none}}
+.legend{max-width:760px;margin:26px auto 60px;padding:0 20px;display:grid;gap:22px}
+.legend h2{font:400 26px/1.1 "Poiret One",serif;text-align:center;margin:0}
+.legend ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.legend li{display:flex;align-items:center;gap:12px;font-size:15px}
+.legend .n{flex:0 0 34px;height:34px;display:grid;place-items:center;border:1.5px solid #c08a3e;border-radius:50%;font:15px/1 "Old Standard TT",serif;color:#f1e6d2}
+.legend .yr{margin-left:auto;font:12px/1 "PT Mono",monospace;color:var(--soft);white-space:nowrap}
+.legend .ic{flex:0 0 34px;display:grid;place-items:center}
+@media(min-width:700px){.legend{grid-template-columns:1fr 1fr;column-gap:40px}.legend h2{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="back" href="index.html#world">← Мир книги</a>
+  <a class="logo" href="index.html"><b>✦</b> Катя, пиши!</a>
+</header>
+
+<section class="intro">
+  <small>Мир книги</small>
+  <h1>Карта <span class="nw">Сан-Мэдисона</span></h1>
+  <div class="rule">◆</div>
+</section>
+
+<div class="mapwrap">
+<div class="mapframe">
+<div class="mapscroll" id="mapscroll">
+<svg viewBox="0 0 1000 800" role="img" aria-label="Карта города Сан-Мэдисон" font-family="'Old Standard TT',Georgia,serif">
+  <defs>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <path d="M0 5h10" stroke="#c08a3e" stroke-opacity=".16" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <path d="M0 0h16M0 0v16" stroke="#c08a3e" stroke-opacity=".28" stroke-width=".8" fill="none"/>
+    </pattern>
+    <mask id="mouths"><rect width="1000" height="800" fill="#fff"/><rect x="130" y="321" width="50" height="23" fill="#000"/><rect x="140" y="616" width="50" height="24" fill="#000" transform="rotate(-6 165 628)"/></mask>
+    <clipPath id="land"><path d="M120 0 C140 90 110 160 150 230 C175 280 140 300 150 340 C160 400 130 450 150 520 C165 580 140 610 170 650 C190 700 160 740 170 800 H1010 V0Z"/></clipPath>
+    <clipPath id="midtown"><path d="M470 350 L585 356 L612 398 L650 458 L600 506 L540 532 L478 548 L455 470Z"/></clipPath>
+    <g id="tree"><path d="M0 -9 L6 4 H-6Z" fill="none" stroke="#c08a3e" stroke-width="1.2"/><path d="M0 4v4" stroke="#c08a3e" stroke-width="1.2"/></g>
+    <g id="house"><path d="M-7 6V-1L0 -7L7 -1V6Z" fill="#142039" stroke="#c08a3e" stroke-width="1.2"/></g>
+    <g id="chimney"><path d="M-8 6V-2l5-3v3l5-3v3l5-3V6Z M4 -1V-10h3V6" fill="#142039" stroke="#c08a3e" stroke-width="1.1"/></g>
+    <g id="tower"><path d="M-4 8V-6l2-3V-14l2-4 2 4v5l2 3V8Z" fill="#142039" stroke="#c08a3e" stroke-width="1.1"/></g>
+    <g id="pier"><path d="M0 0h-26M0 8h-22M0 16h-26" stroke="#c08a3e" stroke-width="2.2"/></g>
+  </defs>
+
+  <!-- суша -->
+  <rect width="1000" height="800" fill="#142039"/>
+
+  <!-- залив на западе -->
+  <path d="M0 0 H120 C140 90 110 160 150 230 C175 280 140 300 150 340 C160 400 130 450 150 520 C165 580 140 610 170 650 C190 700 160 740 170 800 H0Z" fill="#08101f"/>
+  <path d="M0 0 H120 C140 90 110 160 150 230 C175 280 140 300 150 340 C160 400 130 450 150 520 C165 580 140 610 170 650 C190 700 160 740 170 800 H0Z" fill="url(#hatch)"/>
+  <path d="M120 0 C140 90 110 160 150 230 C175 280 140 300 150 340 C160 400 130 450 150 520 C165 580 140 610 170 650 C190 700 160 740 170 800" fill="none" stroke="#c08a3e" stroke-width="1.6" mask="url(#mouths)"/>
+
+  <!-- безымянный остров -->
+  <ellipse cx="72" cy="560" rx="34" ry="20" fill="#142039" stroke="#c08a3e" stroke-width="1.4"/>
+
+  <!-- реки: сначала золотой берег, потом вода -->
+  <g clip-path="url(#land)">
+  <g fill="none" stroke-linecap="round" stroke="#c08a3e">
+    <path id="north" d="M235 -10 C215 60 280 100 250 150 C235 180 300 175 360 172 L600 172 C700 172 780 220 840 300 C880 360 905 420 960 468 L1010 476" stroke-width="27"/>
+    <path d="M90 332 C230 335 330 322 430 330 C520 338 590 350 620 395 C640 430 655 455 690 470" stroke-width="29"/>
+    <path d="M690 470 C760 465 850 470 1010 478" stroke-width="39"/>
+    <path d="M690 470 C640 495 610 515 580 525 C520 548 450 565 380 585 C320 602 240 610 90 630" stroke-width="29"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke="#08101f">
+    <path d="M235 -10 C215 60 280 100 250 150 C235 180 300 175 360 172 L600 172 C700 172 780 220 840 300 C880 360 905 420 960 468 L1010 476" stroke-width="24"/>
+    <path d="M90 332 C230 335 330 322 430 330 C520 338 590 350 620 395 C640 430 655 455 690 470" stroke-width="26"/>
+    <path d="M690 470 C760 465 850 470 1010 478" stroke-width="36"/>
+    <path d="M690 470 C640 495 610 515 580 525 C520 548 450 565 380 585 C320 602 240 610 90 630" stroke-width="26"/>
+  </g>
+  </g>
+
+  <!-- кольца северного берега -->
+  <g fill="none" stroke="#c08a3e" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="5 5">
+    <path d="M165 318 C160 250 240 205 400 200 C540 196 615 235 640 300 C650 330 640 360 625 385"/>
+    <path d="M610 186 C690 215 735 300 712 446"/>
+  </g>
+
+  <!-- серпантин -->
+  <path d="M440 190 l14 14 l14 -12 l14 14 l14 -12 l14 14 l14 -12 l14 14 l14 -12" fill="none" stroke="#f1e6d2" stroke-opacity=".7" stroke-width="1.4"/>
+
+  <!-- сетка улиц у небоскрёбов -->
+  <rect x="440" y="340" width="230" height="220" fill="url(#grid)" clip-path="url(#midtown)"/>
+
+  <!-- железная дорога -->
+  <g fill="none">
+    <path d="M440 372 C450 450 470 520 480 580 C490 650 500 720 505 805" stroke="#f1e6d2" stroke-opacity=".55" stroke-width="1.4"/>
+    <path d="M440 372 C450 450 470 520 480 580 C490 650 500 720 505 805" stroke="#f1e6d2" stroke-opacity=".55" stroke-width="8" stroke-dasharray="1.4 7"/>
+  </g>
+
+  <!-- мосты -->
+  <g fill="#c08a3e" stroke="#0a1120" stroke-width="1">
+    <rect x="-5" y="-19" width="10" height="38" rx="2" transform="translate(430 330) rotate(4)"/>
+    <rect x="-5" y="-19" width="10" height="38" rx="2" transform="translate(380 585) rotate(-16)"/>
+    <rect x="-5" y="-24" width="10" height="48" rx="2" transform="translate(768 468)"/>
+    <rect x="-5" y="-19" width="10" height="38" rx="2" transform="translate(588 522) rotate(-24)"/>
+    <rect x="-5" y="-19" width="10" height="38" rx="2" transform="translate(630 412) rotate(-52)"/>
+  </g>
+  <g font-size="13" fill="#f1e6d2" text-anchor="middle">
+    <g transform="translate(430 298)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5">I</text></g>
+    <g transform="translate(352 620)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5">II</text></g>
+    <g transform="translate(768 425)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5">III</text></g>
+    <g transform="translate(606 556)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5">IV</text></g>
+    <g transform="translate(662 402)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5">V</text></g>
+  </g>
+
+  <!-- значки -->
+  <g>
+    <use href="#house" x="330" y="70"/><use href="#house" x="352" y="84"/><use href="#house" x="378" y="66"/><use href="#house" x="404" y="82"/>
+    <use href="#tree" x="760" y="60"/><use href="#tree" x="782" y="48"/><use href="#tree" x="806" y="62"/><use href="#tree" x="830" y="46"/><use href="#tree" x="852" y="64"/><use href="#tree" x="878" y="50"/><use href="#tree" x="904" y="66"/><use href="#tree" x="930" y="52"/>
+    <use href="#tree" x="770" y="90"/><use href="#tree" x="818" y="92"/><use href="#tree" x="866" y="94"/><use href="#tree" x="912" y="96"/><use href="#tree" x="956" y="80"/>
+    <use href="#house" x="890" y="250"/><use href="#house" x="916" y="262"/><use href="#house" x="944" y="248"/>
+    <use href="#house" x="702" y="262"/>
+    <use href="#tower" x="518" y="384"/><use href="#tower" x="534" y="378"/><use href="#tower" x="550" y="388"/>
+    <use href="#chimney" x="320" y="500"/><use href="#chimney" x="350" y="508"/>
+    <use href="#pier" x="160" y="300"/><use href="#pier" x="182" y="734"/><use href="#pier" x="175" y="396"/>
+    <!-- парк -->
+    <rect x="420" y="218" width="88" height="34" fill="none" stroke="#c08a3e" stroke-width="1.2"/>
+    <!-- пляж -->
+    <path d="M150 210 C170 245 160 270 152 296" fill="none" stroke="#f1e6d2" stroke-opacity=".6" stroke-width="5" stroke-dasharray="1 4" stroke-linecap="round"/>
+    <!-- библиотека, редакция, кафе, квартира Фредди -->
+    <path d="M366 288 l8 -14 l8 14Z" fill="#f4c77a"/>
+    <circle cx="486" cy="306" r="5.5" fill="#f4c77a"/>
+    <path d="M582 318 l2.5 6 6.5 .5 -5 4 1.6 6.4 -5.6-3.5 -5.6 3.5 1.6-6.4 -5-4 6.5-.5Z" fill="#f4c77a"/>
+    <rect x="770" y="557" width="11" height="11" fill="#f4c77a"/>
+    <!-- рынки -->
+    <circle cx="392" cy="428" r="9" fill="none" stroke="#c08a3e" stroke-width="1.2"/>
+    <circle cx="300" cy="652" r="9" fill="none" stroke="#c08a3e" stroke-width="1.2"/>
+    <!-- добыча руды -->
+    <g fill="none" stroke="#c08a3e" stroke-width="1.3"><path d="M840 760 l18 -28 l18 28 M880 760 l14 -22 l14 22 M824 760 l12 -18 l12 18"/></g>
+  </g>
+
+  <!-- подписи районов -->
+  <g fill="#f1e6d2" font-family="'Poiret One',Georgia,serif" text-anchor="middle" letter-spacing="2">
+    <text x="300" y="262" font-size="22">СТАРЫЙ ГОРОД</text>
+    <text x="540" y="290" font-size="17">БОГАТЫЙ РАЙОН</text>
+    <text x="560" y="438" font-size="17">НЕБОСКРЁБЫ</text>
+    <text x="360" y="378" font-size="16">ЖИЛОЙ РАЙОН</text>
+    <text x="370" y="705" font-size="17">БЕДНЫЙ РАЙОН</text>
+    <text x="800" y="530" font-size="16">СРЕДНИЙ КЛАСС</text>
+    <text x="760" y="340" font-size="15">СРЕДНИЙ КЛАСС</text>
+    <text x="380" y="118" font-size="17">ОСОБНЯКИ</text>
+    <text x="855" y="124" font-size="17">ЛЕСА</text>
+    <text x="920" y="300" font-size="17">ПРИГОРОД</text>
+    <text x="885" y="785" font-size="15">ДОБЫЧА РУДЫ</text>
+    <text x="545" y="700" font-size="15" transform="rotate(84 545 700)">ТРУЩОБЫ</text>
+  </g>
+  <g fill="#f1e6d2" fill-opacity=".85" font-size="13" text-anchor="middle" font-style="italic">
+    <text x="464" y="240">Парк</text>
+    <text x="596" y="208" text-anchor="start">Серпантин</text>
+    <text x="166" y="246" text-anchor="start">Пляж</text>
+    <text x="230" y="300">Гражданский порт</text>
+    <text x="364" y="306" text-anchor="end">библиотека</text>
+    <text x="498" y="322" text-anchor="start">редакция</text>
+    <text x="596" y="345">кафе «У Рони»</text>
+    <text x="710" y="285">дом Джонни</text>
+    <text x="210" y="390">Верфи</text>
+    <text x="250" y="450">Производство</text>
+    <text x="336" y="530">Фабрики</text>
+    <text x="408" y="432" text-anchor="start">рынок</text>
+    <text x="545" y="480">Магазины</text>
+    <text x="290" y="565">Доки</text>
+    <text x="790" y="586">квартира Фредди</text>
+    <text x="660" y="620">Злачные места</text>
+    <text x="300" y="676">рынок</text>
+    <text x="250" y="712">Рыбные конторы</text>
+    <text x="250" y="770">Грузовой порт</text>
+    <text x="466" y="640" transform="rotate(84 466 640)">ж/д</text>
+  </g>
+  <g fill="#c08a3e" font-size="12" text-anchor="middle" font-style="italic" letter-spacing="1">
+    <text x="232" y="60" transform="rotate(-70 232 60)">река</text>
+    <text x="900" y="500">река</text>
+    <text x="68" y="440" transform="rotate(-80 68 440)">залив</text>
+  </g>
+
+  <!-- север -->
+  <g transform="translate(960 160)" fill="#c08a3e" text-anchor="middle">
+    <path d="M0 -34 l6 16 h-12Z"/>
+    <path d="M0 -18 V10" stroke="#c08a3e" stroke-width="1.2"/>
+    <text y="28" font-size="14" fill="#f1e6d2">С</text>
+  </g>
+
+  <!-- картуш -->
+  <g transform="translate(30 742)">
+    <rect width="118" height="42" fill="#0a1120" stroke="#c08a3e"/>
+    <rect x="3" y="3" width="112" height="36" fill="none" stroke="#c08a3e" stroke-opacity=".45"/>
+    <text x="59" y="20" font-family="'Poiret One',Georgia,serif" font-size="14" fill="#f1e6d2" text-anchor="middle" letter-spacing="1">Сан-Мэдисон</text>
+    <text x="59" y="33" font-family="'PT Mono',monospace" font-size="9" fill="#c08a3e" text-anchor="middle" letter-spacing="2">1925</text>
+  </g>
+</svg>
+</div>
+</div>
+<span class="maphint">← карту можно двигать пальцем →</span>
+</div>
+
+<section class="legend">
+  <h2>Мосты и&nbsp;знаки</h2>
+  <ul>
+    <li><span class="n">I</span>Мост Хендерсона<span class="yr">построен 4-м</span></li>
+    <li><span class="n">II</span>Мост Фишера<span class="yr">построен 2-м</span></li>
+    <li><span class="n">III</span>Мост Кроу<span class="yr">построен 1-м</span></li>
+    <li><span class="n">IV</span>Мост Клиффорда<span class="yr">построен 5-м</span></li>
+    <li><span class="n">V</span>Мост Лонга<span class="yr">построен 3-м</span></li>
+  </ul>
+  <ul>
+    <li><span class="ic"><svg width="14" height="14"><rect x="1.5" y="1.5" width="11" height="11" fill="#f4c77a"/></svg></span>Квартира Фредди</li>
+    <li><span class="ic"><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#f4c77a"/></svg></span>Редакция</li>
+    <li><span class="ic"><svg width="16" height="14"><path d="M0 14L8 0l8 14Z" fill="#f4c77a"/></svg></span>Библиотека</li>
+    <li><span class="ic"><svg width="16" height="16"><path d="M8 1l2 5 5.5.4-4.2 3.4 1.4 5.3L8 12.2 3.3 15.1l1.4-5.3L.5 6.4 6 6Z" fill="#f4c77a"/></svg></span>Кафе «У&nbsp;Рони»</li>
+    <li><span class="ic"><svg width="30" height="12"><path d="M1 6h28" stroke="#f1e6d2" stroke-opacity=".7" stroke-width="1.4"/><path d="M1 6h28" stroke="#f1e6d2" stroke-opacity=".7" stroke-width="8" stroke-dasharray="1.4 6"/></svg></span>Железная дорога</li>
+  </ul>
+</section>
+
+<script>
+// на телефоне сразу показываем центр города
+(function(){var s=document.getElementById('mapscroll');function c(){s.scrollLeft=(s.scrollWidth-s.clientWidth)*0.42}if(document.readyState==='complete')c();else addEventListener('load',c)})();
+</script>
+</body>
+</html>
