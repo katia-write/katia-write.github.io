@@ -719,3 +719,13 @@ body.lit .lighter{animation:none;background:#111c33aa}
   transform:rotateY(0deg) translateX(calc(100cqw - 14px)) rotateY(90deg);transition:transform 1s cubic-bezier(.3,.7,.2,1)}
 #world .door:not(.open):hover .edge{transform:rotateY(16deg) translateX(calc(100cqw - 14px)) rotateY(90deg)}
 #world .door.open .edge{transform:rotateY(100deg) translateX(calc(100cqw - 14px)) rotateY(90deg)}
+
+/* ===== Объём без торца: фаска по краю створки и тень за дверью ===== */
+#world .edge{display:none}
+#world .leaf{box-shadow:inset 5px 0 0 rgba(255,255,255,.06),inset 0 -6px 0 rgba(0,0,0,.35),inset -7px 0 0 rgba(0,0,0,.38),inset 10px 0 18px -8px rgba(255,255,255,.08),inset -16px 0 22px -10px rgba(0,0,0,.55)}
+#world .leaf::before{box-shadow:inset 3px 3px 0 rgba(255,255,255,.1),inset -3px -3px 0 rgba(0,0,0,.45),inset 0 0 14px rgba(0,0,0,.35),0 0 0 5px rgba(0,0,0,.22),0 0 0 6px rgba(255,255,255,.06)}
+#world .leaf .panel{box-shadow:inset 3px 3px 0 rgba(255,255,255,.1),inset -3px -3px 0 rgba(0,0,0,.5),inset 0 0 14px rgba(0,0,0,.35),0 0 0 5px rgba(0,0,0,.22),0 0 0 6px rgba(255,255,255,.06)}
+/* тень, которую дверь отбрасывает внутрь проёма, пока открывается */
+#world .behind::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.5) 35%,rgba(0,0,0,0) 75%);opacity:0;transition:opacity 1s ease}
+#world .door:not(.open):hover .behind::after{opacity:1}
+#world .door.open .behind::after{opacity:.55;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,0) 30%)}
