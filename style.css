@@ -679,3 +679,7 @@ body.lit .lighter{animation:none;background:#111c33aa}
 .deco.hot::after,.hero .d4::after{background:none!important;padding:0!important;text-shadow:0 0 4px #0a1120,0 0 8px #0a1120,0 0 12px #0a1120}
 @media(max-width:719px){.hero .d4{top:378px!important}}
 .nw{white-space:nowrap}
+/* Больше воздуха между шапкой и аркой */
+.hero{padding-top:130px}
+@media(min-width:720px){.hero .d6{top:190px!important}.hero .d3{top:400px!important}.hero .d2{top:245px!important}.hero .d4{top:435px!important}}
+@media(max-width:719px){.hero{padding-top:116px}.hero .d3{top:326px!important}.hero .d4{top:404px!important}}
