@@ -729,3 +729,23 @@ body.lit .lighter{animation:none;background:#111c33aa}
 #world .behind::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.5) 35%,rgba(0,0,0,0) 75%);opacity:0;transition:opacity 1s ease}
 #world .door:not(.open):hover .behind::after{opacity:1}
 #world .door.open .behind::after{opacity:.55;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,0) 30%)}
+
+/* ===== ПК (≥1000px): первый экран в две колонки. Слева крупный текст по левому краю, справа большая арка со значками ===== */
+@media(min-width:1000px){
+  .hero{--W:min(1160px,calc(100vw - 80px));--A:clamp(340px,29vw,430px);--ax:calc(var(--W)*.23);--X:calc(50% + var(--ax));padding-top:120px;padding-bottom:70px}
+  .hero .inner{width:var(--W);max-width:none;grid-template-columns:46fr 54fr;grid-template-rows:1fr repeat(6,auto) 1fr;column-gap:0;row-gap:20px;justify-items:start;text-align:left;align-items:center}
+  .hero .art{grid-column:2;grid-row:1/-1;justify-self:center;width:var(--A);border-radius:calc(var(--A)/2) calc(var(--A)/2) 16px 16px}
+  .hero h1{grid-column:1;grid-row:2;font-size:clamp(68px,6.6vw,100px);line-height:1}
+  .hero .inner::after{grid-column:1;grid-row:3;justify-self:start;width:150px;background-position:left center}
+  .hero .lead{grid-column:1;grid-row:4;font-size:clamp(19px,1.55vw,22px);line-height:1.55;max-width:32ch}
+  .hero .inner .btn{grid-column:1;grid-row:5;font-size:17px;padding:16px 30px;margin-top:6px}
+  .hero .soc{grid-column:1;grid-row:6;justify-content:flex-start}
+  .hero .lighter{grid-column:1;grid-row:7;margin-top:14px;justify-self:start}
+  .hero .inner::before{left:73%;top:50%;width:calc(var(--A)*2.3)}
+  .hero .deco.hot:not(.d5){width:74px}
+  .hero .d6{left:calc(var(--X) - var(--A)/2 - 104px)!important;right:auto!important;top:calc(120px + var(--A)*.2)!important}
+  .hero .d3{left:calc(var(--X) - var(--A)/2 - 86px)!important;right:auto!important;top:calc(120px + var(--A)*.9)!important;width:64px!important}
+  .hero .d2{left:calc(var(--X) + var(--A)/2 + 24px)!important;right:auto!important;top:calc(120px + var(--A)*.4)!important;width:78px!important}
+  .hero .d4{left:calc(var(--X) + var(--A)/2 + 48px)!important;right:auto!important;top:calc(120px + var(--A)*1.02)!important;width:60px!important}
+  .hero .d5{left:calc(var(--X) + var(--A)*.32)!important;right:auto!important;top:92px!important;width:34px}
+}
