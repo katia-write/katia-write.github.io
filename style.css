@@ -683,3 +683,6 @@ body.lit .lighter{animation:none;background:#111c33aa}
 .hero{padding-top:130px}
 @media(min-width:720px){.hero .d6{top:190px!important}.hero .d3{top:400px!important}.hero .d2{top:245px!important}.hero .d4{top:435px!important}}
 @media(max-width:719px){.hero{padding-top:116px}.hero .d3{top:326px!important}.hero .d4{top:404px!important}}
+/* Больше воздуха под заголовками разделов */
+.block>h2{margin-bottom:48px}.block>.sub{margin:-30px 0 40px}
+@media(max-width:719px){.block>h2{margin-bottom:38px}.block>.sub{margin:-24px 0 32px}}
