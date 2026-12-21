@@ -655,3 +655,14 @@ body.lit .lighter{animation:none;background:#111c33aa}
 @keyframes ribbontug{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(9px)}86%{transform:translateY(2px)}92%{transform:translateY(6px)}}
 @keyframes ribbonshine{0%,55%{background-position:0 100%}85%,100%{background-position:0 0}}
 .cover-btn:hover .ribbon{animation:none;transform:translateY(10px)}
+
+/* ===== Латунная табличка на двери, как у кабинета главного редактора ===== */
+#world .leaf .plate{position:absolute;left:50%;top:66%;translate:-50% 0;z-index:2;min-width:58%;max-width:84%;padding:9px 12px 8px;box-sizing:border-box;
+  background:linear-gradient(160deg,#f6dd9c,#c8963f 45%,#e8c47a 70%,#a8752c);color:#2b1a08;border-radius:3px;
+  font:400 clamp(13px,1.7vw,19px)/1.05 "Poiret One",serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center;white-space:nowrap;
+  text-shadow:0 1px 0 #fbe9bf99,0 -1px 0 #6a4515aa;
+  box-shadow:inset 0 0 0 1px #fff3cf88,inset 0 0 0 3px #a8752c,inset 0 0 0 4px #f6dd9c66,0 3px 6px rgba(0,0,0,.55)}
+#world .leaf .plate::before,#world .leaf .plate::after{content:"";position:absolute;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff1c8,#7a5520)}
+#world .leaf .plate::before{left:5px}#world .leaf .plate::after{right:5px}
+@media(max-width:719px){#world .leaf .plate{font-size:11px;letter-spacing:.08em;padding:7px 9px 6px;min-width:70%}}
+#world .leaf .plate{padding-left:17px;padding-right:17px}@media(max-width:719px){#world .leaf .plate{top:76%;padding-left:12px;padding-right:12px;max-width:90%}}
