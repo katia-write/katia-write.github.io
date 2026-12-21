@@ -12,7 +12,7 @@ box.innerHTML = doors.map(([title, text, pic, link]) => `
   <button class="door" type="button" aria-expanded="false" aria-label="${title}" data-link="${link}">
     <span class="frame">
       <span class="behind${pic.startsWith('img') ? ' pic' : ''}"${pic.startsWith('img') ? ` style="background-image:url('${pic}')"` : ''}>${pic.startsWith('img') ? '' : `<i>${pic}</i>`}<span>${text}</span><em>${link ? 'войти →' : 'скоро'}</em></span>
-      <span class="leaf"><i class="panel"></i><b class="plate">${title}</b></span>
+      <span class="edge"></span><span class="leaf"><i class="panel"></i><b class="plate">${title}</b></span>
     </span>
   </button>`).join('');
 box.addEventListener('click', e => {
