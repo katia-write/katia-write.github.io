@@ -694,3 +694,4 @@ body.lit .lighter{animation:none;background:#111c33aa}
 .sheet-l p{font-size:17px;line-height:1.6;max-width:30em}
 .sheet-l .btn{margin-top:14px}
 @media(max-width:480px){.sheet-l{padding-top:28px;gap:14px;padding-bottom:132px}.sheet-l .dear{font-size:32px}}
+.seal{width:68px!important;height:68px!important;top:57%!important}.seal svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
