@@ -771,3 +771,10 @@ body.lit .lighter{animation:none;background:#111c33aa}
 .deco.hot::after,.deco.hot.d6::after,.deco.hot.d2::after,.deco.hot.d3::after,.deco.hot.d4::after{rotate:0deg!important;opacity:1;color:#f8dc8e;font-weight:700;text-shadow:0 1px 2px #0a1120,0 0 6px #0a1120!important;-webkit-font-smoothing:antialiased}
 /* арка чуть ближе к тексту, композиция ровнее */
 @media(min-width:1000px){.hero{--ax:calc(var(--W)*.23 + clamp(0px,(100vw - 1100px)*.1,30px))}}
+/* телефон: длинные заголовки разделов не вылезают за экран; воздух между аркой и «Катя, пиши!» */
+@media(max-width:719px){
+  h2{font-size:clamp(28px,8.2vw,44px);gap:8px}
+  h2 span{white-space:normal;max-width:82%;text-align:center}
+  h2 span::before,h2 span::after{margin:0 6px}
+  .hero .art{margin-bottom:26px}
+}
