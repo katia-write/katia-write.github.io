@@ -70,7 +70,7 @@
   <rect width="1000" height="800" fill="url(#streets)" clip-path="url(#land)"/>
   <!-- старый город и парки без сетки -->
   <path d="M150 200 C170 170 230 168 300 178 C360 186 400 210 404 250 C408 290 380 318 330 324 C260 330 190 330 140 318 C120 280 128 232 150 200Z" fill="#142039"/>
-  <path d="M440 186 C470 176 520 180 534 196 C540 214 520 232 480 232 C452 232 436 214 440 186Z" fill="#142039"/>
+  
   <path d="M684 350 C700 340 726 342 734 356 C740 376 730 398 706 398 C688 398 678 380 684 350Z" fill="#142039"/>
   <!-- утёс -->
   <path d="M300 -5 L306 40 L330 84 L390 106 L470 112 L550 104 L620 86 L662 56 L678 20 L682 -5Z" fill="#1b2a4d"/>
@@ -99,7 +99,7 @@
   <rect x="440" y="330" width="230" height="220" fill="url(#grid)" clip-path="url(#midtown)"/>
 
   <!-- улицы у «У Рони» -->
-  <g fill="none" stroke="#f1e6d2" stroke-opacity=".35" stroke-width="2"><path d="M690 300 L600 296 L540 300"/><path d="M690 300 L830 300"/><path d="M690 300 L716 230"/><path d="M690 300 L708 410"/></g>
+  <g fill="none" stroke="#f1e6d2" stroke-opacity=".35" stroke-width="2"><path d="M690 300 L600 296 L540 300"/><path d="M690 300 L900 306"/><path d="M690 300 L716 230"/><path d="M690 300 L708 410"/></g>
   <!-- Бонд-стрит: из старого города через мост Кроу к Площади Народов -->
   <path d="M248 252 L477.7 333.4 L545 445" fill="none" stroke="#f4c77a" stroke-opacity=".9" stroke-width="2.6"/>
   <path d="M545 445L577.7 407.2M545 445L591.1 464.5M545 445L540.7 494.8M545 445L496.3 456.3" stroke="#f4c77a" stroke-opacity=".8" stroke-width="2" clip-path="url(#midtown)"/>
@@ -108,100 +108,99 @@
   <ellipse cx="563" cy="369" rx="13" ry="4.5" fill="#0a1120" stroke="#f4c77a" stroke-width="1.1"/>
 
   <!-- серпантин и канатная дорога -->
-  <path d="M332 182 L302 170 L334 158 L300 146 L330 134 L298 122 L318 104 L340 96" fill="none" stroke="#f1e6d2" stroke-opacity=".75" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M752 126 L668 62" stroke="#f1e6d2" stroke-opacity=".8" stroke-width="1.2"/>
-  <g fill="#f4c77a"><rect x="-5" y="-4" width="10" height="8" transform="translate(724 105) rotate(37)"/><rect x="-5" y="-4" width="10" height="8" transform="translate(694 82) rotate(37)"/></g>
-  <circle cx="668" cy="62" r="3" fill="#c08a3e"/>
+  <path d="M1010 150 C920 150 820 140 744 122 L700 112 L738 100 L698 88 L734 76 L696 64 L722 50 L678 36" fill="none" stroke="#f1e6d2" stroke-opacity=".75" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M206 160 L316 70" stroke="#f1e6d2" stroke-opacity=".8" stroke-width="1.2"/>
+  <g fill="#f4c77a"><rect x="-5" y="-4" width="10" height="8" transform="translate(240 132) rotate(-39)"/><rect x="-5" y="-4" width="10" height="8" transform="translate(282 98) rotate(-39)"/></g>
+  <circle cx="316" cy="70" r="3" fill="#c08a3e"/>
   <!-- подвесной трамвай (монорельс Лонга) -->
-  <path d="M520 410 L362 238 C420 250 520 262 600 278 C680 292 780 282 840 270 C900 258 860 200 830 170 C810 150 790 128 752 126" fill="none" stroke="#f4c77a" stroke-opacity=".75" stroke-width="1.6" stroke-dasharray="7 4"/>
-  <g fill="#0a1120" stroke="#f4c77a" stroke-width="1.5"><circle cx="520" cy="410" r="4"/><circle cx="362" cy="238" r="4"/><circle cx="752" cy="126" r="4"/></g>
+  <path d="M520 410 L362 238 C320 200 250 170 206 160" fill="none" stroke="#f4c77a" stroke-opacity=".75" stroke-width="1.6" stroke-dasharray="7 4"/>
+  <g fill="#0a1120" stroke="#f4c77a" stroke-width="1.5"><circle cx="520" cy="410" r="4"/><circle cx="362" cy="238" r="4"/><circle cx="206" cy="160" r="4"/></g>
 
   <!-- товарная станция у порта: прямые пути и склады -->
-  <g fill="none" stroke="#f1e6d2" stroke-opacity=".45" stroke-width="1.2"><path d="M160 456 H236"/><path d="M164 466 H230"/></g>
-  <g fill="#142039" stroke="#c08a3e" stroke-width="1.2"><rect x="164" y="420" width="22" height="14"/><rect x="190" y="420" width="22" height="14"/><rect x="216" y="420" width="22" height="14"/></g>
+  <g fill="none" stroke="#f1e6d2" stroke-opacity=".45" stroke-width="1.2"><path d="M166 546 H226"/><path d="M170 556 H222"/></g>
+  <g fill="#142039" stroke="#c08a3e" stroke-width="1.2"><rect x="170" y="510" width="20" height="13"/><rect x="194" y="510" width="20" height="13"/><rect x="218" y="510" width="20" height="13"/></g>
   <!-- железная дорога -->
-  <rect x="-6" y="-17" width="12" height="34" fill="#0a1120" stroke="#c08a3e" stroke-width="1" transform="translate(235.9 595.9) rotate(167.3)"/>
-  <g fill="none"><path d="M150 446 H240 C300 446 305 520 270 560 C240 595 225 625 245 670 C265 715 300 755 312 810" stroke="#f1e6d2" stroke-opacity="0.6" stroke-width="1.4"/><path d="M150 446 H240 C300 446 305 520 270 560 C240 595 225 625 245 670 C265 715 300 755 312 810" stroke="#f1e6d2" stroke-opacity="0.6" stroke-width="8" stroke-dasharray="1.4 7"/><path d="M248 682 C330 704 430 694 530 664 C620 638 700 645 800 652 C880 658 940 646 1010 640" stroke="#f1e6d2" stroke-opacity="0.45" stroke-width="1.4"/><path d="M248 682 C330 704 430 694 530 664 C620 638 700 645 800 652 C880 658 940 646 1010 640" stroke="#f1e6d2" stroke-opacity="0.45" stroke-width="8" stroke-dasharray="1.4 7"/></g>
+  <rect x="-6" y="-17" width="12" height="34" fill="#0a1120" stroke="#c08a3e" stroke-width="1" transform="translate(255.7 591.5) rotate(167.6)"/>
+  <g fill="none"><path d="M156 536 H232 C262 536 254 572 256 600 C258 650 300 700 330 740 C344 762 350 790 352 810" stroke="#f1e6d2" stroke-opacity="0.6" stroke-width="1.4"/><path d="M156 536 H232 C262 536 254 572 256 600 C258 650 300 700 330 740 C344 762 350 790 352 810" stroke="#f1e6d2" stroke-opacity="0.6" stroke-width="8" stroke-dasharray="1.4 7"/></g>
 
   <!-- мосты -->
-  <rect x="-5.0" y="-19.0" width="10" height="38" rx="2" fill="#c08a3e" stroke="#0a1120" transform="translate(300.3 323.7) rotate(-1.4)"/><g transform="translate(268 324)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5" font-size="13" fill="#f1e6d2" text-anchor="middle">V</text></g><rect x="-5.0" y="-19.0" width="10" height="38" rx="2" fill="#c08a3e" stroke="#0a1120" transform="translate(477.7 333.4) rotate(11.9)"/><g transform="translate(500 316)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5" font-size="13" fill="#f1e6d2" text-anchor="middle">III</text></g><rect x="-5.0" y="-19.0" width="10" height="38" rx="2" fill="#c08a3e" stroke="#0a1120" transform="translate(599.9 494.1) rotate(144.3)"/><g transform="translate(628 530)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5" font-size="13" fill="#f1e6d2" text-anchor="middle">IV</text></g><rect x="-5.0" y="-24.0" width="10" height="48" rx="2" fill="#c08a3e" stroke="#0a1120" transform="translate(722.0 437.1) rotate(-4.6)"/><g transform="translate(752 470)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5" font-size="13" fill="#f1e6d2" text-anchor="middle">I</text></g><rect x="-5.0" y="-19.0" width="10" height="38" rx="2" fill="#c08a3e" stroke="#0a1120" transform="translate(372.0 565.9) rotate(167.4)"/><g transform="translate(392 596)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5" font-size="13" fill="#f1e6d2" text-anchor="middle">II</text></g>
+  <rect x="-5.0" y="-19.0" width="10" height="38" rx="2" fill="#c08a3e" stroke="#0a1120" transform="translate(300.3 323.7) rotate(-1.4)"/><g transform="translate(268 324)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5" font-size="13" fill="#f1e6d2" text-anchor="middle">V</text></g><rect x="-5.0" y="-19.0" width="10" height="38" rx="2" fill="#c08a3e" stroke="#0a1120" transform="translate(477.7 333.4) rotate(11.9)"/><g transform="translate(452 350)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5" font-size="13" fill="#f1e6d2" text-anchor="middle">III</text></g><rect x="-5.0" y="-19.0" width="10" height="38" rx="2" fill="#c08a3e" stroke="#0a1120" transform="translate(599.9 494.1) rotate(144.3)"/><g transform="translate(628 530)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5" font-size="13" fill="#f1e6d2" text-anchor="middle">IV</text></g><rect x="-5.0" y="-24.0" width="10" height="48" rx="2" fill="#c08a3e" stroke="#0a1120" transform="translate(722.0 437.1) rotate(-4.6)"/><g transform="translate(752 470)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5" font-size="13" fill="#f1e6d2" text-anchor="middle">I</text></g><rect x="-5.0" y="-19.0" width="10" height="38" rx="2" fill="#c08a3e" stroke="#0a1120" transform="translate(372.0 565.9) rotate(167.4)"/><g transform="translate(392 596)"><circle r="11" fill="#0a1120" stroke="#c08a3e"/><text y="4.5" font-size="13" fill="#f1e6d2" text-anchor="middle">II</text></g>
 
   <!-- значки -->
-  <use href="#house" x="430" y="40"/><use href="#house" x="458" y="58"/><use href="#house" x="488" y="36"/><use href="#house" x="518" y="60"/><use href="#house" x="548" y="40"/><use href="#house" x="578" y="62"/><use href="#house" x="604" y="40"/><use href="#house" x="398" y="66"/><use href="#house" x="574" y="26"/><use href="#tree" x="452" y="204"/><use href="#tree" x="474" y="196"/><use href="#tree" x="496" y="206"/><use href="#tree" x="518" y="198"/><use href="#tree" x="463" y="222"/><use href="#tree" x="507" y="222"/><use href="#tree" x="692" y="366"/><use href="#tree" x="714" y="358"/><use href="#tree" x="700" y="388"/><use href="#tree" x="722" y="380"/><use href="#tree" x="370" y="112"/><use href="#tree" x="392" y="130"/><use href="#tree" x="640" y="70"/><use href="#tree" x="620" y="40"/><use href="#tree" x="350" y="60"/><use href="#tree" x="380" y="30"/>
+  <use href="#house" x="430" y="40"/><use href="#house" x="458" y="58"/><use href="#house" x="488" y="36"/><use href="#house" x="518" y="60"/><use href="#house" x="548" y="40"/><use href="#house" x="578" y="62"/><use href="#house" x="604" y="40"/><use href="#house" x="398" y="66"/><use href="#house" x="574" y="26"/><use href="#tree" x="452" y="178"/><use href="#tree" x="474" y="172"/><use href="#tree" x="496" y="180"/><use href="#tree" x="518" y="172"/><use href="#tree" x="692" y="366"/><use href="#tree" x="714" y="358"/><use href="#tree" x="700" y="388"/><use href="#tree" x="722" y="380"/><use href="#tree" x="370" y="112"/><use href="#tree" x="392" y="130"/><use href="#tree" x="640" y="70"/><use href="#tree" x="620" y="40"/><use href="#tree" x="350" y="60"/><use href="#tree" x="380" y="30"/>
   <use href="#pier" x="104" y="250"/>
-  <use href="#pier" x="168" y="380"/><use href="#crane" x="176" y="406"/>
-  <use href="#pier" x="166" y="500"/><use href="#pier" x="168" y="524"/>
-  <use href="#chimney" x="300" y="384"/><use href="#chimney" x="328" y="394"/><use href="#chimney" x="276" y="404"/>
-  <use href="#chimney" x="840" y="330"/><use href="#chimney" x="880" y="350"/><use href="#chimney" x="930" y="320"/><use href="#chimney" x="900" y="390"/><use href="#chimney" x="960" y="372"/>
-  <use href="#chimney" x="900" y="228"/><use href="#chimney" x="930" y="236"/>
-  <use href="#chimney" x="700" y="488"/><use href="#chimney" x="760" y="476"/><use href="#chimney" x="820" y="482"/><use href="#chimney" x="880" y="486"/>
-  <use href="#chimney" x="560" y="652"/><use href="#chimney" x="650" y="628"/><use href="#chimney" x="740" y="626"/><use href="#chimney" x="850" y="634"/>
-  <use href="#tank" x="900" y="600"/><use href="#tank" x="924" y="620"/><use href="#tank" x="950" y="600"/><use href="#tank" x="926" y="580"/><use href="#chimney" x="970" y="628"/>
+  <use href="#pier" x="150" y="470"/><use href="#crane" x="160" y="498"/><use href="#pier" x="150" y="512"/><use href="#pier" x="158" y="560"/>
+  <use href="#chimney" x="380" y="512"/><use href="#chimney" x="410" y="500"/><use href="#chimney" x="440" y="522"/><use href="#chimney" x="300" y="560"/>
+  
+  <use href="#chimney" x="570" y="262"/>
+  
+  <use href="#chimney" x="470" y="612"/><use href="#chimney" x="512" y="640"/><use href="#chimney" x="560" y="604"/><use href="#chimney" x="470" y="666"/><use href="#chimney" x="548" y="676"/>
+  <use href="#tank" x="192" y="650"/><use href="#tank" x="214" y="666"/><use href="#tank" x="192" y="682"/><use href="#chimney" x="228" y="640"/>
   <path d="M104 186 C98 202 94 216 91 232" fill="none" stroke="#f1e6d2" stroke-opacity=".6" stroke-width="5" stroke-dasharray="1 4" stroke-linecap="round"/>
   <circle cx="262" cy="222" r="5" fill="#f4c77a"/>
   <path d="M192 290 l8 -14 l8 14Z" fill="#f4c77a"/>
   <path d="M690 291 l2.5 6 6.5 .5 -5 4 1.6 6.4 -5.6-3.5 -5.6 3.5 1.6-6.4 -5-4 6.5-.5Z" fill="#f4c77a"/>
   <rect x="694" y="544" width="9" height="9" fill="#f4c77a"/>
-  <g fill="none" stroke="#c08a3e" stroke-width="1.3"><path d="M358 484v-10l12-8 12 8v10Z" fill="#142039"/><path d="M363 484v-8h14v8M363 479h14"/></g>
+  <g fill="none" stroke="#c08a3e" stroke-width="1.3"><path d="M318 448v-10l12-8 12 8v10Z" fill="#142039"/><path d="M323 448v-8h14v8M323 443h14"/></g>
   <clipPath id="cfreddie"><circle cx="698" cy="522" r="17"/></clipPath><image href="img/map/freddie.jpg" x="681" y="505" width="34" height="34" clip-path="url(#cfreddie)"/><circle cx="698" cy="522" r="17.5" fill="none" stroke="#f4c77a" stroke-width="2"/>
   <clipPath id="cjohnny"><circle cx="722" cy="214" r="17"/></clipPath><image href="img/map/johnny.jpg" x="705" y="197" width="34" height="34" clip-path="url(#cjohnny)"/><circle cx="722" cy="214" r="17.5" fill="none" stroke="#f4c77a" stroke-width="2"/>
-  <clipPath id="cester"><circle cx="876" cy="128" r="17"/></clipPath><image href="img/map/ester.jpg" x="859" y="111" width="34" height="34" clip-path="url(#cester)"/><circle cx="876" cy="128" r="17.5" fill="none" stroke="#f4c77a" stroke-width="2"/>
+  <clipPath id="cester"><circle cx="500" cy="272" r="17"/></clipPath><image href="img/map/ester.jpg" x="483" y="255" width="34" height="34" clip-path="url(#cester)"/><circle cx="500" cy="272" r="17.5" fill="none" stroke="#f4c77a" stroke-width="2"/>
 
   <!-- районы -->
   <g fill="#f1e6d2" font-family="'Poiret One',Georgia,serif" text-anchor="middle" letter-spacing="2">
     <text x="500" y="96" font-size="16">ОСОБНЯКИ</text>
-    <text x="250" y="168" font-size="20">СТАРЫЙ ГОРОД</text>
-    <text x="440" y="164" font-size="15">БОГАТЫЙ РАЙОН</text>
-    <text x="590" y="278" font-size="14">БИРЖЕВОЙ КВАРТАЛ</text>
+    <text x="290" y="196" font-size="20">СТАРЫЙ ГОРОД</text>
+    <text x="420" y="148" font-size="15">БОГАТЫЙ РАЙОН</text>
+    <text x="640" y="226" font-size="13">БИРЖЕВОЙ</text><text x="640" y="241" font-size="13">КВАРТАЛ</text>
     <text x="548" y="492" font-size="12" letter-spacing="1.2">РАЙОН</text><text x="548" y="506" font-size="12" letter-spacing="1.2">НЕБОСКРЁБОВ</text>
     <text x="455" y="450" font-size="11" letter-spacing="1.2">МОДНЫЙ</text><text x="455" y="463" font-size="11" letter-spacing="1.2">ЖИЛОЙ РАЙОН</text>
-    <text x="260" y="352" font-size="14">ПОРТОВО-ФАБРИЧНЫЙ</text><text x="260" y="368" font-size="14">РАЙОН</text>
-    <text x="640" y="196" font-size="13">РАБОЧИЙ КВАРТАЛ</text>
-    <text x="905" y="290" font-size="13">ПРОМЫШЛЕННЫЙ</text><text x="905" y="305" font-size="13">КЛАСТЕР</text>
-    <text x="900" y="70" font-size="14">БОГЕМНЫЙ</text><text x="900" y="86" font-size="14">АНКЛАВ</text>
+    <text x="260" y="384" font-size="14">ЖИЛЫЕ КВАРТАЛЫ</text><text x="372" y="634" font-size="13">ПОРТОВО-ФАБРИЧНЫЙ</text><text x="372" y="649" font-size="13">РАЙОН</text>
+    <text x="860" y="260" font-size="14">РАБОЧИЙ КВАРТАЛ</text>
+    
+    <text x="470" y="240" font-size="13">БОГЕМНЫЙ АНКЛАВ</text>
     <text x="780" y="586" font-size="15">РАБОЧИЙ РАЙОН</text>
-    <text x="410" y="740" font-size="16">БЕДНЫЙ РАЙОН</text>
+    <text x="440" y="730" font-size="16">БЕДНЫЙ РАЙОН</text>
   </g>
   <g fill="#f1e6d2" fill-opacity=".9" font-size="12.5" text-anchor="middle" font-style="italic" stroke="#142039" stroke-width="3" stroke-linejoin="round" paint-order="stroke">
-    <text x="294" y="112" text-anchor="end" font-size="12">Серпантин</text>
-    <text x="712" y="96" transform="rotate(37 712 96)" font-size="11">канатная дорога</text>
-    <text x="752" y="146" font-size="11">конечная</text>
+    <text x="760" y="108" text-anchor="start" font-size="12">Серпантин</text><text x="990" y="168" text-anchor="end" font-size="11">на материк →</text>
+    <text x="252" y="104" transform="rotate(-39 252 104)" font-size="11">канатная дорога</text>
+    <text x="200" y="176" text-anchor="end" font-size="11">конечная</text>
     <text x="368" y="256" text-anchor="start" font-size="11">ст. «Кэролайн»</text>
     <text x="512" y="414" text-anchor="end" font-size="11">ст. «Центральная»</text>
-    <text x="112" y="182" text-anchor="start">Пляж</text>
+    <text x="112" y="210" text-anchor="start">Пляж</text>
     <text x="112" y="242" text-anchor="start">Гражданский порт</text>
     <text x="250" y="272" font-size="11">пл. св. Каролины</text>
     <text x="272" y="216" text-anchor="start">редакция «Вестника»</text>
     <text x="200" y="306">библиотека</text>
     <text x="398" y="294" transform="rotate(19.4 398 294)" font-size="12" fill="#f4c77a">Бонд-стрит</text>
     <text x="300" y="290">бутики</text>
-    <text x="486" y="246">Парки</text>
+    <text x="486" y="200">Парки</text>
     <text x="600" y="322">банки, конторы</text>
     <text x="700" y="288" text-anchor="start">кафе «У Рони»</text>
     <text x="722" y="246">дом Джонни</text>
     <text x="712" y="414" font-size="11">сквер</text>
-    <text x="876" y="160">пансион Эстер</text>
-    <text x="812" y="200" font-size="11">кабаре</text>
-    <text x="915" y="258" font-size="11">ткацкие фабрики</text>
+    <text x="500" y="306">пансион Эстер</text>
+    <text x="452" y="272" font-size="11">кабаре</text>
+    <text x="570" y="284" font-size="11">ткацкая фабрика</text>
     <text x="545" y="465" font-size="11">небоскрёб Кроу</text>
     <text x="545" y="477" font-size="10">пл. Народов</text>
-    <text x="300" y="418" font-size="11">фабрики</text>
-    <text x="200" y="396" text-anchor="start">Грузовой порт</text>
-    <text x="198" y="482">товарная станция, склады</text>
-    <text x="176" y="544" text-anchor="start">Доки</text>
-    <text x="300" y="568">Верфи Фишера</text>
-    <text x="236" y="508">паб «Котёл»</text>
+    <text x="412" y="540" font-size="11">фабрики</text>
+    <text x="160" y="464" text-anchor="start">Грузовой порт</text>
+    <text x="236" y="502" font-size="11">склады</text><text x="200" y="570" font-size="11">товарная станция</text>
+    <text x="186" y="590" text-anchor="start">Доки</text>
+    <text x="320" y="582">Верфи Фишера</text>
+    <text x="290" y="520">паб «Котёл»</text>
     <text x="236" y="420" font-size="10.5" text-anchor="middle"></text>
-    <text x="372" y="502">бывшая автомастерская,</text><text x="372" y="515">логово банды</text>
-    <text x="440" y="546" font-size="11">рынок</text>
-    <text x="250" y="530" font-size="11">столовая</text>
+    <text x="330" y="466">бывшая автомастерская,</text><text x="330" y="479">логово банды</text>
+    <text x="400" y="688" font-size="11">рынок</text>
+    <text x="290" y="538" font-size="11">столовая</text>
     <text x="698" y="568">квартира Фредди</text>
-    <text x="820" y="512" font-size="11">заводы на набережной</text>
-    <text x="930" y="660" font-size="11">газолиновый завод</text>
-    <text x="214" y="604" font-size="10" text-anchor="end">ж/д мост</text>
-    <text x="214" y="742">Рыбные конторы</text>
+    
+    <text x="232" y="702" font-size="11">газолиновый завод</text>
+    <text x="236" y="620" font-size="10" text-anchor="end">ж/д мост</text>
+    <text x="180" y="730" text-anchor="start">Рыбные конторы</text>
     <text x="66" y="594">тюрьма</text>
-    <text x="236" y="772">трущобы</text><text x="480" y="776">злачные места</text>
+    <text x="290" y="772">трущобы</text><text x="480" y="776">злачные места</text>
   </g>
   <g fill="#c08a3e" font-size="11" text-anchor="middle" font-style="italic" letter-spacing="1">
     <text x="190" y="334">Северный рукав</text>
