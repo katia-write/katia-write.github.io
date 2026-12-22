@@ -12,6 +12,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Lobster&family=Oranienbaum&family=Ruslan+Display&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Poiret+One&family=PT+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="pages.css?v=8">
 <script>document.documentElement.classList.add('night')</script>
+<style>
+.gm-lead{display:none}
+.gmap{display:block;position:relative;max-width:760px;margin:22px auto 26px;border:1.5px solid #c08a3e;padding:6px;background:#0a1120;color:#f1e6d2;text-decoration:none;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.gmap::before{content:"";position:absolute;inset:3px;border:1px solid rgba(192,138,62,.45);pointer-events:none;z-index:1}
+.gmap img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;object-position:50% 35%;filter:saturate(.95);transition:transform .6s ease}
+.gmap .gcap{position:absolute;left:6px;right:6px;bottom:6px;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(8,14,28,.92));display:grid;gap:2px;text-align:left}
+.gmap b{font:400 clamp(22px,4vw,32px)/1.1 "Poiret One",serif;color:#f4c77a;letter-spacing:.04em}
+.gmap em{font:13px/1.3 "PT Mono",monospace;font-style:normal;letter-spacing:.05em;color:#f6d27a}
+.gmap:hover img{transform:scale(1.03)}.gmap{overflow:hidden}
+</style>
 </head>
 <body>
 
@@ -23,6 +33,8 @@
 <section class="intro">
   <small>Мир книги</small>
   <h1>Путеводитель</h1>
+  <p class="gm-lead">Начните с&nbsp;карты, а&nbsp;потом откройте любую главу.</p>
+  <a class="gmap" href="map.html"><img src="img/map/city.jpg" alt="Карта Сан-Мэдисона" loading="lazy"><span class="gcap"><b>Карта <span class="nw">Сан-Мэдисона</span></b><em>районы, мосты, дома героев&nbsp;→</em></span></a>
   <p>Та самая книжка в&nbsp;мягком переплете, которую Фредди купил в&nbsp;газетном киоске в&nbsp;первый день в&nbsp;городе. Откройте любую главу.</p>
   <div class="rule">◆</div>
 </section>
