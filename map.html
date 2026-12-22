@@ -87,12 +87,12 @@
 .lighter:focus-visible{outline:3px solid #f4c77a;outline-offset:4px}
 @keyframes lightercall{50%{box-shadow:0 0 0 4px #0a112099,0 0 0 5px #c08a3eaa,0 0 34px #f6d27a66}}
 @keyframes nudge{0%,80%,100%{transform:none}88%{transform:rotate(-6deg)}94%{transform:rotate(4deg)}}
-.city{transition:filter 1.4s ease}
-.viewer:not(.lit) .city{filter:brightness(.5) saturate(.6) contrast(1.05)}
+.city.night{position:absolute;left:0;top:0;opacity:0;transition:opacity 1.6s ease}
+.viewer.lit .city.night{opacity:1}
 .viewer:not(.lit) .glow{opacity:0}
 .glow{transition:opacity 1.6s ease .4s}
 .vapor{position:absolute;inset:0;width:1280px;height:1024px;pointer-events:none;mix-blend-mode:screen;transition:opacity 1.4s}
-.viewer:not(.lit) .vapor{opacity:.55}
+.viewer:not(.lit) .vapor{opacity:.45}
 </style>
 </head>
 <body>
@@ -115,7 +115,8 @@
 <div class="mapframe">
 <div class="viewer" id="artmap">
   <div class="stage" id="stage">
-    <img class="city" src="img/map/city.jpg?v=5" width="1280" height="1024" alt="Сан-Мэдисон ночью" draggable="false">
+    <img class="city day" src="img/map/city-day.jpg?v=1" width="1280" height="1024" alt="Сан-Мэдисон" draggable="false">
+    <img class="city night" src="img/map/city.jpg?v=5" width="1280" height="1024" alt="" draggable="false">
     <canvas class="glow" id="glow" width="1280" height="1024" aria-hidden="true"></canvas>
     <canvas class="vapor" id="vapor" width="1280" height="1024" aria-hidden="true"></canvas>
     <svg class="tram" viewBox="0 0 1280 1024" width="1280" height="1024" aria-hidden="true"><path d="M255 195 C300 240 340 280 388 302 L520 470 L600 505 M600 505 C640 470 690 430 725 390 M600 505 C680 560 760 590 860 600 C920 606 960 612 990 612"/><g><circle cx="255" cy="195" r="5"/><circle cx="388" cy="302" r="5"/><circle cx="600" cy="505" r="5"/><circle cx="725" cy="390" r="5"/><circle cx="990" cy="612" r="5"/></g></svg>
