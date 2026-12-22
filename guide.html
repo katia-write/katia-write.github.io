@@ -36,7 +36,13 @@
 .mapsec{animation:mapin .6s ease;scroll-margin-top:76px}
 @keyframes mapin{from{opacity:0}}
 .mfold{display:block;margin:14px auto 0;background:none;border:1px solid #c08a3e;color:#f4c77a;font:13px/1 "PT Mono",monospace;letter-spacing:.08em;padding:10px 16px;cursor:pointer}
-@media(min-width:1000px){.mfold{margin-left:0}}
+.fmap[hidden],.mapsec[hidden]{display:none!important}
+@media(min-width:1000px){
+ .citymap .mapframe{width:min(calc(100vw - 340px),calc(84svh * 1.25 + 15px),820px)!important}
+ .gstack{max-width:1100px;grid-template-columns:1fr 1fr;align-items:start;column-gap:28px}
+ .gstack>.gcover{grid-column:1/-1}
+ .gstack .gcard.sheet{position:relative!important;top:auto!important}
+}
 </style>
 <style>
 .mapwrap{max-width:1100px;margin:18px auto 0;padding:0 12px}
@@ -324,7 +330,8 @@ v.addEventListener('pointermove',function(e){if(v.classList.contains('dark')){va
  if(moved>6)hide();});
 function up(e){delete P[e.pointerId];if(Object.keys(P).length<2)pinch=null;if(!Object.keys(P).length)v.classList.remove('drag');}
 v.addEventListener('pointerleave',function(){st.style.setProperty('--mx','-900px');v.classList.remove('over')});v.addEventListener('pointerenter',function(){v.classList.add('over')});v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
-v.addEventListener('wheel',function(e){e.preventDefault();var r=v.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top);hide();},{passive:false});
+var act=false;v.addEventListener('pointerdown',function(){act=true});v.addEventListener('pointerleave',function(){act=false});
+v.addEventListener('wheel',function(e){if(!act&&!e.ctrlKey){hint.innerHTML='нажмите на&nbsp;карту, чтобы приближать колесом';hint.classList.remove('off');clearTimeout(v._wt);v._wt=setTimeout(hide,1800);return}e.preventDefault();var r=v.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top);hide();},{passive:false});
 v.addEventListener('click',function(e){if(cur==='dark'&&moved<=6&&!e.target.closest('.pin,.ctl,.card,.lighter,.layers'))setS('lit')});
 v.addEventListener('dblclick',function(e){if(e.target.closest('.pin,.ctl,.card'))return;var r=v.getBoundingClientRect();zoomAt(1.6,e.clientX-r.left,e.clientY-r.top);});
 function center(f){var r=v.getBoundingClientRect();zoomAt(f,r.width/2,r.height/2);hide();}
