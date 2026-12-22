@@ -3,7 +3,7 @@
 const doors = [
   ['Путеводитель', 'Карта и\u00a0путеводитель по\u00a0<span class="nw">Сан-Мэдисону</span>', 'img/map/city.jpg', 'guide.html'],
   ['Газеты', 'Подшивка газет', 'img/art/newsroom.jpg', 'newspapers.html'],
-  ['Музыка', 'Плейлисты к\u00a0главам', '🎷', '']
+  ['Музыка', 'Плейлисты к\u00a0главам', '🎷', 'music.html']
 ];
 // Картинка: путь вида 'img/...' или значок-эмодзи
 const box = document.getElementById('doors');
