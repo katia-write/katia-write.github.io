@@ -28,10 +28,25 @@
    '<span class="gph-hint">включить джаз</span>'+
    '<div class="gph-i"><span class="gph-t"></span><span class="gph-r"><button type="button" data-a="p">❚❚ пауза</button><button type="button" data-a="n">следующая »</button></span></div>';
   document.body.appendChild(w);
+  /* главная: пятый значок у арки — патефон */
+  var hero=document.querySelector('.hero'),hb=null;
+  if(hero){
+    hb=document.createElement('button');hb.type='button';hb.className='deco d7 hot';hb.setAttribute('aria-label','Включить музыку');hb.dataset.label='Музыка';
+    hb.innerHTML='<svg viewBox="0 0 80 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 58h46l-4 10H16z"/><ellipse class="gd" cx="35" cy="52" rx="20" ry="5"/><path d="M35 52v0"/><path d="M50 51 L47 38 C45 30 40 25 33 22"/><path class="lit" d="M33 22 C28 14 20 9 10 10 C9 19 13 28 21 32 C25 28 29 25 33 22z"/><circle cx="50" cy="51" r="1.6" fill="currentColor"/><path class="nt" d="M62 18v12a3 3 0 1 1-2-2.8V18l8-2v10a3 3 0 1 1-2-2.8V19z" stroke-width="1.4"/></svg>';
+    hero.appendChild(hb);
+    var cs=document.createElement('style');cs.textContent='.hero .deco.d7{position:absolute;width:62px;z-index:3}.hero .d7 svg{rotate:6deg}.hero .d7 .nt{opacity:0;transition:opacity .4s}.gph-on .hero .d7 .nt{opacity:1;animation:gnote 2.4s ease-in-out infinite}@keyframes gnote{50%{transform:translateY(-4px)}}.gph-home .gph{opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .4s,transform .4s}.gph-home.gph-away.gph-on .gph{opacity:1;pointer-events:auto;transform:none}@media(max-width:719px){.hero .deco.d7{width:44px}}';document.head.appendChild(cs);
+    document.documentElement.classList.add('gph-home');
+    var d3=hero.querySelector('.d3'),d6=hero.querySelector('.d6');
+    function pos(){if(!d3||!d6)return;var top=d3.offsetTop+(d3.offsetTop-d6.offsetTop)*.62;hb.style.left=(d3.offsetLeft+(innerWidth>=1000?-34:4))+'px';hb.style.top=Math.round(top)+'px'}
+    pos();addEventListener('resize',pos);addEventListener('load',pos);
+    hb.addEventListener('click',function(e){e.stopPropagation();a.paused?play():a.pause()});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){document.documentElement.classList.toggle('gph-away',!en[0].isIntersecting)}).observe(hb);
+  }
   var a=new Audio(),i=+(sessionStorage.gphI||0)%T.length,btn=w.querySelector('.gph-b'),tt=w.querySelector('.gph-t'),pb=w.querySelector('[data-a=p]');
   a.preload='none';var V=.55;a.volume=V;
   function load(k){i=(k+T.length)%T.length;a.src=base+T[i].f;tt.textContent='♪ '+T[i].t;sessionStorage.gphI=i}
-  function ui(){var on=!a.paused;w.classList.toggle('on',on);pb.textContent=on?'❚❚ пауза':'▶ играть';btn.setAttribute('aria-label',on?'Патефон: пауза':'Патефон: включить джаз');sessionStorage.gphOn=on?1:0}
+  var leaving=false;
+  function ui(){if(leaving)return;var on=!a.paused;w.classList.toggle('on',on);pb.textContent=on?'❚❚ пауза':'▶ играть';btn.setAttribute('aria-label',on?'Патефон: пауза':'Патефон: включить джаз');document.documentElement.classList.toggle('gph-on',on);if(hb){hb.dataset.label=on?'Пауза':'Музыка';hb.setAttribute('aria-label',on?'Пауза':'Включить музыку')}sessionStorage.gphOn=on?1:0}
   function play(){w.classList.add('open','used');var p=a.play();if(p&&p.catch)p.catch(function(){ui()})}
   load(i);
   btn.addEventListener('click',function(){a.paused?play():a.pause()});
@@ -44,6 +59,11 @@
   setInterval(function(){if(!a.paused)sessionStorage.gphT=a.currentTime},2000);
   /* если музыка играла на прошлой странице — продолжаем с того же места */
   if(sessionStorage.gphOn=='1'){a.preload='auto';var t=+sessionStorage.gphT||0;a.addEventListener('loadedmetadata',function(){try{a.currentTime=t}catch(e){}},{once:true});w.classList.add('used','open');play()}
+  /* уход со страницы: браузер сам ставит паузу, это не «выключить» */
+  addEventListener('pagehide',function(){if(!a.paused){sessionStorage.gphT=a.currentTime;sessionStorage.gphOn=1}leaving=true});
+  /* вернулись кнопкой «Назад»: продолжаем с того места, где играло на другой странице */
+  addEventListener('pageshow',function(e){if(!e.persisted)return;leaving=false;var k=+(sessionStorage.gphI||0)%T.length;
+    if(sessionStorage.gphOn=='1'){if(k!==i)load(k);var t=+sessionStorage.gphT||0;try{if(Math.abs(a.currentTime-t)>1)a.currentTime=t}catch(x){}play()}else{a.pause()}ui()});
   /* не играть одновременно со Spotify-окном */
   window.addEventListener('message',function(e){if(e.data==='gph-pause')a.pause()});
 })();

@@ -12,9 +12,14 @@ window.onSpotifyIframeApiReady=function(API){
   ctl=c;
   var f=root.querySelector('.r-side iframe');
   if(f){f.classList.add('r-spot');if(!/theme=0/.test(f.src))f.src=f.src+(f.src.indexOf('?')<0?'?':'&')+'theme=0'}
-  c.addListener('playback_update',function(e){playing=!e.data.isPaused;if(playing)try{(window.opener||parent).postMessage('gph-pause','*')}catch(x){};root.classList.toggle('on',playing)});
+  c.addListener('playback_update',function(e){var was=playing;playing=!e.data.isPaused;if(playing)tell('gph-pause');if(was!==playing)tell({smPlay:playing});root.classList.toggle('on',playing)});
+  /* открыто с двери «Музыка»: пробуем запустить сразу (браузер может попросить одно нажатие) */
+  if(/autoplay/.test(location.search))c.addListener('ready',function(){try{c.play()}catch(x){}});
  });
 };
+function tell(m){try{var o=window.opener||(parent!==window?parent:null);if(o)o.postMessage(m,'*')}catch(x){}}
+window.addEventListener('message',function(e){if(!ctl)return;if(e.data==='sm-toggle')ctl.togglePlay();if(e.data==='sm-pause')ctl.pause()});
+window.addEventListener('pagehide',function(){tell({smPlay:false,smClosed:true})});
 root.querySelector('.r-deck').addEventListener('click',function(){
  if(ctl){ctl.togglePlay()}else{root.classList.toggle('on')}
 });

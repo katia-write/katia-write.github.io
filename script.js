@@ -7,20 +7,29 @@ const doors = [
 ];
 // Картинка: путь вида 'img/...' или значок-эмодзи
 // Пластинка в двери «Музыка»: по нажатию игла опускается и открывается окошко с плейлистом
-const VINYL = `<span class="vinyl" role="button" tabindex="0" aria-label="Включить плейлист"><img class="disc" src="img/art/record.webp" alt="" draggable="false"><svg class="arm" viewBox="0 0 100 100" aria-hidden="true"><g class="armg"><path d="M97.5 -5.8 L95.8 4.2 L77 43.7" fill="none" stroke="#d9ad62" stroke-width="1.5" stroke-linecap="round"/><rect x="73.5" y="41" width="7" height="5" rx="1" transform="rotate(25 77 43.5)" fill="#c08a3e"/></g><circle cx="97.5" cy="-5.8" r="4.6" fill="#1a2744" stroke="#d9ad62" stroke-width=".7"/><circle cx="97.5" cy="-5.8" r="1.4" fill="#d9ad62"/></svg><b class="vhint">нажми на пластинку</b></span>`;
+const VINYL = `<span class="vinyl" role="button" tabindex="0" aria-label="Включить плейлист"><img class="disc" src="img/art/record.webp" alt="" draggable="false"><svg class="arm" viewBox="0 0 100 100" aria-hidden="true"><g class="armg"><path d="M92 -3 L90 6 L74 42" fill="none" stroke="#d9ad62" stroke-width="1.5" stroke-linecap="round"/><rect x="70.5" y="39.5" width="7" height="5" rx="1" transform="rotate(25 74 42)" fill="#c08a3e"/></g><circle cx="92" cy="-3" r="4.2" fill="#1a2744" stroke="#d9ad62" stroke-width=".7"/><circle cx="92" cy="-3" r="1.3" fill="#d9ad62"/></svg><b class="vhint">нажми на пластинку</b></span>`;
 let musicWin = null, musicPoll = 0;
+const musicDoor = () => document.querySelector('.door .vinyl')?.closest('.door');
+function vinylStop() { const d = musicDoor(); if (d) d.classList.remove('armed', 'playing'); clearInterval(musicPoll); }
 function vinylPlay(d) {
-  const on = !d.classList.contains('playing');
-  d.classList.toggle('playing', on);
-  if (on) window.postMessage('gph-pause', '*');
-  if (!on) return;
+  // окно уже открыто: пластинка на двери = пульт (играть/пауза)
+  if (musicWin && !musicWin.closed) { musicWin.postMessage('sm-toggle', '*'); return; }
+  d.classList.add('armed');
+  window.postMessage('gph-pause', '*');
   if (matchMedia('(hover:hover) and (min-width:1000px)').matches) {
-    musicWin = window.open('music-mini.html', 'smmusic', 'width=360,height=600,left=' + (screen.availWidth - 390) + ',top=60');
+    musicWin = window.open('music-mini.html?autoplay=1', 'smmusic', 'width=360,height=600,left=' + (screen.availWidth - 390) + ',top=60');
     if (!musicWin) { setTimeout(() => location.href = 'music.html', 900); return; }
     clearInterval(musicPoll);
-    musicPoll = setInterval(() => { if (musicWin.closed) { clearInterval(musicPoll); d.classList.remove('playing'); } }, 1000);
-  } else setTimeout(() => location.href = 'music.html', 1100);
+    musicPoll = setInterval(() => { if (musicWin.closed) vinylStop(); }, 800);
+  } else { d.classList.add('playing'); setTimeout(() => location.href = 'music.html', 1100); }
 }
+// окошко сообщает, играет ли музыка: пластинка на двери крутится синхронно
+addEventListener('message', e => {
+  if (!e.data || typeof e.data !== 'object' || !('smPlay' in e.data)) return;
+  const d = musicDoor(); if (!d) return;
+  if (e.data.smClosed) { setTimeout(() => { if (!musicWin || musicWin.closed) vinylStop(); }, 300); return; }
+  d.classList.add('armed'); d.classList.toggle('playing', e.data.smPlay);
+});
 const box = document.getElementById('doors');
 box.innerHTML = doors.map(([title, text, pic, link]) => `
   <button class="door" type="button" aria-expanded="false" aria-label="${title}" data-link="${link}">
