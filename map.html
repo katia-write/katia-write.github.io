@@ -15,9 +15,8 @@
 <style>
 .mapwrap{max-width:1100px;margin:18px auto 0;padding:0 12px}
 .mapframe{position:relative;border:1.5px solid #c08a3e;padding:6px;background:#0a1120;
-  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
-.mapframe::before{content:"";position:absolute;inset:4px;border:1px solid rgba(192,138,62,.45);pointer-events:none;z-index:1;
-  clip-path:inherit}
+}
+.mapframe::before{content:"";position:absolute;inset:4px;border:1px solid rgba(192,138,62,.45);pointer-events:none;z-index:6}
 .mapscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .mapscroll::-webkit-scrollbar{display:none}
 .mapscroll svg{display:block;width:max(100%,860px);height:auto}
