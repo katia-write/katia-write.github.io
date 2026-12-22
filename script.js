@@ -1,7 +1,7 @@
 // ===== Двери «Мира книги» =====
 // Чтобы добавить материал: допиши строку [название, что внутри, картинка или '', ссылка или ''].
 const doors = [
-  ['Путеводитель', 'Карта и\u00a0путеводитель по\u00a0<span class="nw">Сан-Мэдисону</span>', 'img/art/door-bg.jpg', 'guide.html'],
+  ['Путеводитель', 'Карта и\u00a0путеводитель', 'img/art/door-bg.jpg', 'guide.html'],
   ['Музыка', 'Плейлисты к\u00a0главам', 'img/art/music-bg.jpg', 'music.html'],
   ['Газеты', 'Подшивка газет', 'img/art/door-bg.jpg', 'newspapers.html']
 ];
@@ -16,8 +16,7 @@ const MAPART = `<span class="dart dmap" aria-hidden="true"><svg viewBox="0 0 100
  <g class="mp3"><path d="M63 28 L90 20 L90 80 L63 88z" fill="#0d1628" ${G} stroke-width="1"/><path d="M63 54 C70 52 74 60 80 56 S86 48 90 46" ${G} stroke-width="1.4" stroke="#7fa6c9" stroke-opacity=".8"/><path d="M68 70h12M68 76h8" ${G} stroke-width=".5" stroke-opacity=".6"/></g>
  <g class="pins"><g class="pin1"><path d="M24 50 c-3-4-3-8 0-8 s3 4 0 8z" fill="#f4c77a" stroke="#0a1120" stroke-width=".4"/></g><g class="pin2"><path d="M50 40 c-3-4-3-8 0-8 s3 4 0 8z" fill="#8fd6b1" stroke="#0a1120" stroke-width=".4"/></g><g class="pin3"><path d="M76 66 c-3-4-3-8 0-8 s3 4 0 8z" fill="#c9a2e8" stroke="#0a1120" stroke-width=".4"/></g></g>
  <g class="cmp" transform="translate(84 10)"><circle r="7" fill="#0a1120" ${G} stroke-width=".8"/><path d="M0 -6 L1.6 0 L0 6 L-1.6 0z" fill="#d9ad62"/><path d="M-6 0 L0 1.2 L6 0 L0 -1.2z" fill="#d9ad62" opacity=".5"/></g>
- <g class="deco2"><path d="M4 5 L4.84 7.16 L7 8 L4.84 8.84 L4 11 L3.16 8.84 L1 8 L3.16 7.16z" fill="#d9ad62" opacity="0.75"/><path d="M14 101.6 L14.672 103.328 L16.4 104 L14.672 104.672 L14 106.4 L13.328 104.672 L11.6 104 L13.328 103.328z" fill="#d9ad62" opacity="0.55"/><path d="M96 95 L96.84 97.16 L99 98 L96.84 98.84 L96 101 L95.16 98.84 L93 98 L95.16 97.16z" fill="#d9ad62" opacity="0.7"/></g>
- <text x="50" y="98" text-anchor="middle" font-family="Old Standard TT,Georgia,serif" font-style="italic" font-size="6" fill="#f4dca6">Сан-Мэдисон</text></svg></span>`;
+ <g class="deco2"><path d="M4 5 L4.84 7.16 L7 8 L4.84 8.84 L4 11 L3.16 8.84 L1 8 L3.16 7.16z" fill="#d9ad62" opacity="0.75"/><path d="M14 101.6 L14.672 103.328 L16.4 104 L14.672 104.672 L14 106.4 L13.328 104.672 L11.6 104 L13.328 103.328z" fill="#d9ad62" opacity="0.55"/><path d="M96 95 L96.84 97.16 L99 98 L96.84 98.84 L96 101 L95.16 98.84 L93 98 L95.16 97.16z" fill="#d9ad62" opacity="0.7"/></g></svg></span>`;
 const NEWSART = `<span class="dart dnews" aria-hidden="true"><svg viewBox="0 0 100 100" overflow="visible">
  <g class="np2"><rect x="22" y="16" width="58" height="72" fill="#0d1628" ${G} stroke-width="1"/><text x="51" y="27.5" text-anchor="middle" font-family="Kelly Slab,Georgia,serif" font-size="8.5" letter-spacing=".3" fill="#f4dca6">Сплетник</text><path d="M27 32h48M27 36h48" ${G} stroke-width=".5"/><path d="M27 42h22M27 46h22M27 50h18M54 42h21M54 46h21M54 50h14" ${G} stroke-width=".5" stroke-opacity=".55"/></g>
  <g class="deco2" fill="none" stroke="#d9ad62" stroke-linecap="round"><g opacity=".75" transform="translate(-8 106) rotate(-30)"><path d="M0 0 C4 -10 12 -16 22 -18 C18 -10 10 -4 2 -1z" fill="#d9ad62" fill-opacity=".25" stroke-width=".8"/><path d="M0 0 L16 -13" stroke-width=".6"/></g><g opacity=".65" transform="translate(93 104)"><path d="M-4 0h8l-1 -5h-6z" fill="#d9ad62" fill-opacity=".25" stroke-width=".7"/><path d="M-2.5 -5v-1.5h5v1.5" stroke-width=".6"/></g><circle cx="98" cy="6" r="1.2" fill="#d9ad62" stroke="none" opacity=".6"/><circle cx="94" cy="10" r=".8" fill="#d9ad62" stroke="none" opacity=".5"/></g>
@@ -164,33 +163,38 @@ const placeLamps = (extend) => {
     layer.append(el);
     if (document.body.classList.contains('lit')) streetsObs().observe(el);
   }
-  // На компьютере — ещё фонари в пустых промежутках между разделами, не только по краям
-  if (!narrow && !extend) {
-    const blocks = [...document.querySelectorAll('.block')];
-    for (let i = 0; i + 1 < blocks.length; i++) {
-      const kids = [...blocks[i].children].filter(k => !k.classList.contains('glowlamp'));
-      const bottom = Math.max(...kids.map(k => k.getBoundingClientRect().bottom)) + scrollY;
-      const h2 = blocks[i + 1].querySelector('h2');
-      if (!h2) continue;
-      const top = h2.getBoundingClientRect().top + scrollY - 40;
-      const gap = top - bottom;
-      if (gap < 70) continue;
-      const n = gap > 200 ? 2 : 1;
-      for (let k = 0; k < n; k++) {
-        const el = document.createElement('span');
-        el.className = 'glowlamp';
-        el.style.setProperty('--c', lampColors[Math.floor(Math.random() * lampColors.length)]);
-        el.style.left = (n === 2 ? (k ? rnd(56, 80) : rnd(20, 44)) : rnd(22, 78)).toFixed(1) + '%';
-        el.style.top = (bottom + 10 + Math.random() * Math.max(0, gap - 70)).toFixed(0) + 'px';
-        el.style.setProperty('--k', rnd(.55, .95).toFixed(2));
-        el.style.setProperty('--sw', rnd(4, 8).toFixed(1) + 's');
-        el.innerHTML = headSvg;
-        layer.append(el);
-        if (document.body.classList.contains('lit')) streetsObs().observe(el);
-      }
+  gapLamps();
+};
+// Фонари в пустых промежутках между разделами (и на телефоне, и на компьютере).
+// Пересчитываются после загрузки картинок, чтобы промежутки были настоящими.
+function gapLamps() {
+  layer.querySelectorAll('.gaplamp').forEach(e => e.remove());
+  const narrow = innerWidth < 720;
+  const blocks = [...document.querySelectorAll('section.block, .block')].filter((b, i, a) => a.indexOf(b) === i);
+  for (let i = 0; i + 1 < blocks.length; i++) {
+    const kids = [...blocks[i].children].filter(k => !k.classList.contains('glowlamp') && getComputedStyle(k).position !== 'absolute' && getComputedStyle(k).position !== 'fixed');
+    if (!kids.length) continue;
+    const bottom = Math.max(...kids.map(k => k.getBoundingClientRect().bottom)) + scrollY;
+    const head = blocks[i + 1].querySelector('h2') || blocks[i + 1];
+    const top = head.getBoundingClientRect().top + scrollY - 85;
+    const gap = top - bottom;
+    if (gap < 46) continue;
+    const n = narrow ? (gap > 240 ? 2 : 1) : (gap > 160 ? 3 : gap > 90 ? 2 : 1);
+    for (let k = 0; k < n; k++) {
+      const el = document.createElement('span');
+      el.className = 'glowlamp gaplamp';
+      el.style.setProperty('--c', lampColors[Math.floor(Math.random() * lampColors.length)]);
+      const slot = 100 / n;
+      el.style.left = (slot * k + slot * rnd(.3, .7)).toFixed(1) + '%';
+      el.style.top = (bottom + 6 + Math.random() * Math.max(0, gap - 46)).toFixed(0) + 'px';
+      el.style.setProperty('--k', rnd(narrow ? .45 : .55, narrow ? .7 : .95).toFixed(2));
+      el.style.setProperty('--sw', rnd(4, 8).toFixed(1) + 's');
+      el.innerHTML = headSvg;
+      layer.append(el);
+      if (document.body.classList.contains('lit')) streetsObs().observe(el);
     }
   }
-};
+}
 let _so; const streetsObs = () => _so || (_so = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting && document.body.classList.contains('lit')) { e.target.classList.add('on'); _so.unobserve(e.target); }
 }), { threshold: .5 }));
@@ -212,7 +216,7 @@ const lightUp = on => {
 };
 [lamp, lighter].forEach(b => b && b.addEventListener('click', () => lightUp(!document.body.classList.contains('lit'))));
 placeLamps();
-addEventListener('load', () => { placeLamps(true); if (document.body.classList.contains('lit')) document.querySelectorAll('.glowlamp').forEach(el => streets.observe(el)); });
+addEventListener('load', () => { placeLamps(true); gapLamps(); if (document.body.classList.contains('lit')) document.querySelectorAll('.glowlamp').forEach(el => streets.observe(el)); });
 // На телефоне при прокрутке меняется высота экрана (адресная строка) — это не повод переставлять фонари
 let _rt, _lw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - _lw) < 40) return; _lw = innerWidth; clearTimeout(_rt); _rt = setTimeout(() => placeLamps(false), 400); });
 try { localStorage.removeItem('lit'); } catch (e) {}

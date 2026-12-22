@@ -837,3 +837,10 @@ body.lit .lighter{animation:none;background:#111c33aa}
  .dart,.vinyl{left:21%;width:58%;top:30%}
  .vinyl .vhint{font-size:9.5px;top:calc(100% + 2px)}
 }
+/* рисунки в дверях по центру */
+.dnews{top:46%}
+@media(max-width:719px){.dart,.vinyl{top:36%}.dnews{top:41%}}
+.dmap{top:45%}@media(max-width:719px){.dmap{top:39%}}
+
+/* телефон: меньше тяжёлых анимаций (меньше греется) — свечение значков и кнопки статичное */
+@media(hover:none){.deco.hot svg,.hero .deco.hot svg{animation:none!important}.lighter{animation:none!important}}
