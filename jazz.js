@@ -1,7 +1,8 @@
 /* Патефон: фоновый нуарный джаз (свои mp3, Pixabay Content License) */
 (function(){
   var base=(document.currentScript&&document.currentScript.src||'').replace(/jazz\.js.*$/,'');
-  var T=[{f:'audio/midnight-mystery.mp3',t:'Midnight Mystery'},{f:'audio/rainy-night.mp3',t:'Rainy Night Swing'}];
+  /* порядок: медленно → свинг → быстро → тихо затухает → по кругу */
+  var T=[{f:'audio/midnight-mystery.mp3',t:'Midnight Mystery'},{f:'audio/rainy-night.mp3',t:'Rainy Night Swing'},{f:'audio/dancing-in-smoke.mp3',t:'Dancing in Smoke'},{f:'audio/smoke-jazz.mp3',t:'Smoke Jazz'}];
   var css='.gph{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;gap:8px;font:12px/1.2 "PT Mono","Courier New",monospace;color:#f8dc8e}'+
   '.gph-b{position:relative;width:62px;height:62px;border-radius:50%;border:1px solid #c08a3e88;background:radial-gradient(circle at 40% 35%,#1a2744,#0a1120 70%);cursor:pointer;padding:0;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 3px #0a112099;transition:box-shadow .4s,transform .2s;-webkit-tap-highlight-color:transparent}'+
   '.gph-b:hover{transform:scale(1.05);box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 16px #f3c66b66}'+
@@ -28,7 +29,7 @@
    '<div class="gph-i"><span class="gph-t"></span><span class="gph-r"><button type="button" data-a="p">❚❚ пауза</button><button type="button" data-a="n">следующая »</button></span></div>';
   document.body.appendChild(w);
   var a=new Audio(),i=+(sessionStorage.gphI||0)%T.length,btn=w.querySelector('.gph-b'),tt=w.querySelector('.gph-t'),pb=w.querySelector('[data-a=p]');
-  a.preload='none';a.volume=.55;
+  a.preload='none';var V=.55;a.volume=V;
   function load(k){i=(k+T.length)%T.length;a.src=base+T[i].f;tt.textContent='♪ '+T[i].t;sessionStorage.gphI=i}
   function ui(){var on=!a.paused;w.classList.toggle('on',on);pb.textContent=on?'❚❚ пауза':'▶ играть';btn.setAttribute('aria-label',on?'Патефон: пауза':'Патефон: включить джаз');sessionStorage.gphOn=on?1:0}
   function play(){w.classList.add('open','used');var p=a.play();if(p&&p.catch)p.catch(function(){ui()})}
@@ -36,6 +37,8 @@
   btn.addEventListener('click',function(){a.paused?play():a.pause()});
   pb.addEventListener('click',function(){a.paused?play():a.pause()});
   w.querySelector('[data-a=n]').addEventListener('click',function(){load(i+1);play()});
+  /* мягкие переходы: последние 3 с затихает, новый трек вступает плавно */
+  a.addEventListener('timeupdate',function(){var r=a.duration-a.currentTime;a.volume=V*Math.max(0,Math.min(1,r/3,(a.currentTime+.2)/2))});
   a.addEventListener('ended',function(){load(i+1);play()});
   a.addEventListener('play',ui);a.addEventListener('pause',ui);
   setInterval(function(){if(!a.paused)sessionStorage.gphT=a.currentTime},2000);
