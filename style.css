@@ -783,3 +783,6 @@ body.lit .lighter{animation:none;background:#111c33aa}
 @media(min-width:720px){#world .doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;max-width:860px;margin-left:auto;margin-right:auto}}
 @media(max-width:719px){#world .doors > .door:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 11px)}}
 @media(min-width:720px){#world .leaf .plate{font-size:clamp(11px,1.3vw,15px);letter-spacing:.06em;max-width:92%;padding-left:12px;padding-right:12px;white-space:nowrap}}
+#world .behind .listen{display:inline-block;margin:10px auto 6px;padding:10px 14px;border:1.5px solid #c08a3e;border-radius:4px;font:600 clamp(13px,1.4vw,16px)/1.25 "Old Standard TT",serif;color:#f4c77a;background:rgba(10,17,32,.75);box-shadow:0 0 16px rgba(246,210,122,.25);cursor:pointer;animation:listenglow 2.4s ease-in-out infinite}
+#world .behind .listen:hover{background:rgba(192,138,62,.25)}
+@keyframes listenglow{50%{box-shadow:0 0 4px rgba(246,210,122,.15)}}

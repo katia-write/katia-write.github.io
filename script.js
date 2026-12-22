@@ -10,13 +10,14 @@ const box = document.getElementById('doors');
 box.innerHTML = doors.map(([title, text, pic, link]) => `
   <button class="door" type="button" aria-expanded="false" aria-label="${title}" data-link="${link}">
     <span class="frame">
-      <span class="behind${pic.startsWith('img') ? ' pic' : ''}"${pic.startsWith('img') ? ` style="background-image:url('${pic}')"` : ''}>${pic.startsWith('img') ? '' : `<i>${pic}</i>`}<span>${text}</span><em>${link ? 'войти →' : 'скоро'}</em></span>
+      <span class="behind${pic.startsWith('img') ? ' pic' : ''}"${pic.startsWith('img') ? ` style="background-image:url('${pic}')"` : ''}>${pic.startsWith('img') ? '' : `<i>${pic}</i>`}${title === 'Музыка' ? `<b class="listen">♪ Слушать<br>и\u00a0листать сайт</b><em>все песни →</em>` : `<span>${text}</span><em>${link ? 'войти →' : 'скоро'}</em>`}</span>
       <span class="leaf"><i class="panel"></i><b class="plate">${title}</b></span>
     </span>
   </button>`).join('');
 box.addEventListener('click', e => {
   const d = e.target.closest('.door');
   if (!d) return;
+  if (d.classList.contains('open') && e.target.closest('.listen')) { const w = window.open('music-mini.html', 'smmusic', 'width=360,height=600,left=' + (screen.availWidth - 390) + ',top=60'); if (!w) location.href = 'music-mini.html'; return; }
   if (d.classList.contains('open') && d.dataset.link) { location.href = d.dataset.link; return; }
   d.classList.add('knock');
   setTimeout(() => {
