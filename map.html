@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Poiret+One&family=PT+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Manrope:wght@400;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Poiret+One&family=PT+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="pages.css?v=8">
 <script>document.documentElement.classList.add('night')</script>
 <style>
@@ -58,10 +58,11 @@
 .ctl button{width:40px;height:40px;background:rgba(10,17,32,.85);border:1.5px solid #c08a3e;color:#f4c77a;font:20px/1 "Old Standard TT",serif;cursor:pointer}
 .ctl #layers{font-size:18px}.ctl #layers[aria-expanded=true]{background:rgba(192,138,62,.25)}
 .layers{position:absolute;right:58px;top:10px;z-index:4;background:rgba(10,17,32,.94);border:1.5px solid #c08a3e;padding:12px 14px;display:grid;gap:8px;font-size:14px;color:#f1e6d2;min-width:190px}
+.layers[hidden]{display:none}
 .layers b{font:400 18px/1 "Poiret One",serif;color:#f4c77a;letter-spacing:.06em;margin-bottom:2px}
 .layers label{display:flex;align-items:center;gap:9px;cursor:pointer}
 .layers input{accent-color:#c08a3e;width:17px;height:17px;margin:0}
-.viewer.hide-dist .pin.dist,.viewer.hide-place .pin.place,.viewer.hide-bridge .pin.bridge,.viewer.hide-hero .pin.hero,.viewer.hide-tram .tram,.viewer.hide-glow .glow{display:none}
+.viewer.hide-dist .pin.dist,.viewer.hide-place .pin.place,.viewer.hide-bridge .pin.bridge,.viewer.hide-hero .pin.hero,.viewer.hide-tram .tram,.viewer.hide-glow .glow,.viewer.hide-vapor .vapor{display:none}
 .glow{position:absolute;inset:0;width:1280px;height:1024px;pointer-events:none;mix-blend-mode:screen}
 @media(max-width:600px){.layers{right:50px;font-size:13px;min-width:170px}}
 .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(10,17,32,.85);border:1px solid rgba(192,138,62,.6);color:#f4c77a;font:12px/1.3 "PT Mono",monospace;letter-spacing:.08em;padding:7px 12px;pointer-events:none;transition:opacity .6s;z-index:3;white-space:nowrap}
@@ -71,6 +72,27 @@
 .card p{margin:0;font-size:15px;line-height:1.5;color:#f1e6d2}
 .card .x{position:absolute;right:8px;top:6px;background:none;border:0;color:#c08a3e;font-size:26px;line-height:1;cursor:pointer;padding:4px}
 .maphint2{text-align:center;font:12px/1.5 "PT Mono",monospace;letter-spacing:.06em;color:#c08a3e;opacity:.85;margin:10px 12px 40px}
+
+.lightrow{display:flex;justify-content:center;margin:14px 0 0}
+.lighter{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;color:#c08a3e;padding:10px 24px 10px 18px;border:1px solid #c08a3e;border-radius:40px;background:radial-gradient(120% 140% at 20% 50%,#f6d27a22,transparent 60%),#111c33aa;box-shadow:0 0 0 4px #0a112099,0 0 0 5px #c08a3e55,0 0 22px #f6d27a33;animation:lightercall 2.8s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.lighter .head{width:30px;overflow:visible;animation:nudge 2.4s ease-in-out infinite;transform-origin:50% 0}
+.lighter b{font:500 26px/1 Caveat,cursive;color:#f6d27a;white-space:nowrap}
+.lighter b::before{content:"зажечь фонари"}
+.lighter[aria-pressed=true] b::before{content:"погасить фонари"}
+.lighter .fl{fill:rgba(241,230,210,.15);transition:fill .9s,filter .9s}
+.lighter[aria-pressed=true]{animation:none}
+.lighter[aria-pressed=true] .head{animation:none}
+.lighter[aria-pressed=true] .fl{fill:#f6d27a;filter:drop-shadow(0 0 4px #f6d27a) drop-shadow(0 0 12px #f6d27a)}
+.lighter:hover{border-color:#f6d27a}
+.lighter:focus-visible{outline:3px solid #f4c77a;outline-offset:4px}
+@keyframes lightercall{50%{box-shadow:0 0 0 4px #0a112099,0 0 0 5px #c08a3eaa,0 0 34px #f6d27a66}}
+@keyframes nudge{0%,80%,100%{transform:none}88%{transform:rotate(-6deg)}94%{transform:rotate(4deg)}}
+.city{transition:filter 1.4s ease}
+.viewer:not(.lit) .city{filter:brightness(.5) saturate(.6) contrast(1.05)}
+.viewer:not(.lit) .glow{opacity:0}
+.glow{transition:opacity 1.6s ease .4s}
+.vapor{position:absolute;inset:0;width:1280px;height:1024px;pointer-events:none;mix-blend-mode:screen;transition:opacity 1.4s}
+.viewer:not(.lit) .vapor{opacity:.55}
 </style>
 </head>
 <body>
@@ -88,12 +110,14 @@
 
 
 <!-- ART MAP -->
+<div class="lightrow"><button class="lighter" id="lighter" type="button" aria-pressed="false" aria-label="Зажечь фонари"><svg class="head" viewBox="0 0 40 60" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="3" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M19 5h2v4h-2z"/><path d="M6 18h28l-6-9H12z"/><path d="M4 18h32v2.5H4z"/><path d="M11 44h18l-3 5H14z"/><path d="M17 49h6l-1 6h-4z"/><circle cx="20" cy="57.5" r="1.8"/></g><path class="fl" d="M8 20.5h24l-3 23.5H11z"/><path d="M8 20.5h24l-3 23.5H11zM20 20.5V44M14 20.5l1 23.5M26 20.5l-1 23.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><b></b></button></div>
 <div class="mapwrap" id="artwrap">
 <div class="mapframe">
 <div class="viewer" id="artmap">
   <div class="stage" id="stage">
-    <img class="city" src="img/map/city.jpg?v=4" width="1280" height="1024" alt="Сан-Мэдисон ночью" draggable="false">
+    <img class="city" src="img/map/city.jpg?v=5" width="1280" height="1024" alt="Сан-Мэдисон ночью" draggable="false">
     <canvas class="glow" id="glow" width="1280" height="1024" aria-hidden="true"></canvas>
+    <canvas class="vapor" id="vapor" width="1280" height="1024" aria-hidden="true"></canvas>
     <svg class="tram" viewBox="0 0 1280 1024" width="1280" height="1024" aria-hidden="true"><path d="M255 195 C300 240 340 280 388 302 L520 470 L600 505 M600 505 C640 470 690 430 725 390 M600 505 C680 560 760 590 860 600 C920 606 960 612 990 612"/><g><circle cx="255" cy="195" r="5"/><circle cx="388" cy="302" r="5"/><circle cx="600" cy="505" r="5"/><circle cx="725" cy="390" r="5"/><circle cx="990" cy="612" r="5"/></g></svg>
     <button class="pin dist" style="left:600px;top:62px" data-t="Краун-Хилл" data-x="Два-три десятка особняков на&nbsp;утёсе над городом и&nbsp;океаном. Гости едут по&nbsp;серпантину, а&nbsp;прислуга поднимается по&nbsp;канатной дороге Лонга." aria-label="Краун-Хилл"><span class="lb">Краун-Хилл</span></button><button class="pin dist" style="left:330px;top:300px" data-t="Старый город" data-x="Кривые улочки, черепичные крыши, площадь святой Каролины и&nbsp;библиотека. Самая старая часть <span class=&quot;nw&quot;>Сан-Мэдисона</span>." aria-label="Старый город"><span class="lb">Старый город</span></button><button class="pin dist" style="left:760px;top:205px" data-t="Богатый район" data-x="Виллы за&nbsp;оградами, тенистые аллеи и&nbsp;парки. В&nbsp;парках ипподром, где по&nbsp;выходным делают ставки." aria-label="Богатый район"><span class="lb">Богатый район</span></button><button class="pin dist" style="left:850px;top:292px" data-t="Биржевой квартал" data-x="Конторы, биржа и&nbsp;дома клерков. Здесь живёт Джонни." aria-label="Биржевой квартал"><span class="lb">Биржевой квартал</span></button><button class="pin dist" style="left:1085px;top:345px" data-t="Кварталы сталеваров" data-x="Ровные ряды кирпичных домов для&nbsp;рабочих заводов Кроу." aria-label="Кварталы сталеваров"><span class="lb">Кварталы сталеваров</span></button><button class="pin dist" style="left:1135px;top:470px" data-t="Заводы Кроу" data-x="Сталелитейные заводы Кроу: домны, трубы и&nbsp;зарево. Ветер с&nbsp;океана уносит дым на&nbsp;восток, подальше от&nbsp;центра. Руду и&nbsp;уголь возят по&nbsp;отдельной ветке с&nbsp;материка." aria-label="Заводы Кроу"><span class="lb">Заводы Кроу</span></button><button class="pin dist" style="left:650px;top:640px" data-t="Район небоскрёбов" data-x="Когда-то здесь была старая площадь. Теперь на&nbsp;ней стоит небоскрёб Кроу, а&nbsp;вокруг старые дома понемногу уступают место новым башням. От&nbsp;площади Народов звездой расходятся пять улиц, одна из&nbsp;них&nbsp;— Бонд-стрит с&nbsp;бутиками." aria-label="Район небоскрёбов"><span class="lb">Район небоскрёбов</span></button><button class="pin dist" style="left:290px;top:495px" data-t="Жилые кварталы" data-x="Ровная сетка улиц вдоль Северного рукава." aria-label="Жилые кварталы"><span class="lb">Жилые кварталы</span></button><button class="pin dist" style="left:470px;top:688px" data-t="Портово-фабричный район" data-x="Верфи Фишера, доки, склады, фабрики, рынок, паб «Котёл» и&nbsp;фабричная столовая." aria-label="Портово-фабричный район"><span class="lb">Портово-фабричный район</span></button><button class="pin dist" style="left:455px;top:950px" data-t="Бедный район" data-x="Трущобы и&nbsp;злачные места вдоль железной дороги." aria-label="Бедный район"><span class="lb">Бедный район</span></button><button class="pin dist" style="left:1035px;top:598px" data-t="Богемный анклав" data-x="Кабаре, маленькие театры и&nbsp;пансионы. Здесь пансион для&nbsp;девушек, где живёт Эстер." aria-label="Богемный анклав"><span class="lb">Богемный анклав</span></button><button class="pin dist" style="left:930px;top:770px" data-t="Рабочий район" data-x="Кирпичные дома в&nbsp;несколько этажей у&nbsp;набережной. Здесь квартира Фредди." aria-label="Рабочий район"><span class="lb">Рабочий район</span></button><button class="pin dist" style="left:830px;top:945px" data-t="Трущобы" data-x="Под железной дорогой, между рекой и&nbsp;путями. Злачные места." aria-label="Трущобы"><span class="lb">Трущобы</span></button><button class="pin dist" style="left:1120px;top:905px" data-t="Ткацкие фабрики" data-x="Лёгкая промышленность: ткацкие фабрики с&nbsp;пилообразными крышами." aria-label="Ткацкие фабрики"><span class="lb">Ткацкие фабрики</span></button><button class="pin place" style="left:60px;top:655px" data-t="Тюрьма" data-x="Каменная крепость на&nbsp;скалистом острове в&nbsp;заливе." aria-label="Тюрьма"><i class="dot"></i><span class="lb">Тюрьма</span></button><button class="pin place" style="left:196px;top:770px" data-t="Грузовой порт" data-x="Пирсы, портовые краны и&nbsp;грузовые суда." aria-label="Грузовой порт"><i class="dot"></i><span class="lb">Грузовой порт</span></button><button class="pin place" style="left:335px;top:860px" data-t="Газолиновый завод" data-x="Газолин добывают со&nbsp;дна океана. Здесь его перерабатывают и&nbsp;заливают в&nbsp;цистерны, а&nbsp;поезд везёт их через мост Фишера на&nbsp;материк." aria-label="Газолиновый завод"><i class="dot"></i><span class="lb">Газолиновый завод</span></button><button class="pin place" style="left:150px;top:352px" data-t="Гражданский порт" data-x="Пассажирские пароходы." aria-label="Гражданский порт"><i class="dot"></i><span class="lb">Гражданский порт</span></button><button class="pin place" style="left:150px;top:255px" data-t="Пляж" data-x="" aria-label="Пляж"><i class="dot"></i><span class="lb">Пляж</span></button><button class="pin place" style="left:985px;top:262px" data-t="Эллинг дирижаблей" data-x="Огромный ангар и&nbsp;причальная мачта. Каркасы дирижаблей делают из&nbsp;стали Кроу." aria-label="Эллинг дирижаблей"><i class="dot"></i><span class="lb">Эллинг дирижаблей</span></button><button class="pin place" style="left:640px;top:262px" data-t="Ипподром" data-x="" aria-label="Ипподром"><i class="dot"></i><span class="lb">Ипподром</span></button><button class="pin place" style="left:452px;top:250px" data-t="Библиотека" data-x="" aria-label="Библиотека"><i class="dot"></i><span class="lb">Библиотека</span></button><button class="pin place" style="left:368px;top:330px" data-t="Редакция «Вестника»" data-x="Кэролайн-стрит, у&nbsp;площади святой Каролины. Здесь работают Фредди и&nbsp;Джонни." aria-label="Редакция «Вестника»"><i class="dot"></i><span class="lb">Редакция «Вестника»</span></button><button class="pin place" style="left:725px;top:388px" data-t="Кафе «У Рони»" data-x="На&nbsp;перекрёстке у&nbsp;Биржевого квартала. За&nbsp;соседними столиками сидят клерки и&nbsp;рабочие." aria-label="Кафе «У Рони»"><i class="dot"></i><span class="lb">Кафе «У Рони»</span></button><button class="pin place" style="left:612px;top:338px" data-t="Банки и конторы" data-x="" aria-label="Банки и конторы"><i class="dot"></i><span class="lb">Банки и конторы</span></button><button class="pin place" style="left:395px;top:560px" data-t="Бывшая автомастерская" data-x="Промышленно-жилой квартал в&nbsp;самом центре: отсюда удобно добраться в&nbsp;любую точку города." aria-label="Бывшая автомастерская"><i class="dot"></i><span class="lb">Бывшая автомастерская</span></button><button class="pin place" style="left:300px;top:150px" data-t="Канатная дорога" data-x="Построили Лонг и&nbsp;«Кроу Билдинг Корпорейшн». По&nbsp;ней прислуга поднимается к&nbsp;особнякам Краун-Хилла." aria-label="Канатная дорога"><i class="dot"></i><span class="lb">Канатная дорога</span></button><button class="pin place" style="left:940px;top:100px" data-t="Серпантин" data-x="Дорога к&nbsp;особнякам с&nbsp;материка." aria-label="Серпантин"><i class="dot"></i><span class="lb">Серпантин</span></button><button class="pin place" style="left:665px;top:455px" data-t="Небоскрёб Кроу" data-x="Самое высокое здание города, у&nbsp;шпиля швартуются дирижабли." aria-label="Небоскрёб Кроу"><i class="dot"></i><span class="lb">Небоскрёб Кроу</span></button><button class="pin bridge" style="left:935px;top:545px" data-t="Мост Хендерсона" data-x="Самый старый мост города, первый в&nbsp;мире стальной подвесной: тёмные готические башни и&nbsp;«паутина» тросов." aria-label="Мост Хендерсона"><span class="num">I</span></button><button class="pin bridge" style="left:722px;top:868px" data-t="Мост Фишера" data-x="Чугунный гигант на&nbsp;каменных опорах, весь в&nbsp;копоти. По&nbsp;нему идут поезда с&nbsp;газолином на&nbsp;материк, а&nbsp;по&nbsp;пешеходной дорожке&nbsp;— рабочие." aria-label="Мост Фишера"><span class="num">II</span></button><button class="pin bridge" style="left:355px;top:418px" data-t="Мост Кроу" data-x="Самый роскошный: мозаики, статуи богов и&nbsp;башенки, сияющие золотом." aria-label="Мост Кроу"><span class="num">III</span></button><button class="pin bridge" style="left:752px;top:682px" data-t="Мост Клиффорда" data-x="Светлый бетонный подвесной мост с&nbsp;неоклассическими башнями. Достроен через три месяца после гибели семьи Клиффорд." aria-label="Мост Клиффорда"><span class="num">IV</span></button><button class="pin bridge" style="left:600px;top:428px" data-t="Мост Лонга" data-x="Самый новый: два разводных крыла на&nbsp;газолине, ряды ярких фонарей и&nbsp;прогулочная галерея с&nbsp;витражами. Ведёт прямо к&nbsp;небоскрёбу Кроу." aria-label="Мост Лонга"><span class="num">V</span></button><button class="pin hero" style="left:840px;top:700px" data-t="Квартира Фредди" data-x="Угол Денмарк и&nbsp;Лоу-стрит, у&nbsp;самой воды. Из&nbsp;окна виден небоскрёб Кроу." aria-label="Квартира Фредди"><img src="img/map/freddie.jpg" alt=""></button><button class="pin hero" style="left:1010px;top:655px" data-t="Пансион Эстер" data-x="Пансион для&nbsp;девушек в&nbsp;Богемном анклаве. Держит его бывшая оперная певица." aria-label="Пансион Эстер"><img src="img/map/ester.jpg" alt=""></button><button class="pin hero" style="left:805px;top:442px" data-t="Дом Джонни" data-x="Между банками и&nbsp;сквером, недалеко от&nbsp;кафе «У Рони»." aria-label="Дом Джонни"><img src="img/map/johnny.jpg" alt=""></button><button class="pin hero" style="left:375px;top:765px" data-t="Дом Тео" data-x="Поближе к&nbsp;верфям." aria-label="Дом Тео"><img src="img/map/teo.jpg" alt=""></button><button class="pin hero" style="left:500px;top:790px" data-t="Дом Алонзо" data-x="Поближе к&nbsp;фабрикам и&nbsp;рынку. Тео и&nbsp;Алонзо дружат с&nbsp;детства." aria-label="Дом Алонзо"><img src="img/map/alonzo.jpg" alt=""></button>
   </div>
@@ -111,6 +135,7 @@
     <label><input type="checkbox" data-l="hero" checked> Дома героев</label>
     <label><input type="checkbox" data-l="tram" checked> Подвесной трамвай</label>
     <label><input type="checkbox" data-l="glow" checked> Мерцание фонарей</label>
+    <label><input type="checkbox" data-l="vapor" checked> Пары газолина</label>
   </div>
   <div class="hint" id="hint">двигайте и&nbsp;приближайте карту</div>
   <div class="card" id="card" hidden><button class="x" id="cardx" aria-label="Закрыть">×</button><h3 id="cardt"></h3><p id="cardp"></p></div>
@@ -154,7 +179,7 @@ document.getElementById('zout').onclick=function(){center(1/1.4)};
 document.getElementById('zfit').onclick=function(){reset()};
 var lbtn=document.getElementById('layers'),lp=document.getElementById('lpanel');
 lbtn.onclick=function(){lp.hidden=!lp.hidden;lbtn.setAttribute('aria-expanded',!lp.hidden)};
-lp.querySelectorAll('input').forEach(function(c){c.onchange=function(){v.classList.toggle('hide-'+c.dataset.l,!c.checked);if(c.dataset.l==='glow')glowOn=c.checked;}});
+lp.querySelectorAll('input').forEach(function(c){c.onchange=function(){v.classList.toggle('hide-'+c.dataset.l,!c.checked);if(c.dataset.l==='glow')glowOn=c.checked;if(c.dataset.l==='vapor')vOn=c.checked;}});
 var card=document.getElementById('card'),ct=document.getElementById('cardt'),cp=document.getElementById('cardp'),sel=null;
 v.querySelectorAll('.pin').forEach(function(b){b.addEventListener('click',function(e){if(moved>6){e.preventDefault();return}
  if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');ct.innerHTML=b.dataset.t;cp.innerHTML=b.dataset.x;cp.hidden=!b.dataset.x;card.hidden=false;hide();});});
@@ -169,13 +194,32 @@ function sprite(r,g,b){var k=r+','+g+','+b;if(spr[k])return spr[k];var c=documen
  gr.addColorStop(0,'rgba(255,250,235,1)');gr.addColorStop(.18,'rgba('+r+','+g+','+b+',.9)');gr.addColorStop(.5,'rgba('+r+','+g+','+b+',.25)');gr.addColorStop(1,'rgba('+r+','+g+','+b+',0)');x.fillStyle=gr;x.fillRect(0,0,24,24);return spr[k]=c}
 var vis=true;if('IntersectionObserver'in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(v);
 var lastT=0;
-function frame(t){requestAnimationFrame(frame);if(!glowOn||!vis||document.hidden||t-lastT<50)return;lastT=t;var tt=t/1000;
+function frame(t){requestAnimationFrame(frame);if(!glowOn||!vis||document.hidden||t-lastT<50||!v.classList.contains('lit'))return;lastT=t;var tt=t/1000;
  gx.clearRect(0,0,1280,1024);
  for(var i=0;i<N;i++){var L=LIGHTS[i],a;
   if(fl[i]){a=Math.random()<.08?0:(.35+.45*Math.random())}else{a=.18+.22*Math.sin(tt*sp[i]+ph[i])+.06*Math.sin(tt*sp[i]*3.1+ph[i]*2)}
   if(a<=0.02)continue;gx.globalAlpha=a;gx.drawImage(sprite(L[2],L[3],L[4]),L[0]-12,L[1]-12)}
  gx.globalAlpha=1}
 requestAnimationFrame(frame);
+
+// пары газолина над заводом
+var vc=document.getElementById('vapor'),vx=vc.getContext('2d'),VCOL=[[190,120,245],[80,215,200],[230,215,90],[170,195,60],[110,170,255]],vs={},VP=[],SRC=[[312,872],[350,896],[374,922],[300,900]];
+function vspr(i){if(vs[i])return vs[i];var c=document.createElement('canvas');c.width=c.height=64;var x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32),k=VCOL[i];
+ g.addColorStop(0,'rgba('+k+',.85)');g.addColorStop(.45,'rgba('+k+',.38)');g.addColorStop(1,'rgba('+k+',0)');x.fillStyle=g;x.fillRect(0,0,64,64);return vs[i]=c}
+function spawn(){var s=SRC[(Math.random()*SRC.length)|0];VP.push({x:s[0]+(Math.random()-.5)*14,y:s[1]-6,vx:4+Math.random()*7,vy:-(9+Math.random()*8),r:4+Math.random()*3,g:4+Math.random()*5,life:0,max:5+Math.random()*4,c:(Math.random()*VCOL.length)|0,w:Math.random()*6.28})}
+var vlast=0,vOn=true;
+function vframe(t){requestAnimationFrame(vframe);if(!vOn||!vis||document.hidden)return;var dt=Math.min(.1,(t-(vlast||t))/1000);if(t-vlast<40)return;vlast=t;
+ if(VP.length<45&&Math.random()<.45)spawn();
+ vx.clearRect(200,500,600,524);
+ for(var i=VP.length-1;i>=0;i--){var q=VP[i];q.life+=dt;if(q.life>q.max){VP.splice(i,1);continue}
+  q.x+=(q.vx+Math.sin(q.life*1.3+q.w)*3)*dt;q.y+=q.vy*dt;q.r+=q.g*dt;
+  var f=q.life/q.max,a=Math.min(1,f*5)*(1-f)*.9;vx.globalAlpha=a;var d=q.r*2;vx.drawImage(vspr(q.c),q.x-q.r,q.y-q.r,d,d)}
+ vx.globalAlpha=1}
+for(var k=0;k<28;k++){spawn();VP[VP.length-1].life=Math.random()*4}
+requestAnimationFrame(vframe);
+// зажечь фонари
+var lt=document.getElementById('lighter');
+lt.onclick=function(){var on=!v.classList.contains('lit');v.classList.toggle('lit',on);lt.setAttribute('aria-pressed',on);lt.setAttribute('aria-label',on?'Погасить фонари':'Зажечь фонари');hide();};
 reset();setTimeout(hide,6000);
 })();
 </script>
