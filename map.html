@@ -115,6 +115,11 @@
 @media(hover:hover){.viewer.dark .cursorlamp{display:flex}.viewer.dark.over .cursorlamp{opacity:1}.viewer.dark{cursor:pointer}}
 .city.night{transition:opacity 4.5s ease-in-out,filter 4.5s ease-in-out!important}
 .glow{transition:opacity 3s ease 1.5s!important}
+.lnudge{position:absolute;right:62px;top:192px;z-index:5;max-width:230px;text-align:left;font:500 17px/1.15 Caveat,cursive;color:#f6d27a;background:rgba(10,17,32,.9);border:1px solid #c08a3e;border-radius:10px;padding:8px 12px;cursor:pointer;box-shadow:0 0 14px rgba(246,210,122,.25);transition:opacity .5s;animation:nudge 3s ease-in-out infinite}
+.lnudge.gone{opacity:0;pointer-events:none}
+#layers.call{box-shadow:0 0 0 2px #f6d27a,0 0 16px #f6d27a;animation:lpulse 1.8s ease-in-out infinite}
+@keyframes lpulse{50%{box-shadow:0 0 0 2px #f6d27a,0 0 4px #f6d27a}}
+@media(max-width:600px){.lnudge{right:56px;top:150px;max-width:190px;font-size:16px}}
 </style>
 </head>
 <body>
@@ -134,7 +139,7 @@
 <!-- ART MAP -->
 <div class="mapwrap" id="artwrap">
 <div class="mapframe">
-<div class="viewer" id="artmap">
+<div class="viewer hide-place hide-bridge hide-hero hide-tram" id="artmap">
   <div class="stage" id="stage">
     <img class="city day" src="img/map/city-day.jpg?v=1" width="1280" height="1024" alt="Сан-Мэдисон" draggable="false">
     <img class="city night" src="img/map/city.jpg?v=5" width="1280" height="1024" alt="" draggable="false">
@@ -153,15 +158,14 @@
     <button id="zfit" aria-label="Весь город">⤢</button>
     <button id="layers" aria-label="Слои карты" aria-expanded="false">◫</button>
   </div>
+  <button class="lnudge" id="lnudge" type="button">На карте спрятаны места, мосты и дома героев. Открой&nbsp;слои&nbsp;→</button>
   <div class="layers" id="lpanel" hidden>
     <b>Слои</b>
     <label><input type="checkbox" data-l="dist" checked> Районы</label>
-    <label><input type="checkbox" data-l="place" checked> Места</label>
-    <label><input type="checkbox" data-l="bridge" checked> Мосты</label>
-    <label><input type="checkbox" data-l="hero" checked> Дома героев</label>
-    <label><input type="checkbox" data-l="tram" checked> Подвесной трамвай</label>
-    <label><input type="checkbox" data-l="glow" checked> Мерцание фонарей</label>
-    <label><input type="checkbox" data-l="vapor" checked> Пары газолина</label>
+    <label><input type="checkbox" data-l="place"> Места</label>
+    <label><input type="checkbox" data-l="bridge"> Мосты</label>
+    <label><input type="checkbox" data-l="hero"> Дома героев</label>
+    <label><input type="checkbox" data-l="tram"> Подвесной трамвай</label>
   </div>
   <div class="hint" id="hint">двигайте и&nbsp;приближайте карту</div>
   <div class="card" id="card" hidden><button class="x" id="cardx" aria-label="Закрыть">×</button><h3 id="cardt"></h3><p id="cardp"></p></div>
@@ -205,7 +209,7 @@ document.getElementById('zin').onclick=function(){center(1.4)};
 document.getElementById('zout').onclick=function(){center(1/1.4)};
 document.getElementById('zfit').onclick=function(){reset()};
 var lbtn=document.getElementById('layers'),lp=document.getElementById('lpanel');
-lbtn.onclick=function(){lp.hidden=!lp.hidden;lbtn.setAttribute('aria-expanded',!lp.hidden)};
+var ln=document.getElementById('lnudge');lbtn.onclick=function(){lp.hidden=!lp.hidden;lbtn.setAttribute('aria-expanded',!lp.hidden);ln.classList.add('gone');lbtn.classList.remove('call')};lbtn.classList.add('call');ln.onclick=function(e){e.stopPropagation();lbtn.onclick()};
 lp.querySelectorAll('input').forEach(function(c){c.onchange=function(){v.classList.toggle('hide-'+c.dataset.l,!c.checked);if(c.dataset.l==='glow')glowOn=c.checked;if(c.dataset.l==='vapor')vOn=c.checked;}});
 var card=document.getElementById('card'),ct=document.getElementById('cardt'),cp=document.getElementById('cardp'),sel=null;
 v.querySelectorAll('.pin').forEach(function(b){b.addEventListener('click',function(e){if(moved>6){e.preventDefault();return}
