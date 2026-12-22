@@ -3,11 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>♪ Музыка Сан-Мэдисона</title>
+<title>♪ Радио Сан-Мэдисона</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>html,body{margin:0;height:100%;background:#0a1120}iframe{display:block;width:100%;height:100%;border:0}</style>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital@0;1&family=Poiret+One&family=PT+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="radio.css?v=1">
+<style>html,body{margin:0;background:#0a1120}</style>
 </head>
 <body>
-<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLN57chFKdukA&autoplay=1" title="Плейлист к книге" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div class="radio mini" data-autoplay="1">
+  <div class="r-brand">Радио Сан-Мэдисона</div>
+  <div class="r-screen"><div></div></div>
+  <div class="r-dial" title="Перемотать"><i class="r-needle"></i></div>
+  <div class="r-title">Плейлист к&nbsp;книге</div>
+  <div class="r-num"></div>
+  <div class="r-keys"><button class="r-prev" type="button" aria-label="Предыдущая">◀◀</button><button class="r-play" type="button" aria-label="Играть или пауза"></button><button class="r-next" type="button" aria-label="Следующая">▶▶</button></div>
+  <div class="r-grille"></div>
+</div>
+<script src="radio.js?v=1"></script>
 </body>
 </html>

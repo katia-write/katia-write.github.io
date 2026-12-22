@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Old+Standard+TT:ital,wght@0,400;1,400&family=Poiret+One&family=PT+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="pages.css?v=8">
+<link rel="stylesheet" href="radio.css?v=1">
 <script>document.documentElement.classList.add('night')</script>
 <style>
 .player{max-width:860px;margin:18px auto 30px;padding:0 14px}
@@ -39,21 +40,27 @@
 </section>
 
 <section class="player">
-  <h2 class="ptitle">Плейлист к&nbsp;книге</h2>
-  <div class="pframe">
-    <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLN57chFKdukA" title="Плейлист к книге на YouTube" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  </div>
+  <div class="radio">
+  <div class="r-brand">Радио Сан-Мэдисона</div>
+  <div class="r-screen"><div></div></div>
+  <div class="r-dial" title="Перемотать"><i class="r-needle"></i></div>
+  <div class="r-title">Плейлист к&nbsp;книге</div>
+  <div class="r-num"></div>
+  <div class="r-keys"><button class="r-prev" type="button" aria-label="Предыдущая">◀◀</button><button class="r-play" type="button" aria-label="Играть или пауза"></button><button class="r-next" type="button" aria-label="Следующая">▶▶</button></div>
+  <div class="r-grille"></div>
+</div>
   <button class="mini" id="mini" type="button">♪ Слушать в&nbsp;маленьком окне и&nbsp;листать сайт</button>
-  <p class="pnote">Если какая-то песня не&nbsp;играет здесь, откройте <a href="https://www.youtube.com/playlist?list=PLN57chFKdukA" target="_blank" rel="noopener">плейлист на&nbsp;YouTube&nbsp;→</a></p>
+  <p class="pnote">Если какая-то пластинка не&nbsp;играет здесь, откройте <a href="https://www.youtube.com/playlist?list=PLN57chFKdukA" target="_blank" rel="noopener">плейлист на&nbsp;YouTube&nbsp;→</a></p>
 </section>
 
 <p class="foot">© Екатерина Дмитренко · музыка принадлежит её&nbsp;авторам</p>
 <script>
 document.getElementById('mini').addEventListener('click',function(){
- var fr=document.querySelector('.pframe iframe');fr.src='about:blank';
- var w=window.open('music-mini.html','smmusic','width=440,height=280,left='+(screen.availWidth-470)+',top=60');
+ var fr=document.querySelector('.r-screen iframe');if(fr)fr.src='about:blank';
+ var w=window.open('music-mini.html','smmusic','width=380,height=560,left='+(screen.availWidth-470)+',top=60');
  if(!w){location.href='music-mini.html'}else{location.href='index.html#world'}
 });
 </script>
+<script src="radio.js?v=1"></script>
 </body>
 </html>
