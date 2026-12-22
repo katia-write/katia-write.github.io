@@ -38,3 +38,5 @@
 .radio.mini{grid-template-columns:1fr;min-height:100vh;border:0;padding:16px;gap:14px;align-content:start}
 .radio.mini .r-deck{width:150px;margin:0 auto}
 .radio.mini .r-label b,.radio.mini .r-label small{display:none}
+.r-spot,.r-side iframe{width:100%;min-height:380px;border:0;border-radius:12px}
+.radio .r-side{align-self:stretch;align-content:center}

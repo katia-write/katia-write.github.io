@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Old+Standard+TT:ital,wght@0,400;1,400&family=Poiret+One&family=PT+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="pages.css?v=8">
-<link rel="stylesheet" href="radio.css?v=3">
+<link rel="stylesheet" href="radio.css?v=4">
 <script>document.documentElement.classList.add('night')</script>
 <style>
 .player{max-width:860px;margin:18px auto 30px;padding:0 14px}
@@ -44,25 +44,21 @@
   <div class="r-deck"><div class="r-disc"><div class="r-label"><b>САН-МЭДИСОН</b><small>1925</small></div></div><div class="r-arm"><i></i></div></div>
   <div class="r-side">
     <div class="r-brand">Пластинки Сан-Мэдисона</div>
-    <div class="r-screen"><div></div></div>
-    <div class="r-title">Плейлист к&nbsp;книге</div>
-    <div class="r-num"></div>
-    <div class="r-dial" title="Перемотать"><i class="r-needle"></i></div>
-    <div class="r-keys"><button class="r-prev" type="button" aria-label="Предыдущая">◀◀</button><button class="r-play" type="button" aria-label="Играть или пауза"></button><button class="r-next" type="button" aria-label="Следующая">▶▶</button></div>
+    <div class="r-spot"></div>
   </div>
 </div>
   <button class="mini" id="mini" type="button">♪ Слушать в&nbsp;маленьком окне и&nbsp;листать сайт</button>
-  <p class="pnote">Если какая-то пластинка не&nbsp;играет здесь, откройте <a href="https://www.youtube.com/playlist?list=PLN57chFKdukA" target="_blank" rel="noopener">плейлист на&nbsp;YouTube&nbsp;→</a></p>
+  <p class="pnote">Песни, под которые писалась эта книга. Какая из&nbsp;них про&nbsp;кого&nbsp;— решайте сами.</p>
 </section>
 
-<p class="foot">© Екатерина Дмитренко · музыка принадлежит её&nbsp;авторам</p>
+<p class="foot">© Екатерина Дмитренко · песни принадлежат их&nbsp;авторам</p>
 <script>
 document.getElementById('mini').addEventListener('click',function(){
- var fr=document.querySelector('.r-screen iframe');if(fr)fr.src='about:blank';
+ var fr=document.querySelector('.r-spot,.r-side iframe');if(fr&&fr.tagName==='IFRAME')fr.src='about:blank';
  var w=window.open('music-mini.html','smmusic','width=360,height=600,left='+(screen.availWidth-470)+',top=60');
  if(!w){location.href='music-mini.html'}else{location.href='index.html#world'}
 });
 </script>
-<script src="radio.js?v=2"></script>
+<script src="radio.js?v=3"></script>
 </body>
 </html>
