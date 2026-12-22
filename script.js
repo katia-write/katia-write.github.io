@@ -1,8 +1,8 @@
 // ===== Двери «Мира книги» =====
 // Чтобы добавить материал: допиши строку [название, что внутри, картинка или '', ссылка или ''].
 const doors = [
-  ['Путеводитель', 'Карта и\u00a0путеводитель по\u00a0<span class="nw">Сан-Мэдисону</span>', 'img/art/music-bg.jpg', 'guide.html'],
-  ['Газеты', 'Подшивка газет', 'img/art/music-bg.jpg', 'newspapers.html'],
+  ['Путеводитель', 'Карта и\u00a0путеводитель по\u00a0<span class="nw">Сан-Мэдисону</span>', 'img/art/door-bg.jpg', 'guide.html'],
+  ['Газеты', 'Подшивка газет', 'img/art/door-bg.jpg', 'newspapers.html'],
   ['Музыка', 'Плейлисты к\u00a0главам', 'img/art/music-bg.jpg', 'music.html']
 ];
 // Картинка: путь вида 'img/...' или значок-эмодзи
@@ -16,9 +16,11 @@ const MAPART = `<span class="dart dmap" aria-hidden="true"><svg viewBox="0 0 100
  <g class="mp3"><path d="M63 28 L90 20 L90 80 L63 88z" fill="#0d1628" ${G} stroke-width="1"/><path d="M63 54 C70 52 74 60 80 56 S86 48 90 46" ${G} stroke-width="1.4" stroke="#7fa6c9" stroke-opacity=".8"/><path d="M68 70h12M68 76h8" ${G} stroke-width=".5" stroke-opacity=".6"/></g>
  <g class="pins"><g class="pin1"><path d="M24 50 c-3-4-3-8 0-8 s3 4 0 8z" fill="#f4c77a" stroke="#0a1120" stroke-width=".4"/></g><g class="pin2"><path d="M50 40 c-3-4-3-8 0-8 s3 4 0 8z" fill="#8fd6b1" stroke="#0a1120" stroke-width=".4"/></g><g class="pin3"><path d="M76 66 c-3-4-3-8 0-8 s3 4 0 8z" fill="#c9a2e8" stroke="#0a1120" stroke-width=".4"/></g></g>
  <g class="cmp" transform="translate(84 10)"><circle r="7" fill="#0a1120" ${G} stroke-width=".8"/><path d="M0 -6 L1.6 0 L0 6 L-1.6 0z" fill="#d9ad62"/><path d="M-6 0 L0 1.2 L6 0 L0 -1.2z" fill="#d9ad62" opacity=".5"/></g>
+ <g class="deco2"><path d="M4 5 L4.84 7.16 L7 8 L4.84 8.84 L4 11 L3.16 8.84 L1 8 L3.16 7.16z" fill="#d9ad62" opacity="0.75"/><path d="M14 101.6 L14.672 103.328 L16.4 104 L14.672 104.672 L14 106.4 L13.328 104.672 L11.6 104 L13.328 103.328z" fill="#d9ad62" opacity="0.55"/><path d="M96 95 L96.84 97.16 L99 98 L96.84 98.84 L96 101 L95.16 98.84 L93 98 L95.16 97.16z" fill="#d9ad62" opacity="0.7"/></g>
  <text x="50" y="98" text-anchor="middle" font-family="Old Standard TT,Georgia,serif" font-style="italic" font-size="6" fill="#f4dca6">Сан-Мэдисон</text></svg></span>`;
 const NEWSART = `<span class="dart dnews" aria-hidden="true"><svg viewBox="0 0 100 100" overflow="visible">
- <g class="np2"><rect x="22" y="16" width="58" height="72" fill="#0d1628" ${G} stroke-width="1"/><text x="63" y="28" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="6.5" fill="#e8b4c8">Сплетник</text><path d="M27 32h48M27 36h48" ${G} stroke-width=".5"/><path d="M27 42h22M27 46h22M27 50h18M54 42h21M54 46h21M54 50h14" ${G} stroke-width=".5" stroke-opacity=".55"/></g>
+ <g class="np2"><rect x="22" y="16" width="58" height="72" fill="#0d1628" ${G} stroke-width="1"/><text x="51" y="27" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="8.5" fill="#e8b4c8">Сплетник</text><path d="M27 32h48M27 36h48" ${G} stroke-width=".5"/><path d="M27 42h22M27 46h22M27 50h18M54 42h21M54 46h21M54 50h14" ${G} stroke-width=".5" stroke-opacity=".55"/></g>
+ <g class="deco2" fill="none" stroke="#d9ad62" stroke-linecap="round"><g opacity=".75" transform="translate(-8 106) rotate(-30)"><path d="M0 0 C4 -10 12 -16 22 -18 C18 -10 10 -4 2 -1z" fill="#d9ad62" fill-opacity=".25" stroke-width=".8"/><path d="M0 0 L16 -13" stroke-width=".6"/></g><g opacity=".65" transform="translate(93 104)"><path d="M-4 0h8l-1 -5h-6z" fill="#d9ad62" fill-opacity=".25" stroke-width=".7"/><path d="M-2.5 -5v-1.5h5v1.5" stroke-width=".6"/></g><circle cx="98" cy="6" r="1.2" fill="#d9ad62" stroke="none" opacity=".6"/><circle cx="94" cy="10" r=".8" fill="#d9ad62" stroke="none" opacity=".5"/></g>
  <g class="np1"><rect x="18" y="20" width="62" height="74" fill="#101b31" ${G} stroke-width="1.1"/>
   <text x="49" y="33" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="8.5" letter-spacing="1.6" fill="#f4dca6">ВЕСТНИК</text>
   <path d="M23 37h52M23 39.5h52" ${G} stroke-width=".6"/><text x="49" y="45" text-anchor="middle" font-family="PT Mono,monospace" font-size="3" fill="#d9ad62" opacity=".8">САН-МЭДИСОН · 1925</text>
