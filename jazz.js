@@ -2,7 +2,7 @@
 (function(){
   var base=(document.currentScript&&document.currentScript.src||'').replace(/jazz\.js.*$/,'');
   /* порядок: медленно → свинг → быстро → тихо затухает → по кругу */
-  var T=[{f:'audio/midnight-mystery.mp3?v=2',t:'Midnight Mystery'},{f:'audio/rainy-night.mp3?v=2',t:'Rainy Night Swing'},{f:'audio/dancing-in-smoke.mp3?v=2',t:'Dancing in Smoke'},{f:'audio/smoke-jazz.mp3?v=2',t:'Smoke Jazz'}];
+  var T=[{f:'audio/midnight-mystery.mp3',t:'Midnight Mystery'},{f:'audio/rainy-night.mp3',t:'Rainy Night Swing'},{f:'audio/dancing-in-smoke.mp3',t:'Dancing in Smoke'},{f:'audio/smoke-jazz.mp3',t:'Smoke Jazz'}];
   var css='.gph{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;gap:8px;font:12px/1.2 "PT Mono","Courier New",monospace;color:#f8dc8e}'+
   '.gph-b{position:relative;width:62px;height:62px;border-radius:50%;border:1px solid #c08a3e88;background:radial-gradient(circle at 40% 35%,#1a2744,#0a1120 70%);cursor:pointer;padding:0;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 3px #0a112099;transition:box-shadow .4s,transform .2s;-webkit-tap-highlight-color:transparent}'+
   '.gph-b:hover{transform:scale(1.05);box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 16px #f3c66b66}'+
@@ -41,7 +41,7 @@
     if('IntersectionObserver' in window)new IntersectionObserver(function(en){document.documentElement.classList.toggle('gph-away',!en[0].isIntersecting)}).observe(hb);
   }
   var a=new Audio(),i=+(sessionStorage.gphI||0)%T.length,btn=w.querySelector('.gph-b'),tt=w.querySelector('.gph-t'),pb=w.querySelector('[data-a=p]');
-  a.preload='none';var V=1;a.volume=V;
+  a.preload='none';var V=.55;a.volume=V;
   function load(k){i=(k+T.length)%T.length;a.src=base+T[i].f;tt.textContent='♪ '+T[i].t;sessionStorage.gphI=i}
   var leaving=false;
   function ui(){if(leaving)return;var on=!a.paused;w.classList.toggle('on',on);pb.textContent=on?'❚❚ пауза':'▶ играть';btn.setAttribute('aria-label',on?'Патефон: пауза':'Патефон: включить джаз');document.documentElement.classList.toggle('gph-on',on);if(on)document.documentElement.classList.add('gph-started');if(hb){hb.dataset.label=on?'Пауза':'Музыка';hb.setAttribute('aria-label',on?'Пауза':'Включить музыку')}sessionStorage.gphOn=on?1:0}
