@@ -36,7 +36,7 @@
 .mapsec{animation:mapin .6s ease;scroll-margin-top:76px;transition:opacity .4s}
 .mapsec.out{opacity:0}
 @keyframes mapin{from{opacity:0}}
-.mfold{display:block;margin:14px auto 0;background:none;border:1px solid #c08a3e;color:#f4c77a;font:13px/1 "PT Mono",monospace;letter-spacing:.08em;padding:10px 16px;cursor:pointer}
+.mfold{display:block;margin:34px auto 0;background:none;border:1px solid #c08a3e;color:#f4c77a;font:13px/1 "PT Mono",monospace;letter-spacing:.08em;padding:10px 16px;cursor:pointer}
 .fmap[hidden],.mapsec[hidden]{display:none!important}
 .gcard summary{min-height:262px;justify-content:center}
 @media(min-width:1000px){
@@ -63,6 +63,8 @@
 @keyframes beacon{from{width:calc(20px*var(--inv,1));height:calc(20px*var(--inv,1));opacity:1}to{width:calc(110px*var(--inv,1));height:calc(110px*var(--inv,1));opacity:0}}
 .mside .zchip{position:static;transform:none;display:block;margin-top:12px;width:100%;text-align:center;font-size:12px;white-space:normal}
 .mside .zchip.off{opacity:.35;pointer-events:none}
+.mside .hint{position:static!important;transform:none!important;display:block;margin-top:10px;width:100%;box-sizing:border-box;text-align:center;font-size:12px;line-height:1.45;white-space:normal!important;transition:opacity .5s,max-height .5s;max-height:80px;overflow:hidden}
+.mside .hint.off{opacity:0;max-height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0}
 @media(max-width:999px){.viewer .card{top:10px;bottom:auto;left:10px;right:58px;max-width:none;z-index:7}.viewer .card:not([hidden])~.lnudge,.viewer .card:not([hidden])~.hint{display:none}}
 @media(hover:none){.zchip{display:none}}
 .cgo{display:inline-block;margin-top:12px;color:#f4c77a;font:14px/1.2 "PT Mono",monospace;letter-spacing:.04em;text-decoration:none;border-bottom:1px solid rgba(244,199,122,.5);padding-bottom:2px}
@@ -391,8 +393,8 @@ v.querySelectorAll('.pin').forEach(function(b){b.addEventListener('click',functi
  if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');ct.innerHTML=b.dataset.t;cp.innerHTML=b.dataset.x;cp.hidden=!b.dataset.x;var g=b.dataset.g;cg.hidden=!g;cg.dataset.g=g||'';card.hidden=false;hide();var lnn=document.getElementById('lnudge');if(lnn&&innerWidth<1000)lnn.classList.add('gone');});});
 document.getElementById('cardx').onclick=function(){card.hidden=true;if(sel)sel.classList.remove('sel')};
 var ctlEl=v.querySelector('.ctl');function place(){var wide=matchMedia('(min-width:1000px)').matches,L=document.getElementById('lighter'),P=document.getElementById('lpanel');
- var H2=document.querySelector('.maphint2'),C=document.getElementById('card');if(wide){document.getElementById('slotL').appendChild(L);document.getElementById('slotP').appendChild(P);document.getElementById('mside').appendChild(H2);document.getElementById('mside').insertBefore(C,H2);document.getElementById('slotL').appendChild(document.getElementById('zchip'));P.hidden=false}
- else if(L.parentNode!==v){v.appendChild(document.getElementById('zchip'));v.appendChild(C);document.getElementById('artwrap').appendChild(H2);v.insertBefore(L,ctlEl);v.insertBefore(P,ctlEl.nextSibling);P.hidden=true}}
+ var H2=document.querySelector('.maphint2'),C=document.getElementById('card');if(wide){document.getElementById('slotL').appendChild(L);document.getElementById('slotP').appendChild(P);document.getElementById('mside').appendChild(H2);document.getElementById('mside').insertBefore(C,H2);document.getElementById('slotL').appendChild(document.getElementById('zchip'));document.getElementById('slotL').appendChild(document.getElementById('hint'));P.hidden=false}
+ else if(L.parentNode!==v){v.appendChild(document.getElementById('hint'));v.appendChild(document.getElementById('zchip'));v.appendChild(C);document.getElementById('artwrap').appendChild(H2);v.insertBefore(L,ctlEl);v.insertBefore(P,ctlEl.nextSibling);P.hidden=true}}
 place();
 addEventListener('resize',function(){place();var r=v.getBoundingClientRect(),cx=(r.width/2-x)/s,cy=(r.height/2-y)/s;fit();if(s<minS)s=minS;x=r.width/2-cx*s;y=r.height/2-cy*s;draw();});
 
