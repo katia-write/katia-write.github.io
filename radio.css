@@ -40,3 +40,4 @@
 .radio.mini .r-label b,.radio.mini .r-label small{display:none}
 .r-spot,.r-side iframe{width:100%;min-height:380px;border:0;border-radius:12px}
 .radio .r-side{align-self:stretch;align-content:center}
+.r-deck{cursor:pointer}
