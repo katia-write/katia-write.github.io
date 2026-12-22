@@ -3,20 +3,37 @@
 const doors = [
   ['Путеводитель', 'Карта и\u00a0путеводитель по\u00a0<span class="nw">Сан-Мэдисону</span>', 'img/map/city.jpg?v=6', 'guide.html'],
   ['Газеты', 'Подшивка газет', 'img/art/newsroom.jpg', 'newspapers.html'],
-  ['Музыка', 'Плейлисты к\u00a0главам', 'img/art/music.jpg', 'music.html']
+  ['Музыка', 'Плейлисты к\u00a0главам', 'img/art/music-bg.jpg', 'music.html']
 ];
 // Картинка: путь вида 'img/...' или значок-эмодзи
+// Пластинка в двери «Музыка»: по нажатию игла опускается и открывается окошко с плейлистом
+const VINYL = `<span class="vinyl" role="button" tabindex="0" aria-label="Включить плейлист"><img class="disc" src="img/art/record.webp" alt="" draggable="false"><svg class="arm" viewBox="0 0 100 100" aria-hidden="true"><g class="armg"><path d="M97.5 -5.8 L95.8 4.2 L77 43.7" fill="none" stroke="#d9ad62" stroke-width="1.5" stroke-linecap="round"/><rect x="73.5" y="41" width="7" height="5" rx="1" transform="rotate(25 77 43.5)" fill="#c08a3e"/></g><circle cx="97.5" cy="-5.8" r="4.6" fill="#1a2744" stroke="#d9ad62" stroke-width=".7"/><circle cx="97.5" cy="-5.8" r="1.4" fill="#d9ad62"/></svg><b class="vhint">нажми на пластинку</b></span>`;
+let musicWin = null, musicPoll = 0;
+function vinylPlay(d) {
+  const on = !d.classList.contains('playing');
+  d.classList.toggle('playing', on);
+  if (on) window.postMessage('gph-pause', '*');
+  if (!on) return;
+  if (matchMedia('(hover:hover) and (min-width:1000px)').matches) {
+    musicWin = window.open('music-mini.html', 'smmusic', 'width=360,height=600,left=' + (screen.availWidth - 390) + ',top=60');
+    if (!musicWin) { setTimeout(() => location.href = 'music.html', 900); return; }
+    clearInterval(musicPoll);
+    musicPoll = setInterval(() => { if (musicWin.closed) { clearInterval(musicPoll); d.classList.remove('playing'); } }, 1000);
+  } else setTimeout(() => location.href = 'music.html', 1100);
+}
 const box = document.getElementById('doors');
 box.innerHTML = doors.map(([title, text, pic, link]) => `
   <button class="door" type="button" aria-expanded="false" aria-label="${title}" data-link="${link}">
     <span class="frame">
-      <span class="behind${pic.startsWith('img') ? ' pic' : ''}"${pic.startsWith('img') ? ` style="background-image:url('${pic}')"` : ''}>${pic.startsWith('img') ? '' : `<i>${pic}</i>`}<span>${text}</span><em>${link ? 'войти →' : 'скоро'}</em></span>
+      <span class="behind${pic.startsWith('img') ? ' pic' : ''}"${pic.startsWith('img') ? ` style="background-image:url('${pic}')"` : ''}>${pic.startsWith('img') ? '' : `<i>${pic}</i>`}${title === 'Музыка' ? VINYL : ''}<span>${text}</span><em>${link ? 'войти →' : 'скоро'}</em></span>
       <span class="leaf"><i class="panel"></i><b class="plate">${title}</b></span>
     </span>
   </button>`).join('');
+box.addEventListener('keydown', e => { const v = e.target.closest('.vinyl'); if (v && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); vinylPlay(v.closest('.door')); } });
 box.addEventListener('click', e => {
   const d = e.target.closest('.door');
   if (!d) return;
+  if (d.classList.contains('open') && e.target.closest('.vinyl')) { vinylPlay(d); return; }
   if (d.classList.contains('open') && e.target.closest('.listen')) { const w = window.open('music-mini.html', 'smmusic', 'width=360,height=600,left=' + (screen.availWidth - 390) + ',top=60'); if (!w) location.href = 'music-mini.html'; return; }
   if (d.classList.contains('open') && d.dataset.link) { location.href = d.dataset.link; return; }
   d.classList.add('knock');

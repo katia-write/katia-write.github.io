@@ -12,7 +12,7 @@ window.onSpotifyIframeApiReady=function(API){
   ctl=c;
   var f=root.querySelector('.r-side iframe');
   if(f){f.classList.add('r-spot');if(!/theme=0/.test(f.src))f.src=f.src+(f.src.indexOf('?')<0?'?':'&')+'theme=0'}
-  c.addListener('playback_update',function(e){playing=!e.data.isPaused;root.classList.toggle('on',playing)});
+  c.addListener('playback_update',function(e){playing=!e.data.isPaused;if(playing)try{(window.opener||parent).postMessage('gph-pause','*')}catch(x){};root.classList.toggle('on',playing)});
  });
 };
 root.querySelector('.r-deck').addEventListener('click',function(){
