@@ -89,6 +89,15 @@
 @keyframes nudge{0%,80%,100%{transform:none}88%{transform:rotate(-6deg)}94%{transform:rotate(4deg)}}
 .city.night{position:absolute;left:0;top:0;opacity:0;transition:opacity 1.6s ease}
 .viewer.lit .city.night{opacity:1}
+.city.night{transition:opacity 1.6s ease,filter 1.6s ease}
+.viewer.dark .city.night{opacity:1;filter:brightness(.2) saturate(.5)}
+.city.reveal,.city.tower{position:absolute;left:0;top:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.viewer.dark .city.reveal{opacity:1;
+ -webkit-mask-image:radial-gradient(circle var(--mr,120px) at var(--mx,-900px) var(--my,-900px),#000 0,rgba(0,0,0,.55) 45%,transparent 100%),radial-gradient(circle 75px at 975px 238px,rgba(0,0,0,.6),transparent),radial-gradient(circle 70px at 340px 900px,rgba(0,0,0,.4),transparent);
+ mask-image:radial-gradient(circle var(--mr,120px) at var(--mx,-900px) var(--my,-900px),#000 0,rgba(0,0,0,.55) 45%,transparent 100%),radial-gradient(circle 75px at 975px 238px,rgba(0,0,0,.6),transparent),radial-gradient(circle 70px at 340px 900px,rgba(0,0,0,.4),transparent)}
+.viewer.dark .city.tower{-webkit-mask-image:radial-gradient(50px 120px at 665px 480px,#000 30%,transparent);mask-image:radial-gradient(50px 120px at 665px 480px,#000 30%,transparent);animation:towerblink 5s ease-in-out infinite}
+@keyframes towerblink{0%,100%{opacity:.3}50%{opacity:.9}}
+.viewer.dark .vapor{opacity:.8}
 .viewer:not(.lit) .glow{opacity:0}
 .glow{transition:opacity 1.6s ease .4s}
 .vapor{position:absolute;inset:0;width:1280px;height:1024px;pointer-events:none;mix-blend-mode:screen;transition:opacity 1.4s}
@@ -117,6 +126,8 @@
   <div class="stage" id="stage">
     <img class="city day" src="img/map/city-day.jpg?v=1" width="1280" height="1024" alt="Сан-Мэдисон" draggable="false">
     <img class="city night" src="img/map/city.jpg?v=5" width="1280" height="1024" alt="" draggable="false">
+    <img class="city reveal" src="img/map/city.jpg?v=5" width="1280" height="1024" alt="" draggable="false">
+    <img class="city tower" src="img/map/city.jpg?v=5" width="1280" height="1024" alt="" draggable="false">
     <canvas class="glow" id="glow" width="1280" height="1024" aria-hidden="true"></canvas>
     <canvas class="vapor" id="vapor" width="1280" height="1024" aria-hidden="true"></canvas>
     <svg class="tram" viewBox="0 0 1280 1024" width="1280" height="1024" aria-hidden="true"><path d="M255 195 C300 240 340 280 388 302 L520 470 L600 505 M600 505 C640 470 690 430 725 390 M600 505 C680 560 760 590 860 600 C920 606 960 612 990 612"/><g><circle cx="255" cy="195" r="5"/><circle cx="388" cy="302" r="5"/><circle cx="600" cy="505" r="5"/><circle cx="725" cy="390" r="5"/><circle cx="990" cy="612" r="5"/></g></svg>
@@ -163,7 +174,7 @@ var hint=document.getElementById('hint');function hide(){hint.classList.add('off
 var P={},moved=0,last=null,pinch=null;
 v.addEventListener('pointerdown',function(e){if(e.target.closest('.ctl,.card'))return;P[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;v.classList.add('drag');
  var ids=Object.keys(P);if(ids.length===2){var a=P[ids[0]],b=P[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:s};}});
-v.addEventListener('pointermove',function(e){var p=P[e.pointerId];if(!p)return;var dx=e.clientX-p.x,dy=e.clientY-p.y;
+v.addEventListener('pointermove',function(e){if(v.classList.contains('dark')){var rr=v.getBoundingClientRect();st.style.setProperty('--mx',((e.clientX-rr.left-x)/s).toFixed(1)+'px');st.style.setProperty('--my',((e.clientY-rr.top-y)/s).toFixed(1)+'px');st.style.setProperty('--mr',(130/s).toFixed(1)+'px')}var p=P[e.pointerId];if(!p)return;var dx=e.clientX-p.x,dy=e.clientY-p.y;
  var ids=Object.keys(P);
  if(ids.length===1){if(Math.abs(dx)+Math.abs(dy)>0){moved+=Math.abs(dx)+Math.abs(dy);if(moved>6&&!v.hasPointerCapture(e.pointerId))v.setPointerCapture(e.pointerId);x+=dx;y+=dy;draw();}}
  p.x=e.clientX;p.y=e.clientY;
@@ -171,7 +182,7 @@ v.addEventListener('pointermove',function(e){var p=P[e.pointerId];if(!p)return;v
   var ns=pinch.s*d/pinch.d;zoomAt(ns/s,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);}
  if(moved>6)hide();});
 function up(e){delete P[e.pointerId];if(Object.keys(P).length<2)pinch=null;if(!Object.keys(P).length)v.classList.remove('drag');}
-v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+v.addEventListener('pointerleave',function(){st.style.setProperty('--mx','-900px')});v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
 v.addEventListener('wheel',function(e){e.preventDefault();var r=v.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top);hide();},{passive:false});
 v.addEventListener('dblclick',function(e){if(e.target.closest('.pin,.ctl,.card'))return;var r=v.getBoundingClientRect();zoomAt(1.6,e.clientX-r.left,e.clientY-r.top);});
 function center(f){var r=v.getBoundingClientRect();zoomAt(f,r.width/2,r.height/2);hide();}
