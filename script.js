@@ -1,13 +1,29 @@
 // ===== Двери «Мира книги» =====
 // Чтобы добавить материал: допиши строку [название, что внутри, картинка или '', ссылка или ''].
 const doors = [
-  ['Путеводитель', 'Карта и\u00a0путеводитель по\u00a0<span class="nw">Сан-Мэдисону</span>', 'img/map/city.jpg?v=6', 'guide.html'],
-  ['Газеты', 'Подшивка газет', 'img/art/newsroom.jpg', 'newspapers.html'],
+  ['Путеводитель', 'Карта и\u00a0путеводитель по\u00a0<span class="nw">Сан-Мэдисону</span>', 'img/art/music-bg.jpg', 'guide.html'],
+  ['Газеты', 'Подшивка газет', 'img/art/music-bg.jpg', 'newspapers.html'],
   ['Музыка', 'Плейлисты к\u00a0главам', 'img/art/music-bg.jpg', 'music.html']
 ];
 // Картинка: путь вида 'img/...' или значок-эмодзи
 // Пластинка в двери «Музыка»: по нажатию игла опускается и открывается окошко с плейлистом
 const VINYL = `<span class="vinyl" role="button" tabindex="0" aria-label="Включить плейлист"><img class="disc" src="img/art/record.webp" alt="" draggable="false"><svg class="arm" viewBox="0 0 100 100" aria-hidden="true"><g class="armg"><path d="M92 -3 L90 6 L74 42" fill="none" stroke="#d9ad62" stroke-width="1.5" stroke-linecap="round"/><rect x="70.5" y="39.5" width="7" height="5" rx="1" transform="rotate(25 74 42)" fill="#c08a3e"/></g><circle cx="92" cy="-3" r="4.2" fill="#1a2744" stroke="#d9ad62" stroke-width=".7"/><circle cx="92" cy="-3" r="1.3" fill="#d9ad62"/></svg><b class="vhint">нажми на пластинку</b></span>`;
+// Рисунки дверей «Путеводитель» и «Газеты» — золотые линии, оживают при открытии
+const G = 'fill="none" stroke="#d9ad62" stroke-linecap="round" stroke-linejoin="round"';
+const MAPART = `<span class="dart dmap" aria-hidden="true"><svg viewBox="0 0 100 100" overflow="visible">
+ <g class="mp1"><path d="M10 28 L37 20 L37 80 L10 88z" fill="#0d1628" ${G} stroke-width="1"/><path d="M14 70 C20 62 24 66 30 58 S34 46 37 44" ${G} stroke-width=".7" stroke-dasharray="2 2"/><path d="M13 40h8M13 46h12M13 52h6" ${G} stroke-width=".5" stroke-opacity=".6"/></g>
+ <g class="mp2"><path d="M37 20 L63 28 L63 88 L37 80z" fill="#101b31" ${G} stroke-width="1"/><path d="M37 44 C44 42 46 52 52 50 S60 56 63 54" ${G} stroke-width="1.4" stroke="#7fa6c9" stroke-opacity=".8"/><path d="M42 30l4 1M41 64l7 2M44 72l9 3" ${G} stroke-width=".5" stroke-opacity=".6"/></g>
+ <g class="mp3"><path d="M63 28 L90 20 L90 80 L63 88z" fill="#0d1628" ${G} stroke-width="1"/><path d="M63 54 C70 52 74 60 80 56 S86 48 90 46" ${G} stroke-width="1.4" stroke="#7fa6c9" stroke-opacity=".8"/><path d="M68 70h12M68 76h8" ${G} stroke-width=".5" stroke-opacity=".6"/></g>
+ <g class="pins"><g class="pin1"><path d="M24 50 c-3-4-3-8 0-8 s3 4 0 8z" fill="#f4c77a" stroke="#0a1120" stroke-width=".4"/></g><g class="pin2"><path d="M50 40 c-3-4-3-8 0-8 s3 4 0 8z" fill="#8fd6b1" stroke="#0a1120" stroke-width=".4"/></g><g class="pin3"><path d="M76 66 c-3-4-3-8 0-8 s3 4 0 8z" fill="#c9a2e8" stroke="#0a1120" stroke-width=".4"/></g></g>
+ <g class="cmp" transform="translate(84 10)"><circle r="7" fill="#0a1120" ${G} stroke-width=".8"/><path d="M0 -6 L1.6 0 L0 6 L-1.6 0z" fill="#d9ad62"/><path d="M-6 0 L0 1.2 L6 0 L0 -1.2z" fill="#d9ad62" opacity=".5"/></g>
+ <text x="50" y="98" text-anchor="middle" font-family="Old Standard TT,Georgia,serif" font-style="italic" font-size="6" fill="#f4dca6">Сан-Мэдисон</text></svg></span>`;
+const NEWSART = `<span class="dart dnews" aria-hidden="true"><svg viewBox="0 0 100 100" overflow="visible">
+ <g class="np2"><rect x="22" y="16" width="58" height="72" fill="#0d1628" ${G} stroke-width="1"/><text x="63" y="28" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="6.5" fill="#e8b4c8">Сплетник</text><path d="M27 32h48M27 36h48" ${G} stroke-width=".5"/><path d="M27 42h22M27 46h22M27 50h18M54 42h21M54 46h21M54 50h14" ${G} stroke-width=".5" stroke-opacity=".55"/></g>
+ <g class="np1"><rect x="18" y="20" width="62" height="74" fill="#101b31" ${G} stroke-width="1.1"/>
+  <text x="49" y="33" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="8.5" letter-spacing="1.6" fill="#f4dca6">ВЕСТНИК</text>
+  <path d="M23 37h52M23 39.5h52" ${G} stroke-width=".6"/><text x="49" y="45" text-anchor="middle" font-family="PT Mono,monospace" font-size="3" fill="#d9ad62" opacity=".8">САН-МЭДИСОН · 1925</text>
+  <rect x="23" y="49" width="24" height="18" ${G} stroke-width=".6"/><path d="M26 64 L32 56 L36 60 L40 54 L45 64" ${G} stroke-width=".5" stroke-opacity=".7"/>
+  <path d="M51 50h24M51 54h24M51 58h24M51 62h18M23 72h52M23 76h52M23 80h40M23 86h24M51 86h24" ${G} stroke-width=".5" stroke-opacity=".55"/></g></svg></span>`;
 let musicWin = null, musicPoll = 0;
 const musicDoor = () => document.querySelector('.door .vinyl')?.closest('.door');
 function vinylStop() { const d = musicDoor(); if (d) d.classList.remove('armed', 'playing'); clearInterval(musicPoll); }
@@ -34,7 +50,7 @@ const box = document.getElementById('doors');
 box.innerHTML = doors.map(([title, text, pic, link]) => `
   <button class="door" type="button" aria-expanded="false" aria-label="${title}" data-link="${link}">
     <span class="frame">
-      <span class="behind${pic.startsWith('img') ? ' pic' : ''}"${pic.startsWith('img') ? ` style="background-image:url('${pic}')"` : ''}>${pic.startsWith('img') ? '' : `<i>${pic}</i>`}${title === 'Музыка' ? VINYL : ''}<span>${text}</span><em>${link ? 'войти →' : 'скоро'}</em></span>
+      <span class="behind${pic.startsWith('img') ? ' pic' : ''}"${pic.startsWith('img') ? ` style="background-image:url('${pic}')"` : ''}>${pic.startsWith('img') ? '' : `<i>${pic}</i>`}${title === 'Музыка' ? VINYL : title === 'Путеводитель' ? MAPART : title === 'Газеты' ? NEWSART : ''}<span>${text}</span><em>${link ? 'войти →' : 'скоро'}</em></span>
       <span class="leaf"><i class="panel"></i><b class="plate">${title}</b></span>
     </span>
   </button>`).join('');
