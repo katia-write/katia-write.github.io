@@ -1,23 +1,40 @@
 .radio,.radio *{box-sizing:border-box}
-.radio{--b:#c08a3e;--w1:#3a2414;--w2:#5a3820;position:relative;max-width:520px;margin:0 auto;padding:26px 26px 22px;border-radius:120px 120px 18px 18px;
- background:radial-gradient(120% 80% at 50% 0,#6b4426,#3a2414 70%);box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 0 0 2px var(--b),inset 0 0 0 8px var(--w1),inset 0 0 0 9px rgba(192,138,62,.5);color:#f1e6d2;text-align:center}
-.radio::before{content:"";position:absolute;left:50%;top:10px;width:120px;height:46px;transform:translateX(-50%);
- background:repeating-conic-gradient(from -90deg at 50% 100%,rgba(244,199,122,.55) 0 2deg,transparent 2deg 12deg);-webkit-mask:radial-gradient(circle at 50% 100%,#000 0 44px,transparent 45px);mask:radial-gradient(circle at 50% 100%,#000 0 44px,transparent 45px);opacity:.8}
-.r-brand{font:400 15px/1 "Poiret One",serif;letter-spacing:.32em;color:#f4c77a;margin:34px 0 14px;text-transform:uppercase}
-.r-screen{position:relative;margin:0 auto;width:min(100%,360px);aspect-ratio:16/10;min-height:200px;min-width:200px;padding:7px;background:#120c08;border:2px solid var(--b);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 0 0 5px #2a190d,0 0 0 6px rgba(192,138,62,.5)}
-.r-screen iframe,.r-screen>div{display:block;width:100%;height:100%;border:0;border-radius:5px}
-.r-dial{position:relative;height:30px;margin:18px auto 6px;max-width:360px;cursor:pointer;border:1px solid var(--b);border-radius:4px;
- background:linear-gradient(#f3e3bf,#dcc493);box-shadow:inset 0 0 8px rgba(80,50,20,.5)}
-.r-dial::before{content:"";position:absolute;inset:6px 8px;background:repeating-linear-gradient(90deg,#5a3820 0 1px,transparent 1px 9%);opacity:.6}
-.r-dial i{position:absolute;top:2px;bottom:2px;width:2px;margin-left:-1px;background:#9c2b1f;box-shadow:0 0 6px rgba(156,43,31,.6);left:0;transition:left .5s linear}
-.r-title{font:italic 17px/1.3 "Old Standard TT",serif;color:#f6e7c8;margin:10px 8px 2px;min-height:1.3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.r-num{font:11px/1.4 "PT Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--b);min-height:1.4em}
-.r-keys{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:14px}
-.r-keys button{width:46px;height:46px;border-radius:50%;border:2px solid var(--b);cursor:pointer;color:#f4c77a;font:16px/1 serif;
- background:radial-gradient(circle at 35% 30%,#7a5230,#2a190d 70%);box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 0 0 4px rgba(0,0,0,.25)}
-.r-keys .r-play{width:60px;height:60px;font-size:20px}
-.r-play::before{content:"▶"}.radio.on .r-play::before{content:"❚❚";font-size:15px;letter-spacing:-2px}
-.r-keys button:hover{filter:brightness(1.2)}
-.radio .r-grille{height:16px;margin:16px 10% 0;border-radius:8px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 3px,rgba(192,138,62,.25) 3px 6px)}
-.radio.mini{border-radius:80px 80px 14px 14px;padding:18px 16px 14px;max-width:none;min-height:100vh;box-sizing:border-box}
-.radio.mini .r-brand{margin:44px 0 12px;font-size:12px;letter-spacing:.26em}
+.radio{--b:#c08a3e;position:relative;max-width:760px;margin:0 auto;padding:26px;display:grid;grid-template-columns:minmax(0,330px) 1fr;gap:28px;align-items:center;
+ background:linear-gradient(160deg,#16223d,#0d1628);border:1.5px solid var(--b);box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 0 0 5px #0d1628,inset 0 0 0 6px rgba(192,138,62,.45);color:#f1e6d2}
+/* пластинка */
+.r-deck{position:relative;aspect-ratio:1;width:100%}
+.r-disc{position:absolute;inset:4%;border-radius:50%;
+ background:radial-gradient(circle,#0000 0 31%,#000 31.5%),repeating-radial-gradient(circle,#151515 0 1px,#1f1f1f 1.5px 2.5px),#111;
+ box-shadow:0 10px 30px rgba(0,0,0,.7),0 0 0 2px #000;animation:spin 3.2s linear infinite;animation-play-state:paused}
+.r-disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 10%,rgba(255,240,210,.13) 14%,transparent 20% 55%,rgba(255,240,210,.1) 62%,transparent 68%)}
+.r-label{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,#0d1628 0 7%,#c08a3e 7.5% 9%,#7a1f1c 9.5% 100%);display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 3px #c08a3e,inset 0 0 0 5px #7a1f1c,inset 0 0 0 6px rgba(244,199,122,.6)}
+.r-label b{position:absolute;top:18%;left:0;right:0;font:400 clamp(9px,1.6vw,12px)/1 "Poiret One",serif;letter-spacing:.18em;color:#f4c77a}
+.r-label small{position:absolute;bottom:18%;left:0;right:0;font:9px/1 "PT Mono",monospace;letter-spacing:.2em;color:#f4c77a}
+.radio.on .r-disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* тонарм */
+.r-arm{position:absolute;right:-2%;top:-2%;width:46%;height:70%;transform-origin:85% 12%;transform:rotate(-24deg);transition:transform 1s cubic-bezier(.4,.1,.2,1);pointer-events:none}
+.radio.on .r-arm{transform:rotate(4deg)}
+.r-arm::before{content:"";position:absolute;right:6%;top:4%;width:18%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d27a,#8a5a22);box-shadow:0 3px 8px rgba(0,0,0,.6)}
+.r-arm i{position:absolute;right:14%;top:12%;width:5px;height:78%;background:linear-gradient(90deg,#e7c27a,#8a5a22);border-radius:3px;transform-origin:top;transform:rotate(14deg);box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.r-arm i::after{content:"";position:absolute;bottom:-14px;left:-6px;width:17px;height:22px;background:linear-gradient(#e7c27a,#8a5a22);border-radius:3px 3px 6px 6px}
+/* правая колонка */
+.r-side{display:grid;gap:12px;justify-items:center;text-align:center}
+.r-brand{font:400 13px/1.3 "Poiret One",serif;letter-spacing:.2em;color:#f4c77a;text-transform:uppercase}
+.r-screen{width:220px;height:220px;padding:8px;background:#0a1120;border:1.5px solid var(--b);box-shadow:inset 0 0 0 4px #0a1120,inset 0 0 0 5px rgba(192,138,62,.4)}
+.r-screen iframe,.r-screen>div{display:block;width:100%;height:100%;border:0}
+.r-cap{font:10px/1.3 "PT Mono",monospace;letter-spacing:.12em;color:var(--b);opacity:.7;margin-top:-6px}
+.r-title{font:italic 17px/1.3 "Old Standard TT",serif;color:#f6e7c8;max-width:100%;min-height:1.3em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-num{font:11px/1.4 "PT Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--b);min-height:1.4em;margin-top:-8px}
+.r-dial{position:relative;height:6px;width:100%;max-width:300px;cursor:pointer;background:rgba(192,138,62,.25);border-radius:3px}
+.r-dial i{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#f4c77a;box-shadow:0 0 10px rgba(246,210,122,.7);left:0;transition:left .5s linear}
+.r-keys{display:flex;justify-content:center;align-items:center;gap:18px}
+.r-keys button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--b);cursor:pointer;color:#f4c77a;font:14px/1 serif;background:#0d1628;transition:background .2s}
+.r-keys .r-play{width:58px;height:58px;font-size:19px;background:#c08a3e;color:#0d1628}
+.r-play::before{content:"▶"}.radio.on .r-play::before{content:"❚❚";font-size:14px;letter-spacing:-2px}
+.r-keys button:hover{background:rgba(192,138,62,.25)}.r-keys .r-play:hover{background:#d9a65a}
+@media(max-width:640px){.radio{grid-template-columns:1fr;padding:20px}.r-deck{max-width:300px;margin:0 auto}}
+/* маленькое окно */
+.radio.mini{grid-template-columns:1fr;min-height:100vh;border:0;padding:16px;gap:14px;align-content:start}
+.radio.mini .r-deck{width:150px;margin:0 auto}
+.radio.mini .r-label b,.radio.mini .r-label small{display:none}
