@@ -47,6 +47,11 @@
 .zchip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;background:rgba(10,17,32,.9);border:1px solid #c08a3e;color:#f4c77a;font:13px/1.2 "PT Mono",monospace;letter-spacing:.06em;padding:9px 14px;cursor:pointer;box-shadow:0 0 14px rgba(246,210,122,.2);transition:opacity .4s;white-space:nowrap}
 .zchip:hover{background:rgba(192,138,62,.25)}
 .zchip.off{opacity:0;pointer-events:none}
+.beacon{position:absolute;width:0;height:0;pointer-events:none;z-index:2;transition:opacity 1.4s}
+.beacon::before,.beacon::after{content:"";position:absolute;left:0;top:0;width:calc(26px*var(--inv,1));height:calc(26px*var(--inv,1));border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0 12%,var(--c) 30%,transparent 70%);box-shadow:0 0 calc(30px*var(--inv,1)) calc(10px*var(--inv,1)) var(--c)}
+.beacon::after{background:none;box-shadow:none;border:calc(2px*var(--inv,1)) solid var(--c);animation:beacon 1.6s ease-out infinite}
+.beacon.fade{opacity:0}
+@keyframes beacon{from{width:calc(20px*var(--inv,1));height:calc(20px*var(--inv,1));opacity:1}to{width:calc(110px*var(--inv,1));height:calc(110px*var(--inv,1));opacity:0}}
 .mside .zchip{position:static;transform:none;display:block;margin-top:12px;width:100%;text-align:center;font-size:12px;white-space:normal}
 .mside .zchip.off{opacity:.35;pointer-events:none}
 @media(max-width:999px){.viewer .card{top:10px;bottom:auto;left:10px;right:58px;max-width:none;z-index:7}.viewer .card:not([hidden])~.lnudge,.viewer .card:not([hidden])~.hint{display:none}}
@@ -366,7 +371,10 @@ var lbtn=document.getElementById('layers'),lp=document.getElementById('lpanel');
 var ln=document.getElementById('lnudge');lbtn.onclick=function(){lp.hidden=!lp.hidden;lbtn.setAttribute('aria-expanded',!lp.hidden);ln.classList.add('gone');lbtn.classList.remove('call')};lbtn.classList.add('call');ln.onclick=function(e){e.stopPropagation();lbtn.onclick()};
 lp.querySelectorAll('input').forEach(function(c){c.onchange=function(){v.classList.toggle('hide-'+c.dataset.l,!c.checked);if(c.dataset.l==='glow')glowOn=c.checked;if(c.dataset.l==='vapor')vOn=c.checked;}});
 var cg=document.getElementById('cardg');cg.addEventListener('click',function(e){e.preventDefault();var d=document.getElementById(cg.dataset.g);if(!d)return;d.open=true;setTimeout(function(){d.scrollIntoView({block:'start',behavior:'smooth'})},50);var bk=document.getElementById('backmap');if(bk)setTimeout(function(){bk.classList.add('show')},600)});
-window.mapSelect=function(id){var b=v.querySelector('.pin[data-g="'+id+'"]');if(!b)return;var l=b.classList.contains('place')?'place':'dist';var c=document.querySelector('#lpanel input[data-l='+l+']');if(c&&!c.checked){c.checked=true;c.onchange()}b.click()};
+window.mapSelect=function(id){var b=v.querySelector('.pin[data-g="'+id+'"]');if(!b)return;var l=b.classList.contains('place')?'place':'dist';var c=document.querySelector('#lpanel input[data-l='+l+']');if(c&&!c.checked){c.checked=true;c.onchange()}b.click();
+ var px=parseFloat(b.style.left),py=parseFloat(b.style.top),r=v.getBoundingClientRect();s=Math.max(s,Math.min(maxS,minS*1.8));x=r.width/2-px*s;y=r.height/2-py*s;st.style.transition='transform .9s ease';draw();setTimeout(function(){st.style.transition=''},950);
+ var d=document.getElementById(id),col=d&&d.querySelector('.where i')?getComputedStyle(d.querySelector('.where i')).backgroundColor:'#7fe0c0';
+ var old=st.querySelector('.beacon');if(old)old.remove();var bc=document.createElement('i');bc.className='beacon';bc.style.left=px+'px';bc.style.top=py+'px';bc.style.setProperty('--c',col);st.appendChild(bc);setTimeout(function(){bc.classList.add('fade')},7000);setTimeout(function(){bc.remove()},8500)};
 var card=document.getElementById('card'),ct=document.getElementById('cardt'),cp=document.getElementById('cardp'),sel=null;
 v.querySelectorAll('.pin').forEach(function(b){b.addEventListener('click',function(e){if(moved>6){e.preventDefault();return}
  if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');ct.innerHTML=b.dataset.t;cp.innerHTML=b.dataset.x;cp.hidden=!b.dataset.x;var g=b.dataset.g;cg.hidden=!g;cg.dataset.g=g||'';card.hidden=false;hide();var lnn=document.getElementById('lnudge');if(lnn&&innerWidth<1000)lnn.classList.add('gone');});});
