@@ -26,26 +26,45 @@ const NEWSART = `<span class="dart dnews" aria-hidden="true"><svg viewBox="0 0 1
   <path d="M23 37h52M23 39.5h52" ${G} stroke-width=".6"/><text x="49" y="45" text-anchor="middle" font-family="PT Mono,monospace" font-size="3" fill="#d9ad62" opacity=".8">САН-МЭДИСОН · 1925</text>
   <rect x="23" y="49" width="24" height="18" ${G} stroke-width=".6"/><path d="M26 64 L32 56 L36 60 L40 54 L45 64" ${G} stroke-width=".5" stroke-opacity=".7"/>
   <path d="M51 50h24M51 54h24M51 58h24M51 62h18M23 72h52M23 76h52M23 80h40M23 86h24M51 86h24" ${G} stroke-width=".5" stroke-opacity=".55"/></g></svg></span>`;
-let musicWin = null, musicPoll = 0;
+let musicWin = null, musicPoll = 0, dock = null;
 const musicDoor = () => document.querySelector('.door .vinyl')?.closest('.door');
 function vinylStop() { const d = musicDoor(); if (d) d.classList.remove('armed', 'playing'); clearInterval(musicPoll); }
+function openPopup() {
+  musicWin = window.open('music-mini.html?autoplay=1', 'smmusic', 'width=360,height=600,left=' + (screen.availWidth - 390) + ',top=60');
+  if (!musicWin) return false;
+  clearInterval(musicPoll);
+  musicPoll = setInterval(() => { if (musicWin.closed) vinylStop(); }, 800);
+  return true;
+}
+// плеер, закреплённый в углу страницы (на компьютере)
+function openDock() {
+  dock = document.createElement('div');
+  dock.className = 'spdock';
+  dock.innerHTML = `<div class="sd-bar"><i class="sd-disc"></i><b>Пластинки Сан-Мэдисона</b><button type="button" data-a="min" title="Свернуть">–</button><button type="button" data-a="win" title="Открыть отдельным окном (музыка не прервётся при переходе на другие страницы)">⧉</button><button type="button" data-a="x" title="Закрыть">×</button></div><iframe src="music-mini.html?dock=1&autoplay=1" title="Плейлист" allow="autoplay; encrypted-media; clipboard-write"></iframe>`;
+  document.body.appendChild(dock);
+  dock.addEventListener('click', e => {
+    const a = e.target.closest('[data-a]')?.dataset.a;
+    if (a === 'min' || (!a && dock.classList.contains('min'))) dock.classList.toggle('min');
+    if (a === 'x') closeDock();
+    if (a === 'win') { closeDock(); if (!openPopup()) location.href = 'music.html'; else musicDoor()?.classList.add('armed'); }
+  });
+}
+function closeDock() { if (dock) { dock.remove(); dock = null; } vinylStop(); }
 function vinylPlay(d) {
-  // окно уже открыто: пластинка на двери = пульт (играть/пауза)
+  // плеер уже открыт: пластинка на двери = пульт (играть/пауза)
+  if (dock) { dock.querySelector('iframe').contentWindow.postMessage('sm-toggle', '*'); dock.classList.remove('min'); return; }
   if (musicWin && !musicWin.closed) { musicWin.postMessage('sm-toggle', '*'); return; }
   d.classList.add('armed');
   window.postMessage('gph-pause', '*');
-  if (matchMedia('(hover:hover) and (min-width:1000px)').matches) {
-    musicWin = window.open('music-mini.html?autoplay=1', 'smmusic', 'width=360,height=600,left=' + (screen.availWidth - 390) + ',top=60');
-    if (!musicWin) { setTimeout(() => location.href = 'music.html', 900); return; }
-    clearInterval(musicPoll);
-    musicPoll = setInterval(() => { if (musicWin.closed) vinylStop(); }, 800);
-  } else { d.classList.add('playing'); setTimeout(() => location.href = 'music.html', 1100); }
+  if (matchMedia('(hover:hover) and (min-width:1000px)').matches) openDock();
+  else { d.classList.add('playing'); setTimeout(() => location.href = 'music.html', 1100); }
 }
 // окошко сообщает, играет ли музыка: пластинка на двери крутится синхронно
 addEventListener('message', e => {
   if (!e.data || typeof e.data !== 'object' || !('smPlay' in e.data)) return;
   const d = musicDoor(); if (!d) return;
-  if (e.data.smClosed) { setTimeout(() => { if (!musicWin || musicWin.closed) vinylStop(); }, 300); return; }
+  if (e.data.smClosed) { setTimeout(() => { if (!dock && (!musicWin || musicWin.closed)) vinylStop(); }, 300); return; }
+  if (dock) dock.classList.toggle('on', e.data.smPlay);
   d.classList.toggle('armed', e.data.smPlay); d.classList.toggle('playing', e.data.smPlay);
 });
 const box = document.getElementById('doors');
