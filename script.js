@@ -46,7 +46,7 @@ addEventListener('message', e => {
   if (!e.data || typeof e.data !== 'object' || !('smPlay' in e.data)) return;
   const d = musicDoor(); if (!d) return;
   if (e.data.smClosed) { setTimeout(() => { if (!musicWin || musicWin.closed) vinylStop(); }, 300); return; }
-  d.classList.add('armed'); d.classList.toggle('playing', e.data.smPlay);
+  d.classList.toggle('armed', e.data.smPlay); d.classList.toggle('playing', e.data.smPlay);
 });
 const box = document.getElementById('doors');
 box.innerHTML = doors.map(([title, text, pic, link]) => `
