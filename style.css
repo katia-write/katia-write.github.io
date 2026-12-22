@@ -778,3 +778,8 @@ body.lit .lighter{animation:none;background:#111c33aa}
   h2 span::before,h2 span::after{margin:0 6px}
   .hero .art{margin-bottom:26px}
 }
+
+/* 5 дверей: на ПК в один ряд, на телефоне последняя по центру */
+@media(min-width:720px){#world .doors{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}}
+@media(max-width:719px){#world .doors > .door:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 11px)}}
+@media(min-width:720px){#world .leaf .plate{font-size:clamp(10px,1.05vw,14px);letter-spacing:.06em;max-width:92%;padding-left:12px;padding-right:12px;white-space:nowrap}}

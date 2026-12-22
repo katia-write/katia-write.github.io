@@ -4,7 +4,8 @@ const doors = [
   ['Герои', 'Арты героев', 'img/art/captured.jpg', '#heroes'],
   ['Музыка', 'Плейлисты к\u00a0главам', '🎷', ''],
   ['Путеводитель', 'Путеводитель по\u00a0<span class="nw">Сан-Мэдисону</span>', 'img/art/san-madison.jpg', 'guide.html'],
-  ['Газеты', 'Подшивка газет', 'img/art/newsroom.jpg', 'newspapers.html']
+  ['Газеты', 'Подшивка газет', 'img/art/newsroom.jpg', 'newspapers.html'],
+  ['Карта', 'Карта <span class="nw">Сан-Мэдисона</span>', 'img/map/city.jpg', 'map.html']
 ];
 // Картинка: путь вида 'img/...' или значок-эмодзи
 const box = document.getElementById('doors');
