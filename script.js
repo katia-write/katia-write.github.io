@@ -3,14 +3,14 @@
 const doors = [
   ['Путеводитель', 'Карта и\u00a0путеводитель по\u00a0<span class="nw">Сан-Мэдисону</span>', 'img/map/city.jpg?v=6', 'guide.html'],
   ['Газеты', 'Подшивка газет', 'img/art/newsroom.jpg', 'newspapers.html'],
-  ['Музыка', 'Плейлисты к\u00a0главам', '🎷', 'music.html']
+  ['Музыка', 'Плейлисты к\u00a0главам', 'img/art/music.jpg', 'music.html']
 ];
 // Картинка: путь вида 'img/...' или значок-эмодзи
 const box = document.getElementById('doors');
 box.innerHTML = doors.map(([title, text, pic, link]) => `
   <button class="door" type="button" aria-expanded="false" aria-label="${title}" data-link="${link}">
     <span class="frame">
-      <span class="behind${pic.startsWith('img') ? ' pic' : ''}"${pic.startsWith('img') ? ` style="background-image:url('${pic}')"` : ''}>${pic.startsWith('img') ? '' : `<i>${pic}</i>`}${title === 'Музыка' ? `<b class="listen">♪ Слушать<br>и\u00a0листать сайт</b><em>все песни →</em>` : `<span>${text}</span><em>${link ? 'войти →' : 'скоро'}</em>`}</span>
+      <span class="behind${pic.startsWith('img') ? ' pic' : ''}"${pic.startsWith('img') ? ` style="background-image:url('${pic}')"` : ''}>${pic.startsWith('img') ? '' : `<i>${pic}</i>`}<span>${text}</span><em>${link ? 'войти →' : 'скоро'}</em></span>
       <span class="leaf"><i class="panel"></i><b class="plate">${title}</b></span>
     </span>
   </button>`).join('');
