@@ -35,7 +35,7 @@
     document.documentElement.classList.add('gph-home');
     var d2=hero.querySelector('.d2'),d4=hero.querySelector('.d4');
     /* между «Героями» и «Путеводителем» справа от арки */
-    function pos(){if(!d2||!d4)return;var t2=d2.offsetTop+d2.offsetHeight,t4=d4.offsetTop;hb.style.left=Math.round((d2.offsetLeft+d4.offsetLeft)/2+(d2.offsetWidth+d4.offsetWidth)/4-hb.offsetWidth/2)+'px';hb.style.top=Math.round((t2+t4)/2-hb.offsetHeight/2+6)+'px'}
+    function pos(){if(!d2||!d4)return;var art=hero.querySelector('.art');if(innerWidth<1000&&art){var at=art.getBoundingClientRect().top-hero.getBoundingClientRect().top,ah=art.offsetHeight;d2.style.setProperty('top',Math.round(at+ah*.08)+'px','important');d4.style.setProperty('top',Math.round(at+ah*.70)+'px','important')}else{d2.style.removeProperty('top');d4.style.removeProperty('top')}var t2=d2.offsetTop+d2.offsetHeight,t4=d4.offsetTop;hb.style.left=Math.round((d2.offsetLeft+d4.offsetLeft)/2+(d2.offsetWidth+d4.offsetWidth)/4-hb.offsetWidth/2)+'px';hb.style.top=Math.round((t2+t4)/2-hb.offsetHeight/2+6)+'px'}
     pos();addEventListener('resize',pos);addEventListener('load',pos);
     hb.addEventListener('click',function(e){e.stopPropagation();a.paused?play():a.pause()});
     if('IntersectionObserver' in window)new IntersectionObserver(function(en){document.documentElement.classList.toggle('gph-away',!en[0].isIntersecting)}).observe(hb);
@@ -45,7 +45,7 @@
   function load(k){i=(k+T.length)%T.length;a.src=base+T[i].f;tt.textContent='♪ '+T[i].t;sessionStorage.gphI=i}
   var leaving=false;
   function ui(){if(leaving)return;var on=!a.paused;w.classList.toggle('on',on);pb.textContent=on?'❚❚ пауза':'▶ играть';btn.setAttribute('aria-label',on?'Патефон: пауза':'Патефон: включить джаз');document.documentElement.classList.toggle('gph-on',on);if(on)document.documentElement.classList.add('gph-started');if(hb){hb.dataset.label=on?'Пауза':'Музыка';hb.setAttribute('aria-label',on?'Пауза':'Включить музыку')}sessionStorage.gphOn=on?1:0}
-  function play(){w.classList.add('open','used');var p=a.play();if(p&&p.catch)p.catch(function(){ui()})}
+  function play(){w.classList.add('open','used');var p=a.play();if(p&&p.catch)p.catch(function(){a.pause();w.classList.remove('on');document.documentElement.classList.remove('gph-on');pb.textContent='▶ играть';if(hb)hb.dataset.label='Музыка'})}
   load(i);
   btn.addEventListener('click',function(){a.paused?play():a.pause()});
   pb.addEventListener('click',function(){a.paused?play():a.pause()});
@@ -56,7 +56,7 @@
   a.addEventListener('play',ui);a.addEventListener('pause',ui);
   setInterval(function(){if(!a.paused)sessionStorage.gphT=a.currentTime},2000);
   /* если музыка играла на прошлой странице — продолжаем с того же места */
-  if(sessionStorage.gphOn=='1'){a.preload='auto';var t=+sessionStorage.gphT||0;a.addEventListener('loadedmetadata',function(){try{a.currentTime=t}catch(e){}},{once:true});w.classList.add('used','open');play()}
+  if(sessionStorage.gphOn=='1'){a.preload='auto';var t=+sessionStorage.gphT||0;a.addEventListener('loadedmetadata',function(){try{a.currentTime=t}catch(e){}},{once:true});w.classList.add('used','open');document.documentElement.classList.add('gph-started');play()}
   /* уход со страницы: браузер сам ставит паузу, это не «выключить» */
   addEventListener('pagehide',function(){if(!a.paused){sessionStorage.gphT=a.currentTime;sessionStorage.gphOn=1}leaving=true});
   /* вернулись кнопкой «Назад»: продолжаем с того места, где играло на другой странице */

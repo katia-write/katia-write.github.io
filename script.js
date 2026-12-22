@@ -40,7 +40,7 @@ function openPopup() {
 function openDock() {
   dock = document.createElement('div');
   dock.className = 'spdock';
-  dock.innerHTML = `<div class="sd-bar"><i class="sd-disc"></i><b>Пластинки Сан-Мэдисона</b><button type="button" data-a="min" title="Свернуть">–</button><button type="button" data-a="win" title="Открыть отдельным окном (музыка не прервётся при переходе на другие страницы)">⧉</button><button type="button" data-a="x" title="Закрыть">×</button></div><iframe src="music-mini.html?dock=1&autoplay=1" title="Плейлист" allow="autoplay; encrypted-media; clipboard-write"></iframe>`;
+  dock.innerHTML = `<div class="sd-bar"><i class="sd-disc"></i><b>Пластинки Сан-Мэдисона</b><button type="button" data-a="min" title="Свернуть">–</button><button type="button" data-a="win" title="Открыть отдельным окном (музыка не прервётся при переходе на другие страницы)">⧉</button><button type="button" data-a="x" title="Закрыть">×</button></div><iframe src="music-mini.html?dock=1&autoplay=1${innerWidth < 720 ? '&h=152' : ''}" title="Плейлист" allow="autoplay; encrypted-media; clipboard-write"></iframe>`;
   document.body.appendChild(dock);
   dock.addEventListener('click', e => {
     const a = e.target.closest('[data-a]')?.dataset.a;
@@ -56,8 +56,7 @@ function vinylPlay(d) {
   if (musicWin && !musicWin.closed) { musicWin.postMessage('sm-toggle', '*'); return; }
   d.classList.add('armed');
   window.postMessage('gph-pause', '*');
-  if (matchMedia('(hover:hover) and (min-width:1000px)').matches) openDock();
-  else { d.classList.add('playing'); setTimeout(() => location.href = 'music.html', 1100); }
+  openDock();
 }
 // окошко сообщает, играет ли музыка: пластинка на двери крутится синхронно
 addEventListener('message', e => {

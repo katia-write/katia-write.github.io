@@ -830,3 +830,10 @@ body.lit .lighter{animation:none;background:#111c33aa}
 .sd-disc{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#1d5c4b 0 28%,#d9ad62 29% 33%,#111 34%);flex:none}
 .spdock.on .sd-disc{animation:vspin 1.8s linear infinite}
 @keyframes sdin{from{opacity:0;transform:translateY(16px)}}
+
+@media(max-width:719px){
+ .spdock{left:10px;right:10px;bottom:10px;width:auto;max-width:none}
+ .spdock iframe{height:152px}
+ .dart,.vinyl{left:21%;width:58%;top:30%}
+ .vinyl .vhint{font-size:9.5px;top:calc(100% + 2px)}
+}
