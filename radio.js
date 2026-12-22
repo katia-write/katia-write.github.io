@@ -1,14 +1,23 @@
-// Пластинка + плеер Spotify (тёмная тема). Пластинка начинает крутиться, когда человек нажимает в плеере.
+// Пластинка + плеер Spotify (официальный iFrame API, тёмная тема).
+// Нажатие на пластинку = играть/пауза; пластинка крутится, когда играет музыка.
 (function(){
 var root=document.querySelector('.radio');if(!root)return;
-var box=root.querySelector('.r-spot');
-var f=document.createElement('iframe');
-f.src='https://open.spotify.com/embed/playlist/1op2MZL8m6h7RuSprFEht3?utm_source=generator&theme=0';
-f.className='r-spot';f.loading='lazy';f.title='Плейлист к книге в Spotify';
-f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-f.height=root.classList.contains('mini')?380:420;
-box.replaceWith(f);
-window.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===f)root.classList.toggle('on')},0)});
-window.addEventListener('focus',function(){});
-root.querySelector('.r-deck').addEventListener('click',function(){root.classList.toggle('on')});
+var box=root.querySelector('.r-spot'),ctl=null,playing=false;
+var H=root.classList.contains('mini')?380:420;
+function fallback(){if(ctl||!box.isConnected)return;var f=document.createElement('iframe');
+ f.src='https://open.spotify.com/embed/playlist/1op2MZL8m6h7RuSprFEht3?utm_source=generator&theme=0';
+ f.className='r-spot';f.height=H;f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';box.replaceWith(f)}
+window.onSpotifyIframeApiReady=function(API){
+ API.createController(box,{uri:'spotify:playlist:1op2MZL8m6h7RuSprFEht3',width:'100%',height:H,theme:'dark'},function(c){
+  ctl=c;
+  var f=root.querySelector('.r-side iframe');
+  if(f){f.classList.add('r-spot');if(!/theme=0/.test(f.src))f.src=f.src+(f.src.indexOf('?')<0?'?':'&')+'theme=0'}
+  c.addListener('playback_update',function(e){playing=!e.data.isPaused;root.classList.toggle('on',playing)});
+ });
+};
+root.querySelector('.r-deck').addEventListener('click',function(){
+ if(ctl){ctl.togglePlay()}else{root.classList.toggle('on')}
+});
+var s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;s.onerror=fallback;document.head.appendChild(s);
+setTimeout(fallback,8000);
 })();
