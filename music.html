@@ -20,6 +20,8 @@
 .ptitle{font:400 clamp(24px,4vw,32px)/1.1 "Poiret One",serif;color:#f4c77a;text-align:center;margin:0 0 12px;letter-spacing:.04em}
 .pnote{text-align:center;font:12px/1.6 "PT Mono",monospace;letter-spacing:.05em;color:#c08a3e;opacity:.85;margin:12px 0 0}
 .pnote a{color:#f4c77a}
+.mini{display:block;margin:18px auto 0;background:none;border:1.5px solid #c08a3e;color:#f4c77a;font:15px/1.2 "Old Standard TT",serif;letter-spacing:.04em;padding:12px 20px;cursor:pointer;box-shadow:0 0 16px rgba(246,210,122,.15)}
+.mini:hover{background:rgba(192,138,62,.15)}
 </style>
 </head>
 <body>
@@ -41,9 +43,17 @@
   <div class="pframe">
     <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLN57chFKdukA" title="Плейлист к книге на YouTube" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
+  <button class="mini" id="mini" type="button">♪ Слушать в&nbsp;маленьком окне и&nbsp;листать сайт</button>
   <p class="pnote">Если какая-то песня не&nbsp;играет здесь, откройте <a href="https://www.youtube.com/playlist?list=PLN57chFKdukA" target="_blank" rel="noopener">плейлист на&nbsp;YouTube&nbsp;→</a></p>
 </section>
 
 <p class="foot">© Екатерина Дмитренко · музыка принадлежит её&nbsp;авторам</p>
+<script>
+document.getElementById('mini').addEventListener('click',function(){
+ var fr=document.querySelector('.pframe iframe');fr.src='about:blank';
+ var w=window.open('music-mini.html','smmusic','width=440,height=280,left='+(screen.availWidth-470)+',top=60');
+ if(!w){location.href='music-mini.html'}else{location.href='index.html#world'}
+});
+</script>
 </body>
 </html>
