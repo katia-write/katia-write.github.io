@@ -350,7 +350,9 @@ var s=1,x=0,y=0,minS=1,maxS=2.4;
 var CONTAIN=false;function fit(){var r=v.getBoundingClientRect();CONTAIN=r.width>=700;minS=CONTAIN?Math.min(r.width/W,r.height/H):Math.max(r.width/W,r.height/H);maxS=Math.max(minS*3.4,2.2);}
 function clamp(){var r=v.getBoundingClientRect();s=Math.min(maxS,Math.max(minS,s));
  if(W*s<=r.width)x=(r.width-W*s)/2;else x=Math.min(0,Math.max(r.width-W*s,x));if(H*s<=r.height)y=(r.height-H*s)/2;else y=Math.min(0,Math.max(r.height-H*s,y));}
-function draw(){clamp();st.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';st.style.setProperty('--inv',(1/s).toFixed(4));v.classList.toggle('far',W*s<900);var zc=document.getElementById('zchip');if(zc)zc.classList.toggle('off',s>minS*1.08);}
+function draw(){clamp();st.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';st.style.setProperty('--inv',(1/s).toFixed(4));v.classList.toggle('far',W*s<900);var zc=document.getElementById('zchip');if(zc)zc.classList.toggle('off',s>minS*1.08);if(s>minS*1.15)hires();}
+/* чёткая карта: большая версия грузится только при приближении */
+var hiOn=0;function hires(){if(hiOn)return;hiOn=1;[['day','img/map/city-day@2x.jpg?v=1'],['night','img/map/city@2x.jpg?v=1']].forEach(function(q){var im=new Image();im.onload=function(){(q[0]=='day'?st.querySelectorAll('img.city.day'):st.querySelectorAll('img.city.night,img.city.reveal,img.city.tower')).forEach(function(el){el.src=im.src})};im.src=q[1]})}
 function zoomAt(f,cx,cy){var ns=Math.min(maxS,Math.max(minS,s*f));x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;draw();}
 function reset(){fit();var r=v.getBoundingClientRect();s=minS;
  // по центру города (башня Кроу)
