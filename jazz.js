@@ -26,7 +26,7 @@
    '<div class="gph-i"><span class="gph-t"></span><span class="gph-r"><button type="button" data-a="p">❚❚ пауза</button><button type="button" data-a="n">следующая »</button></span></div>';
   document.body.appendChild(w);
   /* главная: пятый значок у арки — патефон */
-  var hero=document.querySelector('.hero'),hb=null;
+  var hero=document.querySelector('section.hero'),hb=null;
   if(hero){
     hb=document.createElement('button');hb.type='button';hb.className='deco d7 hot';hb.setAttribute('aria-label','Включить музыку');hb.dataset.label='Музыка';
     hb.innerHTML='<svg viewBox="0 0 80 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 54h38v12H8z"/><path d="M11 66v3M43 66v3M12 60h30"/><ellipse cx="25" cy="51" rx="15" ry="3"/><path d="M38 50 L40 44 C41 40 43 38 46 36"/><path d="M46 36 C50 32 53 22 55 10.1 L77 23.9 C66 30 52 34 46 36z" fill="currentColor" fill-opacity=".12"/><ellipse class="lit" cx="66" cy="17" rx="13" ry="6" transform="rotate(32 66 17)" fill="currentColor" fill-opacity=".08"/><g class="nts" fill="currentColor" stroke="none"><path class="n1" d="M14 30v-9l6-1.6v8a2.2 2.2 0 1 1-1.4-2v-4.6l-3.2.9v6.8a2.2 2.2 0 1 1-1.4-2z"/><path class="n2" d="M30 22v-8a2.2 2.2 0 1 0 1.4 2v-5l3 1v-1.6l-4.4-1.4z"/></g></svg>';

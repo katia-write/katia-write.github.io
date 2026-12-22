@@ -61,7 +61,7 @@
 .beacon::after{background:none;box-shadow:none;border:calc(2px*var(--inv,1)) solid var(--c);animation:beacon 1.6s ease-out infinite}
 .beacon.fade{opacity:0}
 @keyframes beacon{from{width:calc(20px*var(--inv,1));height:calc(20px*var(--inv,1));opacity:1}to{width:calc(110px*var(--inv,1));height:calc(110px*var(--inv,1));opacity:0}}
-.mside .zchip{position:static;transform:none;display:block;margin-top:12px;width:100%;text-align:center;font-size:12px;white-space:normal}
+.mside .zchip{position:static;transform:none;display:block;margin-top:22px;width:100%;text-align:center;font-size:12px;white-space:normal}
 .mside .zchip.off{opacity:.35;pointer-events:none}
 .mside .hint{position:static!important;transform:none!important;display:block;margin-top:10px;width:100%;box-sizing:border-box;text-align:center;font-size:12px;line-height:1.45;white-space:normal!important;transition:opacity .5s,max-height .5s;max-height:80px;overflow:hidden}
 .mside .hint.off{opacity:0;max-height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0}
@@ -154,7 +154,7 @@
 .lighter[aria-pressed=true] .head{animation:none}
 .lighter[aria-pressed=true] .fl{fill:#f6d27a;filter:drop-shadow(0 0 4px #f6d27a) drop-shadow(0 0 12px #f6d27a)}
 .lighter:hover{border-color:#f6d27a}
-.lighter:focus-visible{outline:3px solid #f4c77a;outline-offset:4px}
+.lighter:focus,.lighter:focus-visible{outline:none}
 @keyframes lightercall{50%{box-shadow:0 0 0 4px #0a112099,0 0 0 5px #c08a3eaa,0 0 34px #f6d27a66}}
 @keyframes nudge{0%,80%,100%{transform:none}88%{transform:rotate(-6deg)}94%{transform:rotate(4deg)}}
 .city.night{position:absolute;left:0;top:0;opacity:0;transition:opacity 1.6s ease}
@@ -458,6 +458,6 @@ document.getElementById('mfold').addEventListener('click',function(){m.classList
 if(location.hash==='#map'){f.hidden=true;m.hidden=false;window.mapShow&&window.mapShow()}
 })();
 </script>
-<script src="jazz.js?v=5"></script>
+<script src="jazz.js?v=6"></script>
 </body>
 </html>
