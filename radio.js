@@ -4,7 +4,7 @@
 var root=document.querySelector('.radio');if(!root)return;
 var box=root.querySelector('.r-spot'),ctl=null,playing=false;
 var dock=/dock/.test(location.search);if(dock)document.documentElement.classList.add('dock');
-var H=dock?152:root.classList.contains('mini')?380:420;
+var H=dock?352:root.classList.contains('mini')?380:420;
 function fallback(){if(ctl||!box.isConnected)return;var f=document.createElement('iframe');
  f.src='https://open.spotify.com/embed/playlist/1op2MZL8m6h7RuSprFEht3?utm_source=generator&theme=0';
  f.className='r-spot';f.height=H;f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';box.replaceWith(f)}
